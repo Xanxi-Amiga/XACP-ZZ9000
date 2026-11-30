@@ -1,0 +1,16 @@
+ZZCPS-1 1.0 - Credits
+
+Xanxi: XACP integration, platform code, video presentation and Amiga applications.
+FB Alpha 2012, FinalBurn and FBNeo teams: CPS-1 engine and sound code.
+MAME contributors, including Paul Leaman, Mirko Buffoni, Aaron Giles and Andrew Gardner: CPS-1 and sound-chip references.
+Dave (FinalDave) and Gražvydas Ignotas (notaz): Cyclone 68000.
+notaz and PicoDrive contributors: platform headers and CZ80 integration.
+Stéphane Dallongeville: CZ80.
+Jarek Burczynski: YM2151.
+MNT Research: ZZ9000 hardware.
+Capcom: original CPS-1 hardware and games.
+
+See licenses/README.md for the component sources and licence terms.
+Game names and trademarks belong to their owners. No game ROMs are included.
+Capcom and 8BitDo imagery used in the icons belongs to the respective rights holders.
+ZZCPS-1 is an independent non-commercial project.
