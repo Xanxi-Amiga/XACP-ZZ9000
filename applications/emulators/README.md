@@ -3,7 +3,7 @@
 
 This directory contains emulator projects developed for classic Amigas equipped with an MNT ZZ9000 and XACP firmware.
 
-For ZZPicoDrive, emulation runs on the ZZ9000 ARM Cortex-A9 Core1, while AmigaOS handles the Workbench launcher, Picasso96 display, input, files and audio output.
+For ZZPicoDrive and ZZCPS1, emulation runs on the ZZ9000 ARM Cortex-A9 Core1, while AmigaOS handles the Workbench launcher, Picasso96 display, input, files and audio output.
 
 ## ZZPicoDrive series
 
@@ -21,9 +21,29 @@ Individual application READMEs provide detailed CPU, display, audio and installa
 
 Older MD and SMS releases are retained in [ZZPicodrive/archive/](ZZPicodrive/archive/).
 
+## ZZCPS1 1.0
+
+**[ZZCPS1 1.0](ZZCPS1/README.md)** is a multi-game Capcom CPS-1 arcade
+emulator running on the ZZ9000 ARM Cortex-A9 Core1.
+
+- 30 games and 142 recognised ROM sets.
+- Full-screen RTG display, scanlines and vertical game rotation.
+- YM2151/MSM6295 audio and QSound stereo for five games.
+- Two players, six-button controller support and ZZCPS1PadTest.
+- ROM recognition by size and CRC32.
+
+Requires current firmware XX19d-RIX or later XACP-compatible firmware.
+Picasso96 and AHI are required. RasterIX and ZZ9000AX are not required.
+
+ZZCPS1 is freeware for non-commercial use. ARM Core1 sources, the shared
+game catalog and third-party licence notices are provided. No commercial
+ROMs are included.
+
+[Download ZZCPS1 1.0](https://github.com/Xanxi-Amiga/XACP-ZZ9000/releases/tag/ZZCPS1_V1.0)
+
 ## Other emulator projects
 
-- **[ZZPPC](ZZPPC/)** — experimental PowerPC 32-bit / FPU execution on ZZ9000 Core1; a proof of concept, not a general PowerPC emulator.
+- **[ZZPPC](ZZPPC/)** - experimental PowerPC 32-bit / FPU execution on ZZ9000 Core1; a proof of concept, not a general PowerPC emulator.
 
 ## Distribution and licensing
 
