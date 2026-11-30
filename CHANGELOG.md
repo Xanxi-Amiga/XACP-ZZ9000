@@ -1,5 +1,92 @@
 # Changelog
 
+## Capcom CPS-1 Arcade Emulation for Amiga and ZZ9000
+
+**30 arcade games - 142 ROM sets - ARM Core1 - QSound stereo**
+
+ZZCPS1 1.0 brings 30 Capcom CPS-1 arcade games to classic
+Amiga systems equipped with an MNT ZZ9000, building on
+the ZZRastan and ZZStrider architecture.
+
+The arcade machine runs on the second Cortex-A9 core of
+the ZZ9000, while AmigaOS handles display, input,
+ROM loading and AHI audio.
+
+## Features
+
+- **30 games and 142 recognised ROM sets.**
+- One launcher and one ARM Core1 blob for all games.
+- YM2151 and MSM6295 sound emulation.
+- **QSound stereo** for five arcade titles.
+- Full-screen RTG display with scanlines.
+- Vertical-game rotation.
+- Keyboard, DB9 joystick and CD32/USB pad support.
+- Up to six game buttons and two simultaneous players.
+- Workbench GUI for game selection.
+- **ZZCPS1PadTest** for controller testing and custom button mapping.
+- CRC32-based ROM recognition.
+
+## Screenshots
+
+Actual gameplay on a real Amiga 4000 with a 68060
+and MNT ZZ9000.
+
+### Final Fight (1989)
+
+
+### Street Fighter II (1991)
+
+
+## Requirements
+
+- Classic Amiga with a 68030 or better.
+- AmigaOS 3.x.
+- MNT ZZ9000.
+- Picasso96 and compatible zz9000.card.
+- AHI for sound.
+
+**Requires current firmware XX19d-RIX or later XACP-compatible firmware.**
+
+RasterIX acceleration and the ZZ9000AX audio expansion
+are not required.
+
+## Downloads
+
+| Archive | Contents |
+| --- | --- |
+| `ZZCPS1_1.0.zip` | Executables, ARM blob, Workbench icons, ROM drawers, manuals and licences. |
+| `ZZCPS1_1.0_src.zip` | Core1 sources, shared catalog, third-party components, licences and offline build scripts. |
+
+**No game ROMs are included.**
+
+Extract your own ROM files into the matching game drawer.
+
+## Credits
+
+- **Xanxi** - XACP integration and Amiga applications.
+- **FB Alpha / FinalBurn and FBNeo teams** - CPS-1 emulation.
+- **MAME contributors** - Hardware references and sound emulation.
+- **Dave (FinalDave) and notaz** - Cyclone 68000.
+- **PicoDrive contributors** - CPU integration.
+- **Stephane Dallongeville** - CZ80.
+- **Jarek Burczynski** - YM2151.
+- **MNT Research** - ZZ9000 hardware.
+- **Capcom** - Original arcade hardware and games.
+
+## Licensing
+
+ZZCPS1 is distributed as freeware for non-commercial use
+under the applicable component licences.
+
+ARM Core1 sources, the shared game catalog and third-party
+licence notices are provided.
+
+## Documentation
+
+[Supported games, installation, controls and source code](https://github.com/Xanxi-Amiga/XACP-ZZ9000/tree/main/applications/emulators/ZZCPS1)
+
+---
+
 ## ZZStrider 1.0 - Capcom CPS-1 Arcade Emulation - 28 November 2026
 
 First public release of ZZStrider for AmigaOS 3.x and the MNT ZZ9000.
