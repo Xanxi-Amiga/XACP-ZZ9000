@@ -2,6 +2,12 @@
  * ZZPlayGUI.c - ZZ9000 XACP MP3 Player GUI
  * Version 1.0 / XX16
  *
+ * Update 2026-11:
+ *  - Settings menu: Set/Clear Default MP3 Drawer (ENVARC:/ENV:
+ *    ZZPlayGUI_DefaultDrawer), used by every "add MP3" requester
+ *  - window title harmonised: "ZZPlayGUI - (c) Xanxi 2026"
+ *  - version line removed from the player body
+ *
  * GUI : Intuition/GadTools AmigaOS 3.1
  * Architecture sur g13MULTI6-256-8.c (MULTIPLIER=8, ring circulaire)
  *
@@ -21,6 +27,7 @@
 #include <exec/memory.h>
 #include <exec/io.h>
 #include <dos/dos.h>
+#include <dos/dosextens.h>   /* struct Process (pr_WindowPtr) */
 #include <intuition/intuition.h>
 #include <intuition/screens.h>
 #include <intuition/gadgetclass.h>   /* GA_RelVerify */
@@ -800,6 +807,197 @@ static BOOL player_tick(void)
 }
 
 /* ================================================================
+ * Default drawers (Settings menu) -- plain AmigaDOS I/O, OS 3.1.
+ * Same scheme as ZZVGMPlay: ENVARC: holds the persistent copy and
+ * wins at startup, ENV: holds the live copy.
+ * A missing/unmounted volume is simply ignored for that requester
+ * (TAG_IGNORE); the saved path is kept and works again once the
+ * volume is back. DOS requesters are suppressed while probing.
+ * ================================================================ */
+struct DrawerPref {
+    const char *env;
+    const char *envarc;
+    const char *asl_title;
+    char        path[PATH_BUF_SIZE];
+};
+
+static struct DrawerPref g_mp3_drawer = {
+    "ENV:ZZPlayGUI_DefaultDrawer",
+    "ENVARC:ZZPlayGUI_DefaultDrawer",
+    "Choose default MP3 drawer",
+    ""
+};
+
+static struct Menu *g_menu          = NULL;
+static BOOL         g_menu_attached = FALSE;
+
+static struct NewMenu g_menu_defs[] = {
+    { NM_TITLE, (STRPTR)"Settings", NULL, 0, 0, NULL },
+    { NM_ITEM,  (STRPTR)"Set Default MP3 Drawer...", NULL, 0, 0, NULL },
+    { NM_ITEM,  (STRPTR)"Clear Default MP3 Drawer", NULL, 0, 0, NULL },
+    { NM_END, NULL, NULL, 0, 0, NULL }
+};
+
+/* Transient feedback on row 2; the next display update overwrites it. */
+static void drawer_msg(const char *s)
+{
+    if (g_win) draw_row(2, s);
+}
+
+/* No "Please insert volume..." requester while we probe a path. */
+static APTR dos_req_off(void)
+{
+    struct Process *me = (struct Process *)FindTask(NULL);
+    APTR old = me->pr_WindowPtr;
+    me->pr_WindowPtr = (APTR)-1;
+    return old;
+}
+
+static void dos_req_restore(APTR old)
+{
+    ((struct Process *)FindTask(NULL))->pr_WindowPtr = old;
+}
+
+static BOOL drawer_is_available(const char *drawer)
+{
+    APTR old;
+    BPTR lock;
+    if (!drawer || !drawer[0] || strlen(drawer) >= PATH_BUF_SIZE) return FALSE;
+    old  = dos_req_off();
+    lock = Lock((STRPTR)drawer, ACCESS_READ);
+    dos_req_restore(old);
+    if (!lock) return FALSE;
+    UnLock(lock);
+    return TRUE;
+}
+
+static BOOL read_drawer_file(const char *name, char *dst)
+{
+    char buf[PATH_BUF_SIZE];
+    APTR old = dos_req_off();
+    BPTR f   = Open((STRPTR)name, MODE_OLDFILE);
+    LONG n   = 0;
+    if (f) { n = Read(f, buf, PATH_BUF_SIZE); Close(f); }
+    dos_req_restore(old);
+    if (!f || n <= 0 || n >= PATH_BUF_SIZE) return FALSE;
+    /* Refuse binary/partial preferences; tolerate a hand-edited newline. */
+    if (memchr(buf, '\0', (size_t)n)) return FALSE;
+    while (n > 0 && (buf[n-1] == '\r' || buf[n-1] == '\n')) --n;
+    if (!n) return FALSE;
+    buf[n] = '\0';
+    strcpy(dst, buf);
+    return TRUE;
+}
+
+static BOOL write_drawer_file(const char *name, const char *drawer)
+{
+    LONG n   = (LONG)strlen(drawer);
+    LONG written = -1;
+    APTR old = dos_req_off();
+    BPTR f   = Open((STRPTR)name, MODE_NEWFILE);
+    if (f) { written = Write(f, (APTR)drawer, n); Close(f); }
+    dos_req_restore(old);
+    return (BOOL)(f && written == n);
+}
+
+/* The path is kept even if its volume is not mounted right now. */
+static void load_drawer_pref(struct DrawerPref *p)
+{
+    p->path[0] = '\0';
+    if (read_drawer_file(p->envarc, p->path)) return;
+    (void)read_drawer_file(p->env, p->path);
+}
+
+static void save_drawer_pref(struct DrawerPref *p, const char *drawer)
+{
+    if (!drawer_is_available(drawer)) {
+        drawer_msg("Invalid default drawer");
+        return;
+    }
+    if (!write_drawer_file(p->envarc, drawer)) {
+        drawer_msg("Cannot save default in ENVARC:");
+        return;
+    }
+    (void)write_drawer_file(p->env, drawer);
+    strcpy(p->path, drawer);   /* length checked by drawer_is_available */
+    drawer_msg("Default drawer saved");
+}
+
+static void clear_drawer_pref(struct DrawerPref *p)
+{
+    APTR old = dos_req_off();
+    (void)DeleteFile((STRPTR)p->env);
+    (void)DeleteFile((STRPTR)p->envarc);
+    dos_req_restore(old);
+    p->path[0] = '\0';
+    drawer_msg("Default drawer cleared");
+}
+
+/* Fill one TagItem slot: ASLFR_InitialDrawer, or TAG_IGNORE when no
+ * usable default exists (ASL then behaves exactly as before). */
+static void set_initial_drawer_tag(struct TagItem *tag, struct DrawerPref *p)
+{
+    if (drawer_is_available(p->path)) {
+        tag->ti_Tag  = ASLFR_InitialDrawer;
+        tag->ti_Data = (ULONG)p->path;
+    } else {
+        tag->ti_Tag  = TAG_IGNORE;
+        tag->ti_Data = 0;
+    }
+}
+
+/* ASLFR_DrawersOnly returns the chosen directory in fr_Drawer (OS 3.1). */
+static void choose_drawer_pref(struct DrawerPref *p)
+{
+    struct FileRequester *fr;
+    struct TagItem tags[4];
+    tags[0].ti_Tag = ASLFR_TitleText;   tags[0].ti_Data = (ULONG)p->asl_title;
+    tags[1].ti_Tag = ASLFR_DrawersOnly; tags[1].ti_Data = TRUE;
+    set_initial_drawer_tag(&tags[2], p);
+    tags[3].ti_Tag = TAG_END;           tags[3].ti_Data = 0;
+    fr = AllocAslRequest(ASL_FileRequest, tags);
+    if (!fr) { drawer_msg("ASL drawer selector failed"); return; }
+    if (AslRequest(fr, NULL)) save_drawer_pref(p, fr->fr_Drawer);
+    FreeAslRequest(fr);
+}
+
+/* Menus are optional: on any failure the player runs without them. */
+static void attach_menus(void)
+{
+    g_menu = CreateMenusA(g_menu_defs, NULL);
+    if (!g_menu) return;
+    if (LayoutMenusA(g_menu, g_vi, NULL) && SetMenuStrip(g_win, g_menu)) {
+        g_menu_attached = TRUE;
+    } else {
+        FreeMenus(g_menu);
+        g_menu = NULL;
+    }
+}
+
+/* Call before CloseWindow(g_win) and before FreeVisualInfo(). */
+static void detach_menus(void)
+{
+    if (g_menu_attached && g_win) ClearMenuStrip(g_win);
+    g_menu_attached = FALSE;
+    if (g_menu) { FreeMenus(g_menu); g_menu = NULL; }
+}
+
+static void handle_menupick(UWORD code)
+{
+    while (code != MENUNULL) {
+        struct MenuItem *item = ItemAddress(g_menu, code);
+        if (!item) break;
+        if (MENUNUM(code) == 0) {
+            switch (ITEMNUM(code)) {
+            case 0: choose_drawer_pref(&g_mp3_drawer); break;
+            case 1: clear_drawer_pref(&g_mp3_drawer);  break;
+            }
+        }
+        code = item->NextSelect;
+    }
+}
+
+/* ================================================================
  * Icon rendering - defined here, after globals, before callers
  * ================================================================ */
 
@@ -874,6 +1072,11 @@ static void handle_idcmp(void)
         if (class == IDCMP_REFRESHWINDOW) {
             GT_BeginRefresh(g_win);
             GT_EndRefresh(g_win, TRUE);
+            continue;
+        }
+
+        if (class == IDCMP_MENUPICK) {
+            handle_menupick(code);
             continue;
         }
 
@@ -1102,8 +1305,11 @@ static void pls_add_via_asl(void)
     struct TagItem fr_tags[] = {
         {ASLFR_TitleText,     (ULONG)"Add MP3 files to playlist"},
         {ASLFR_DoMultiSelect, TRUE},
+        {TAG_IGNORE,          0},   /* ASLFR_InitialDrawer if a default is set */
         {TAG_END,             0}
     };
+
+    set_initial_drawer_tag(&fr_tags[2], &g_mp3_drawer);
 
     fr = AllocAslRequest(ASL_FileRequest, fr_tags);
     if (fr && AslRequest(fr, NULL)) {
@@ -1448,14 +1654,14 @@ static BOOL build_gui(void)
     win_tags[1].ti_Tag  = WA_Top;        win_tags[1].ti_Data = 40;
     win_tags[2].ti_Tag  = WA_Width;      win_tags[2].ti_Data = WIN_WIDTH;
     win_tags[3].ti_Tag  = WA_Height;     win_tags[3].ti_Data = (ULONG)win_h;
-    win_tags[4].ti_Tag  = WA_Title;      win_tags[4].ti_Data = (ULONG)"ZZPlayGUI XX16";
+    win_tags[4].ti_Tag  = WA_Title;      win_tags[4].ti_Data = (ULONG)"ZZPlayGUI - (c) Xanxi 2026";
     win_tags[5].ti_Tag  = WA_Gadgets;    win_tags[5].ti_Data = (ULONG)g_glist;
     win_tags[6].ti_Tag  = WA_Flags;      win_tags[6].ti_Data =
                             WFLG_DRAGBAR | WFLG_CLOSEGADGET | WFLG_DEPTHGADGET |
                             WFLG_ACTIVATE | WFLG_SMART_REFRESH;
     win_tags[7].ti_Tag  = WA_IDCMP;      win_tags[7].ti_Data =
                             IDCMP_CLOSEWINDOW | IDCMP_REFRESHWINDOW |
-                            IDCMP_GADGETUP | IDCMP_RAWKEY;
+                            IDCMP_GADGETUP | IDCMP_RAWKEY | IDCMP_MENUPICK;
     win_tags[8].ti_Tag  = WA_PubScreen;  win_tags[8].ti_Data = (ULONG)g_scr;
     win_tags[9].ti_Tag  = TAG_END;       win_tags[9].ti_Data = 0;
 
@@ -1465,6 +1671,9 @@ static BOOL build_gui(void)
     /* Refresh gadgets then overlay transport icons */
     GT_RefreshWindow(g_win, NULL);
     draw_icons(g_win);
+
+    /* Settings menu (optional - the player works without it) */
+    attach_menus();
 
     /* Sauvegarder la largeur interne pour update_display */
     g_iw = (WORD)(g_win->Width - g_win->BorderLeft - g_win->BorderRight);
@@ -1566,6 +1775,9 @@ int main(int argc, char *argv[])
         rc = 10; goto bye_ahi;
     }
 
+    /* Default MP3 drawer saved from the Settings menu, if any */
+    load_drawer_pref(&g_mp3_drawer);
+
     /* Playlist initiale depuis argv - allocation taille fixe PATH_BUF_SIZE */
     for (i = 1; i < argc && g_pcount < MAX_PLAYLIST; i++) {
         char *s = (char *)AllocMem(PATH_BUF_SIZE, MEMF_ANY | MEMF_CLEAR);
@@ -1577,7 +1789,7 @@ int main(int argc, char *argv[])
 
     strcpy(g_dispname, "Ready - OP to load");
     draw_row(0, g_dispname);
-    draw_row(1, "ZZPlayGUI XX16 / Xanxi 2026");
+    draw_row(1, "");
     draw_row(2, "");
 
     /* Demarrage automatique si playlist fournie */
@@ -1629,6 +1841,7 @@ int main(int argc, char *argv[])
     if (g_plswin) { CloseWindow(g_plswin); g_plswin = NULL; }
     if (g_plsglist) { FreeGadgets(g_plsglist); g_plsglist = NULL; }
 
+    detach_menus();
     if (g_win) {
         CloseWindow(g_win);
         g_win = NULL;
