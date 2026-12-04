@@ -1,6 +1,6 @@
 # ZZMIDI
 
-**ZZMIDI 1.01** is a General MIDI SoundFont synthesizer for Amiga systems equipped with an **MNT ZZ9000** running **XACP-compatible firmware**.
+**ZZMIDI** is a General MIDI SoundFont synthesizer for Amiga systems equipped with an **MNT ZZ9000** running **XACP-compatible firmware**.
 
 The Amiga sends MIDI data to the ZZ9000, where the ARM Cortex-A9 runs the SoundFont synthesis engine. Audio is returned to the Amiga and played through **AHI**, leaving the 68k CPU almost completely free for the application or game.
 
@@ -8,9 +8,23 @@ ZZMIDI supports standard **CAMD** applications, standalone MIDI file playback, a
 
 ---
 
+## ZZMIDIPlay 1.02 - 4 December 2026
+
+A standalone player update for the ZZMIDI 1.01 distribution is available from the [ZZMIDI release page](https://github.com/Xanxi-Amiga/XACP-ZZ9000/releases/tag/ZZMIDI-v1.0).
+
+- New Settings menu with `Set Default MIDI Drawer...`, `Set Default SF2 Drawer...`, `Clear Default MIDI Drawer` and `Clear Default SF2 Drawer`.
+- Separate MIDI and SoundFont default drawers are saved in `ENVARC:` and retained across reboots.
+- Temporarily unavailable volumes do not erase saved preferences.
+- New Workbench icon and simplified window title.
+- No change to the XACP protocol, firmware or audio path. The realtime CAMD components remain unchanged.
+
+Install ZZMIDI 1.01 as before. Extract `ZZMIDIPlay-1.02.lha` and replace `ZZMIDIPlay` and `ZZMIDIPlay.info` together in your existing drawer. No firmware update is required for this player update if the installed firmware is already compatible.
+
+---
+
 ## Version 1.01
 
-ZZMIDI 1.01 is a maintenance update for the current **XX19c / XACP v1.7** firmware baseline.
+ZZMIDI 1.01 is a maintenance update for the **XX19c / XACP v1.7** firmware baseline.
 
 Changes from 1.0:
 
@@ -52,24 +66,24 @@ Examples include:
 
 ## Firmware requirement
 
-ZZMIDI 1.01 requires:
+ZZMIDI 1.01 and the ZZMIDIPlay 1.02 update require:
 
 * **Firmware XX19c / XACP v1.7**, or
 * a later firmware explicitly documented as compatible with the required ZZMIDI/XACP interface.
 
-Current firmware:
+Current recommended firmware:
 
-**Firmware XX19c / XACP v1.7**
+**Firmware XX19d-RIX / XACP v1.8**
 
-https://github.com/Xanxi-Amiga/XACP-ZZ9000/releases/tag/XX19c
+https://github.com/Xanxi-Amiga/XACP-ZZ9000/releases/tag/XX19d-RIX
 
 XX19c keeps the XACP v1.7 ABI and fixes the Core0/Core1 startup conflict that could occur when a Core1 application was launched while ZZMIDI realtime was active.
 
 ### Important
 
-ZZMIDI 1.01 is **not compatible with the official MNT ZZ9000 firmware 1.13**.
+ZZMIDI 1.01 and ZZMIDIPlay 1.02 are **not compatible with the official MNT ZZ9000 firmware 1.13**.
 
-ZZMIDI 1.01 is **not compatible with BlitterStudio firmware releases**, unless a future firmware is explicitly documented as XACP-compatible.
+They are **not compatible with BlitterStudio firmware releases**, unless a future firmware is explicitly documented as XACP-compatible.
 
 Do not assume that a firmware is compatible merely because it runs on a ZZ9000.
 
@@ -82,7 +96,7 @@ Do not assume that a firmware is compatible merely because it runs on a ZZ9000.
 * MNT ZZ9000
 * **XX19c / XACP v1.7**, or later explicitly compatible XACP firmware
 * AHI
-* `camd.library`
+* `camd.library` for realtime CAMD operation
 
 ---
 
@@ -174,6 +188,8 @@ Typical use:
 3. Add one or more MIDI files to the playlist.
 4. Play them directly through the ZZ9000 synthesis engine and AHI.
 
+In version 1.02, use the Settings menu to choose the default MIDI and SF2 drawers independently.
+
 This makes ZZMIDIPlay useful both as a simple standalone MIDI player and as a convenient way to audition a SoundFont before using it with the realtime CAMD service.
 
 ### ZZSF2Info
@@ -227,7 +243,7 @@ archive/ZZMIDIPlay-v0.5/
 
 **ZZMIDIPlay v0.5 is not compatible with the current XX19c / XACP v1.7 baseline.**
 
-Use the current ZZMIDI 1.01 `ZZMIDIPlay` instead.
+Use the current ZZMIDIPlay 1.02 update or the player included in ZZMIDI 1.01 instead.
 
 ---
 
@@ -237,13 +253,15 @@ Binary releases are provided through the GitHub **Releases** section.
 
 The ZZMIDI 1.01 distribution is supplied as an Amiga `.lha` archive containing the programs, documentation and applicable third-party license notices.
 
+The separate `ZZMIDIPlay-1.02.lha` player update is available on the [same release page](https://github.com/Xanxi-Amiga/XACP-ZZ9000/releases/tag/ZZMIDI-v1.0). It does not replace the complete ZZMIDI distribution.
+
 ---
 
 ## License
 
-### ZZMIDI 1.01
+### ZZMIDI 1.01 / ZZMIDIPlay 1.02
 
-ZZMIDI 1.01 is **proprietary freeware**.
+ZZMIDI 1.01 and ZZMIDIPlay 1.02 are **proprietary freeware**.
 
 Copyright (C) 2026 Xanxi.
 All rights reserved.
@@ -254,7 +272,7 @@ Third-party applications may freely use ZZMIDI through its documented CAMD and c
 
 Developers wishing to embed, bundle, integrate or redistribute ZZMIDI itself as part of another software package or distribution are welcome to contact the author for permission.
 
-The historical ZZMIDIPlay v0.5 source remains available in the archive because it was previously published. Its presence does not make ZZMIDI 1.01 open source.
+The historical ZZMIDIPlay v0.5 source remains available in the archive because it was previously published. Its presence does not make the current ZZMIDI programs open source.
 
 ### Firmware
 
