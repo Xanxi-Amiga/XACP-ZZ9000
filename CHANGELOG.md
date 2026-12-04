@@ -1,5 +1,17 @@
 # Changelog
 
+## ZZPlayGUI 1.1 / ZZMIDIPlay 1.02 update - 4 December 2026
+
+- Persistent default MP3, MIDI and SF2 drawers.
+- New Settings menus and Workbench icons.
+- Simplified window titles.
+- No firmware, protocol or audio engine changes.
+- Archived legacy ZZMP3Play and ZZPlayGUI 1.0.
+
+Documentation: [MP3 tools](applications/mp3/README.md) / [ZZMIDI](applications/ZZMIDI/README.md).
+
+---
+
 ## ZZCPS1 1.0 - Capcom CPS-1 Arcade Emulation - 1 December 2026
 
 First public release of ZZCPS1 for AmigaOS 3.x and the MNT ZZ9000.
