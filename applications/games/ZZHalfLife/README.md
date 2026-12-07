@@ -11,7 +11,7 @@ A legitimate copy of Half-Life (Steam) is required.
 ## Hardware and display
 
 - AmigaOS 3.x with Picasso96 and an MNT ZZ9000.
-- RasterIX-enabled ZZ9000 firmware supporting XACP 1.8 (XX19d-RIX or a compatible later version).
+- RasterIX-enabled ZZ9000 firmware supporting XACP 1.8 (XX19d-RIX or a compatible later version). Recommended firmware: **XX19f-RIX+** or later XACP-compatible firmware.
 - Developed and optimized on an Amiga 4000/68060; also tested on a 68030/25 MHz system.
 
 | Resolution | Use |
@@ -22,6 +22,9 @@ A legitimate copy of Half-Life (Steam) is required.
 
 On the A4000/060, a 19-minute gameplay session at 640x480 averaged **47 FPS**.
 Performance varies by scene and system.
+
+XX19f-RIX+ provides noticeably smoother gameplay. No precise comparative
+FPS gain is reported.
 
 ## Installation
 

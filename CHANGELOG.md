@@ -1,5 +1,49 @@
 # Changelog
 
+## XX19f-RIX+ - Major RasterIX performance update - 7 December 2026
+
+- Supersedes XX19d-RIX; retains XACP v1.8. XX19e was never distributed.
+- Optimized edge walking, registered edge look-ahead, burst framebuffer clear,
+  dedicated DDR command-list reader, write completion guard and read credits.
+- Measured gains of +12.8% to +40.1% in comparable native ARM game tests;
+  smoother gameplay also observed in ZZOpenLara and ZZHalfLife.
+- One TMU, 100 MHz FPGA clock, 64-bit HP3; no overclocking.
+- Fixes occasional duplicated RTG display after switching screen resolutions
+  (PAN context reset fix carried over from the unreleased XX19e firmware).
+- Image Service API 1.4 with cooperative JPEG decoding; datatypes not included.
+- Firmware package includes ZZPlayGUI 1.1, ZZMIDIPlay 1.02, ZZVGMPlay 1.0,
+  ZZSIDPlayGUI 1.0, mpega.library, AmigaAMP zz9000.engine, ZZMiniGL Beta 1,
+  ZZScanlines/GUI, ZZFwUpdate and the matching Picasso96 driver.
+
+Release: [XX19f-RIX+](https://github.com/Xanxi-Amiga/XACP-ZZ9000/releases/tag/XX19f-RIX%2B).
+
+Documentation and benchmarks: [Firmware README](firmware/README.md).
+
+---
+
+## ZZQuake3 1.0 - Quake III Arena / RasterIX - 7 December 2026
+
+First public release, based on ioquake3 1.36, running on ARM Core1 with
+RasterIX hardware-accelerated rendering.
+
+- Full-screen 320x240, 640x480 and 800x600; FAST, NORMAL and QUALITY profiles.
+- Single-player campaign and local matches with bots; no network multiplayer.
+- Keyboard and mouse, including AZERTY; AHI or Paula SFX and MP3/MHI music.
+- Workbench GUI with saved settings; demo playback and TIMEDEMO benchmark.
+- FAST profile: 62.1 / 46.6 / 37.0 FPS at 320x240 / 640x480 / 800x600
+  (TIMEDEMO four, 1,260 frames, sound and music disabled).
+- Windows ZZQ3Data utility and manual data preparation instructions.
+- Requires 68060, ZZ9000, Picasso96 and original Quake III Arena 1.32 data.
+  XX19f-RIX+ is recommended. No commercial game data is distributed.
+
+Release: [ZZQuake3 1.0](https://github.com/Xanxi-Amiga/XACP-ZZ9000/releases/tag/ZZQuake3-1.0).
+
+Video: [ZZQuake3 gameplay](https://youtu.be/ynAn-ObFlGg).
+
+Documentation: [ZZQuake3](applications/games/ZZQuake3/README.md).
+
+---
+
 ## ZZPlayGUI 1.1 / ZZMIDIPlay 1.02 update - 4 December 2026
 
 - Persistent default MP3, MIDI and SF2 drawers.
@@ -417,7 +461,7 @@ Major public firmware update for the MNT ZZ9000. GitHub release:
 
 Sources: [XX19d-RIX source tree](firmware/source/XX19d-RIX/).
 Developer notes: [XACP v1.8](docs/XACP_V1_8_DEVELOPER_NOTES.md).
-FPGA notes: [RasterIX source information](docs/FPGA_RASTERIX_SOURCE.md).
+FPGA notes: [RasterIX source information (XX19d-RIX)](docs/FPGA_RASTERIX_SOURCE_XX19d.md).
 
 RasterIX by ToNi3141; XACP integration by Xanxi. The original ZZ9000
 platform is by MNT Research. Third-party copyright and licensing apply.
@@ -1036,6 +1080,6 @@ XX19a / v1.6     coordinated Core0 / Core1 shared DDR ABI
 The current platform baseline is:
 
 ```text
-XX19d-RIX
+XX19f-RIX+
 XACP v1.8
 ```

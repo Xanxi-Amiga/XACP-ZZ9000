@@ -3,6 +3,7 @@
 Firmware baseline: **XX19f-RIX+**. Protocol and shared-memory baseline: **XACP v1.8**.
 These are independent version numbers. The previous public firmware is XX19d-RIX.
 XX19e was an intermediate private firmware build and was never publicly distributed.
+
 ## Qualified hardware configurations
 
 - Amiga 4000 / CyberStorm MK I / 68060 at 50 MHz / MNT ZZ9000.
@@ -109,7 +110,7 @@ XACP allocations.
 
 The first game using RasterIX was ZZQuake2, distributed separately. Its software and ARM
 TinyGL renderers remain usable with the XX19c firmware; its RasterIX renderer requires
-XX19d-RIX or later compatible firmware. See [FPGA source notes](FPGA_RASTERIX_SOURCE.md).
+XX19d-RIX or later compatible firmware. See [FPGA source notes](FPGA_RASTERIX_SOURCE_XX19f.md).
 
 ## Other boards and independent integrations
 

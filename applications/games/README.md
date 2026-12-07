@@ -2,6 +2,9 @@
 
 Games running on the ZZ9000 ARM Core1 through XACP.
 
+Recommended firmware for current RasterIX games: [XX19f-RIX+](https://github.com/Xanxi-Amiga/XACP-ZZ9000/releases/tag/XX19f-RIX%2B).
+See each game for its minimum firmware and CPU requirements.
+
 ## Available games
 
 ### ZZDoom
@@ -28,9 +31,10 @@ handles Picasso96 display, input, audio and file access.
 
 Four rendering resolutions are supported: 320x240 (106.5 FPS), 640x480
 (48.0 FPS), 800x600 (35.2 FPS) and 1024x768 (24.1 FPS), measured using
-`timedemo demo1` on an Amiga 4000/68060 with ZZ9000 at 16-bit colour.
+`timedemo demo1` on an Amiga 4000/68060 with ZZ9000 at 16-bit colour
+using XX19d-RIX. See [XX19f-RIX+ benchmarks](../../firmware/README.md#rasterix-performance-comparison).
 
-Requires XX19d-RIX / XACP v1.8 and an XACP-compatible `zz9000.card`.
+Requires XX19d-RIX or later compatible XACP firmware and an XACP-compatible `zz9000.card`.
 The Workbench icon defaults to 640x480, MUSIC=MP3 and MAXFPS=50.
 Original Quake `id1` data is required and is not distributed. Mission packs
 and `GAME=` mods are not supported in v1.0. The Core1 sources are GPL-covered;
@@ -56,12 +60,25 @@ It provides three rendering backends:
 - ARM TinyGL software OpenGL: 320x240 and 640x480.
 - FPGA RasterIX hardware acceleration: 320x240, 640x480 and 800x600.
 
-The RasterIX mode requires the [XX19d-RIX firmware](https://github.com/Xanxi-Amiga/XACP-ZZ9000/releases/tag/XX19d-RIX).
+The RasterIX mode requires XX19d-RIX or later compatible XACP firmware.
+XX19f-RIX+ is recommended.
 Software and TinyGL rendering remain compatible with XX19c.
 The 68k handles AmigaOS integration, Picasso96 display, input, file access
 and audio. User-supplied Quake II data is required.
 
 [Download ZZQuake2 1.0](https://github.com/Xanxi-Amiga/XACP-ZZ9000/releases/tag/ZZQuake2-1.0).
+
+### ZZQuake3 1.0
+
+[ZZQuake3 1.0](https://github.com/Xanxi-Amiga/XACP-ZZ9000/releases/tag/ZZQuake3-1.0) brings Quake III Arena (ioquake3 1.36) to the
+ZZ9000 ARM Core1 with RasterIX hardware acceleration. Full-screen 320x240,
+640x480 and 800x600, FAST/NORMAL/QUALITY graphics profiles, local single-player
+and bot matches, Workbench GUI, AHI or Paula SFX and MP3/MHI music.
+Network multiplayer is not supported. Requires a 68060, Picasso96, ZZ9000
+and original Quake III Arena 1.32 game data (not included).
+Recommended firmware: **XX19f-RIX+** or later XACP-compatible firmware.
+
+[Gameplay video](https://youtu.be/ynAn-ObFlGg) | [Documentation](ZZQuake3/README.md).
 
 ### ZZHalfLife 1.0
 
@@ -78,6 +95,15 @@ distributed. Multiplayer is not supported.
 
 [Download ZZHalfLife 1.0](https://github.com/Xanxi-Amiga/XACP-ZZ9000/releases/tag/ZZHalfLife-1.0) |
 [Watch gameplay video](https://youtu.be/EkbUq131PZ8).
+
+### ZZOpenLara 1.0
+
+[ZZOpenLara](ZZOpenLara/README.md) brings Tomb Raider I to ARM Core1, with
+software rendering and RasterIX hardware acceleration. Software mode works
+with XX19c; RasterIX requires XX19d-RIX or later compatible XACP firmware.
+XX19f-RIX+ improves gameplay fluidity. Original Tomb Raider data is required.
+
+[Download ZZOpenLara 1.0](https://github.com/Xanxi-Amiga/XACP-ZZ9000/releases/tag/ZZOpenLara-1.0).
 
 ### ZZVirtuaRacingRIX 1.0
 

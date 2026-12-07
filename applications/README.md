@@ -7,20 +7,21 @@ XACP applications use the ARM Cortex-A9 processors and DDR memory of the ZZ9000 
 The current platform baseline is:
 
 ```text
-Firmware: XX19d-RIX
+Firmware: XX19f-RIX+
 Protocol: XACP v1.8
 ```
 
 ## Current compatibility
 
-XX19d-RIX / XACP v1.8 is the current public firmware baseline. It retains
+XX19f-RIX+ / XACP v1.8 is the current public firmware baseline. It retains
 the v1.7 high Core1 arena and existing service allocations. Consult each
 application's own README for minimum firmware requirements and validated
 features; new GPU/image capabilities must be queried before use.
 
 The XACP-compatible `zz9000.card` is required. Users moving from non-XACP
-firmware must install the driver included in the XX19d-RIX firmware package.
+firmware must install the driver included in the XX19f-RIX+ firmware package.
 The driver is unchanged from earlier XACP releases, including XX19c.
+[Download the current firmware package](https://github.com/Xanxi-Amiga/XACP-ZZ9000/releases/tag/XX19f-RIX%2B).
 
 Historical firmware builds are retained for reference, regression testing and documentation of the platform's evolution, but they are not required for normal use of current applications.
 
@@ -34,7 +35,7 @@ The only exception is the set of **very early fractal / Core1 demonstration prog
 | --------------------------------------- | ------------------------- | ---------------------------------------------- | -------------------- |
 | `ZZSID/ZZSIDPlayGUI/` | **[ZZSIDPlayGUI 1.0](ZZSID/ZZSIDPlayGUI/README.md)** | Commodore 64 SID music player; ARM Core1 reSID emulation, 1SID/2SID stereo and AHI output | Current |
 | `ZZMiniGL/` | **[ZZMiniGL Beta 1](ZZMiniGL/README.md)** | MiniGL 29.1 library: compatible 68k applications render through ARM Core1 and RasterIX | Beta / pre-release |
-| `ZZMIDI/`                               | **ZZMIDI**                | SoundFont MIDI synthesis using the ZZ9000 ARM  | Current              |
+| `ZZMIDI/`                               | **[ZZMIDI / ZZMIDIPlay 1.02](ZZMIDI/README.md)**                | SoundFont MIDI synthesis using the ZZ9000 ARM  | Current              |
 | `ZZVGMPlay/` | **[ZZVGMPlay 1.0](ZZVGMPlay/README.md)** | VGM/VGZ music, sound-chip emulation on Core1 | Current |
 | `ZZSpeech/`                             | **ZZSpeech**              | CMU Flite speech synthesis on ARM Core1        | Current              |
 | `ZZScreensaver/` | **[ZZScreensavers 1.2](ZZScreensaver/README.md)** | Earth/Julia on Core1; Solar Winds and Digital Rain via RasterIX (Digital Rain: approximately 60 FPS at 640x480) | Current |
@@ -49,6 +50,7 @@ The only exception is the set of **very early fractal / Core1 demonstration prog
 | `games/ZZQuakeGL/` | **[ZZQuakeGL 1.0](games/ZZQuakeGL/README.md)** | Original GLQuake renderer with FPGA RasterIX 3D acceleration | Current |
 | `games/ZZHalfLife/` | **[ZZHalfLife 1.0](games/ZZHalfLife/README.md)** | Half-Life on ARM Core1 with RasterIX acceleration; original Steam game data required | Current |
 | `games/ZZQuake2/` | **[ZZQuake2 1.0](games/ZZQuake2/README.md)** | Quake II with software, TinyGL and RasterIX renderers | Current |
+| `games/ZZQuake3/` | **[ZZQuake3 1.0](games/ZZQuake3/README.md)** | Quake III Arena on ARM Core1 with RasterIX rendering | Current |
 | `games/ZZVirtuaRacingRIX/` | **[ZZVirtuaRacingRIX 1.0](games/ZZVirtuaRacingRIX/README.md)** | Enhanced Virtua Racing Deluxe (32X), RasterIX 3D at 640x480, up to 60 displayed images/s | Current |
 | `games/ZZOpenLara/` | **[ZZOpenLara 1.0](games/ZZOpenLara/README.md)** | Tomb Raider I with software and RasterIX rendering | Current |
 | `games/ZZQuakeHighRes/`                 | **ZZQuake HighRes 1.0**   | Quake 640x480 / 800x600 / 1024x768 on Core1   | Current              |
@@ -56,7 +58,7 @@ The only exception is the set of **very early fractal / Core1 demonstration prog
 | `games/ZZRastan/`                       | **ZZRastan 1.0**          | Rastan arcade hardware recreation on ARM Core1 | Current              |
 | `games/ZZStrider/` | **[ZZStrider 1.0](games/ZZStrider/README.md)** | Strider / Capcom CPS-1 arcade emulation on ARM Core1 | Current |
 | `mpegplayer/`                           | **ZZ-MPEG**               | MPEG-1 video / MP2 audio playback              | Advanced Beta        |
-| `mp3/`                                  | **ZZMP3Play / ZZPlayGUI** | ARM-accelerated MP3 / MP2 playback             | Current / historical |
+| `mp3/`                                  | **[ZZPlayGUI 1.1](mp3/README.md)** | ARM-accelerated MP3 / MP2 playback (legacy CLI archived) | Current |
 | `mp3/`                                  | **zz9000.engine**          | AmigaAMP external ARM decoding engine          | Current / historical |
 | `mp3/`                                  | **mpega.library**          | XACP-backed MPEGA-compatible decoding          | Current / historical |
 | `benchmarks/`                           | **ZZBench GUI**           | 68k / ARM / memory bandwidth benchmark         | Current              |
@@ -96,7 +98,9 @@ ZZMIDI is an example of a persistent **Core0 firmware service**, unlike applicat
 
 The ZZMIDI firmware memory regions are protected by the XACP shared DDR allocation model.
 
-See the ZZMIDI directory for detailed release documentation and SoundFont recommendations.
+The standalone ZZMIDIPlay 1.02 update adds persistent default MIDI and SF2
+drawers and a new Workbench icon. It is bundled in the XX19f-RIX+ package.
+See the [ZZMIDI documentation](ZZMIDI/README.md) for release details and SoundFont recommendations.
 
 ---
 
@@ -261,7 +265,7 @@ Dedicated emulation of the original Mega Drive Virtua Racing cartridge, includin
 
 Sega Mega-CD / Sega CD emulation with CD audio, backup RAM, savestates, multi-disc support and Sega CD 32X compatibility. CHD is the recommended disc-image format.
 
-**Firmware:** XACP XX19c or a later compatible XACP release. XX19d-RIX or a later compatible firmware is recommended, with the matching `zz9000.card`.
+**Firmware:** XACP XX19c or a later compatible XACP release. XX19f-RIX+ or a later compatible firmware is recommended, with the matching `zz9000.card`.
 
 The original MD and SMS 1.1 releases remain in the [historical archive](emulators/ZZPicodrive/archive/).
 
@@ -379,10 +383,10 @@ Picasso96 display, input, files and audio.
 
 Four resolutions are supported: 320x240, 640x480, 800x600 and 1024x768.
 On an Amiga 4000/68060, `timedemo demo1` measured 106.5, 48.0, 35.2
-and 24.1 FPS respectively at 16-bit colour.
+and 24.1 FPS respectively at 16-bit colour with XX19d-RIX. See the [firmware benchmarks](../firmware/README.md#rasterix-performance-comparison) for the XX19f-RIX+ results.
 
 The Workbench icon defaults to **640x480**, **MUSIC=MP3** and **MAXFPS=50**.
-Firmware XX19d-RIX / XACP v1.8 and a matching `zz9000.card` are required.
+Firmware XX19d-RIX or later compatible XACP firmware and a matching `zz9000.card` are required. XX19f-RIX+ is recommended.
 Only the original Quake game (`id1`) is supported; mission packs and custom
 `GAME=` mods are not supported in version 1.0. Original Quake data must be
 supplied by the user; no commercial PAK files are included.
@@ -409,7 +413,7 @@ RadeonGL demonstrations and PiStorm3D demonstrations. The beta includes
 the original, unmodified PiStorm3D `gears` demo and its chrome texture.
 Other third-party applications and demos must be obtained separately.
 Not every MiniGL function or application is supported. Requirements:
-68060 with FPU, Picasso96 and XX19d-RIX / XACP v1.8.
+68060 with FPU, Picasso96 and XX19d-RIX or later compatible XACP firmware. XX19f-RIX+ is recommended.
 
 The Amiga binaries and corresponding sources are available as separate
 [pre-release assets](https://github.com/Xanxi-Amiga/XACP-ZZ9000/releases/tag/ZZMiniGL-Beta1). Keep `minigl.library` and
@@ -469,7 +473,7 @@ ports Quake II to ZZ9000 ARM Cortex-A9 Core1 with three rendering options:
 - ARM TinyGL software OpenGL: 320x240 and 640x480.
 - RasterIX FPGA hardware renderer: 320x240, 640x480 and 800x600.
 
-The RasterIX renderer requires firmware XX19d-RIX; the software and TinyGL
+The RasterIX renderer requires XX19d-RIX or later compatible firmware (XX19f-RIX+ recommended); the software and TinyGL
 modes remain compatible with XX19c. The Amiga 68k provides the launcher,
 Picasso96 display, input, file access and audio integration.
 
@@ -481,6 +485,22 @@ The eight Core1 executable variants are GPL-covered with corresponding source
 and build instructions. The separate Amiga 68k launcher and GUI are freeware.
 
 See [ZZQuake2 documentation](games/ZZQuake2/README.md).
+
+---
+
+# ZZQuake3 1.0
+
+Directory: [`games/ZZQuake3/`](games/ZZQuake3/README.md)
+
+[ZZQuake3 1.0](https://github.com/Xanxi-Amiga/XACP-ZZ9000/releases/tag/ZZQuake3-1.0) brings Quake III Arena (ioquake3 1.36) to the
+ZZ9000 ARM Core1 with RasterIX hardware acceleration. Full-screen 320x240,
+640x480 and 800x600, FAST/NORMAL/QUALITY graphics profiles, local single-player
+and bot matches, Workbench GUI, AHI or Paula SFX and MP3/MHI music.
+Network multiplayer is not supported. Requires a 68060, Picasso96, ZZ9000
+and original Quake III Arena 1.32 game data (not included).
+Recommended firmware: **XX19f-RIX+** or later XACP-compatible firmware.
+
+[Gameplay video](https://youtu.be/ynAn-ObFlGg) | [Documentation](games/ZZQuake3/README.md).
 
 ---
 
@@ -602,7 +622,7 @@ Main features:
 - Workbench game selection and ZZCPS1PadTest controller test and button-learning utility.
 - ROM recognition by size and CRC32.
 
-Requires current firmware XX19d-RIX or later XACP-compatible firmware.
+Requires XX19d-RIX or later XACP-compatible firmware. XX19f-RIX+ is recommended.
 Picasso96 and AHI are required. RasterIX and ZZ9000AX are not required.
 
 Original arcade ROMs are required and are not included. ZZCPS1 is

@@ -5,14 +5,14 @@ This directory contains the architecture, protocol, developer and historical doc
 The current public baseline is:
 
 ```text
-Firmware: XX19d-RIX
+Firmware: XX19f-RIX+
 Protocol: XACP v1.8
 ```
 
 Firmware build numbers and XACP protocol versions are separate.
 
 ```text
-XX19d-RIX  = public firmware build
+XX19f-RIX+ = public firmware build
 XACP v1.8  = protocol / ABI / shared-memory baseline
 ```
 
@@ -36,11 +36,11 @@ Technical documentation in this directory describes how that environment is impl
 
 # Current XACP baseline
 
-## XACP v1.8 - XX19d-RIX
+## XACP v1.8 - XX19f-RIX+
 
-XX19d-RIX is the current public firmware for the MNT ZZ9000. It includes
-RasterIX FPGA hardware 3D acceleration and the XACP v1.8 JPEG/PNG image
-service. The corresponding ARM firmware, FSBL, FPGA RTL and Vivado project
+XX19f-RIX+ is the current public firmware for the MNT ZZ9000. It includes
+the optimized RasterIX FPGA hardware 3D acceleration and the XACP v1.8
+JPEG/PNG Image Service API 1.4, with cooperative JPEG decoding. The corresponding ARM firmware, FSBL, FPGA RTL and Vivado project
 are provided with the firmware release and in the repository source tree.
 
 XACP v1.8 preserves the v1.7 high Core1 arena and established service
@@ -48,17 +48,22 @@ allocations. It adds a dedicated 1 MiB image-service transport window;
 applications should use the v1.8 SDK and query runtime capabilities.
 
 The AmigaOS JPEG/PNG datatypes remain separate development projects.
-ZZQuake2 1.0 and ZZScreensavers 1.1 (Solar Winds) have been released as
-separate application packages; neither is bundled in the firmware archive.
+XX19d-RIX introduced RasterIX and XACP v1.8; XX19f-RIX+ supersedes it.
+XX19e was an intermediate private firmware build and was never publicly
+distributed. The firmware package includes four audio players and ZZMiniGL
+Beta 1; games and screensavers remain separate application packages.
 
 Current references:
 
 - [XACP v1.8 developer notes](XACP_V1_8_DEVELOPER_NOTES.md)
-- [RasterIX FPGA and Vivado sources](FPGA_RASTERIX_SOURCE.md)
+- [RasterIX FPGA and Vivado sources - XX19f-RIX+](FPGA_RASTERIX_SOURCE_XX19f.md)
+- [Previous XX19d-RIX FPGA source guide](FPGA_RASTERIX_SOURCE_XX19d.md)
+- [Image Service ABI 1.4](IMAGE_SERVICE_V1_4.md)
 - [XACP SDK](../sdk/README.md)
-- [Firmware release XX19d-RIX](https://github.com/Xanxi-Amiga/XACP-ZZ9000/releases/tag/XX19d-RIX)
+- [Firmware release XX19f-RIX+](https://github.com/Xanxi-Amiga/XACP-ZZ9000/releases/tag/XX19f-RIX%2B)
 - [ZZQuake2 1.0 - Quake II](../applications/games/ZZQuake2/README.md)
-- [ZZScreensavers 1.1 - Solar Winds](../applications/ZZScreensaver/README.md)
+- [ZZQuake3 1.0 - Quake III Arena](../applications/games/ZZQuake3/README.md)
+- [ZZScreensavers 1.2 - Solar Winds and Digital Rain](../applications/ZZScreensaver/README.md)
 - [ZZMiniGL Beta 1 - MiniGL 29.1 for 68k software](../applications/ZZMiniGL/README.md)
 
 
@@ -353,13 +358,21 @@ ZZMIDI             persistent Core0 SoundFont / MIDI service
 ZZDoom             Core1 Doom engine
 ZZQuake            Core1 Quake engine
 ZZQuake2           Core1 Quake II: software, TinyGL and RasterIX FPGA
+ZZQuake3           Core1 Quake III Arena with RasterIX FPGA acceleration
+ZZQuakeGL          Core1 GLQuake with RasterIX FPGA acceleration
+ZZHalfLife         Core1 Half-Life with RasterIX FPGA acceleration
+ZZOpenLara         Core1 Tomb Raider I, software and RasterIX
+ZZVirtuaRacingRIX  Core1 Sega 32X emulation with RasterIX
 ZZDarkForcesNEXT   Core1 The Force Engine / Dark Forces port
 ZZPicoDrive        Core1 Mega Drive / Genesis emulator
 ZZRastan           Core1 arcade game recreation
 ZZSpeech           ARM-assisted speech synthesis
 ZZVGMPlay          Core1 VGM/VGZ game-music player
 ZZMiniGL           MiniGL 29.1: 68k application with Core1/RasterIX rendering
-ZZScreensavers     Core1 Earth/Julia and FPGA RasterIX Solar Winds
+ZZScreensavers     Core1 Earth/Julia and RasterIX Solar Winds/Digital Rain
+ZZSIDPlayGUI       Core1 SID music player
+ZZStrider          Core1 Capcom Strider arcade emulation
+ZZCPS1             Core1 Capcom CPS-1 arcade emulation
 ZZPPC              experimental PPC32 / FPU execution
 ZZ-MPEG            MPEG-1 / MP2 multimedia playback
 ZZPlayGUI          MP3 / MP2 playback
@@ -407,13 +420,13 @@ Development projects are not automatically part of the current stable public ABI
 Current public firmware:
 
 ```text
-../firmware/BOOT_XX19d-RIX.bin
+../firmware/BOOT_XX19f-RIX+.bin
 ```
 
 Corresponding public source:
 
 ```text
-../firmware/source/XX19d-RIX/
+../firmware/source/XX19f-RIX+/
 ```
 
 See:
@@ -456,7 +469,7 @@ shared-memory layout
 The current public baseline for new software is:
 
 ```text
-XX19d-RIX / XACP v1.8
+XX19f-RIX+ / XACP v1.8
 ```
 
 Historical combinations should only be used when explicitly required by older software.
@@ -569,7 +582,10 @@ docs/
 |-- README.md
 |-- WHY_XACP.md
 |-- XACP_V1_8_DEVELOPER_NOTES.md
-|-- FPGA_RASTERIX_SOURCE.md
+|-- FPGA_RASTERIX_SOURCE.md (compatibility index)
+|-- FPGA_RASTERIX_SOURCE_XX19f.md
+|-- FPGA_RASTERIX_SOURCE_XX19d.md
+|-- IMAGE_SERVICE_V1_4.md
 |-- XACP_V1_7_DEVELOPER_NOTES.md
 |-- XACP_V1_6_DEVELOPER_DOCUMENTATION.md
 `-- archives/
@@ -605,7 +621,8 @@ For developers targeting the current platform:
 
 ```text
 XACP_V1_8_DEVELOPER_NOTES.md
-FPGA_RASTERIX_SOURCE.md
+FPGA_RASTERIX_SOURCE_XX19f.md
+IMAGE_SERVICE_V1_4.md
 ../sdk/xacp_memory_map_v1_8.h
 ../sdk/README.md
 ```

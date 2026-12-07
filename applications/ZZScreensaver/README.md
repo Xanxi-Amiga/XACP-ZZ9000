@@ -73,7 +73,7 @@ ZZScreensaverS DEBUG PRESET 3 > RAM:ZZSW_3.txt
 
 ## Requirements and downloads
 
-Classic AmigaOS 3.x, MNT ZZ9000, Picasso96 and a matching XACP `zz9000.card` driver. RasterIX requires XX19d-RIX or later. See the [firmware release](https://github.com/Xanxi-Amiga/XACP-ZZ9000/releases/tag/XX19d-RIX).
+Classic AmigaOS 3.x, MNT ZZ9000, Picasso96 and a matching XACP `zz9000.card` driver. RasterIX requires XX19d-RIX or later. Recommended firmware: [XX19f-RIX+](https://github.com/Xanxi-Amiga/XACP-ZZ9000/releases/tag/XX19f-RIX%2B).
 
 - [ZZScreensavers 1.2](https://github.com/Xanxi-Amiga/XACP-ZZ9000/releases/tag/ZZScreensavers-1.2): complete LHA binary package (`ZZScreensavers-1.2.lha`) and corresponding Digital Rain GPL source.
 - [ZZScreensavers 1.1](https://github.com/Xanxi-Amiga/XACP-ZZ9000/releases/tag/ZZScreensavers-1.1): original Earth, Julia and Solar Winds binaries, icons, and corresponding Solar Winds GPL source (unchanged).

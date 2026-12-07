@@ -6,6 +6,10 @@ ZZQuake3 1.0 accompanies the release of **XX19f-RIX+**, a major step forward in 
 
 The game engine runs on the second ARM Cortex-A9 core of the ZZ9000, with hardware-accelerated 3D rendering by RasterIX. AmigaOS handles display, input, sound and file access through XACP.
 
+[Download ZZQuake3 1.0](https://github.com/Xanxi-Amiga/XACP-ZZ9000/releases/tag/ZZQuake3-1.0) | [Gameplay video](https://youtu.be/ynAn-ObFlGg)
+
+[![ZZQuake3 gameplay](https://img.youtube.com/vi/ynAn-ObFlGg/hqdefault.jpg)](https://youtu.be/ynAn-ObFlGg)
+
 ## Features
 
 - Full-screen gameplay at 320 x 240, 640 x 480 or 800 x 600.

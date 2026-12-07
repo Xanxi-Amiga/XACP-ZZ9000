@@ -31,7 +31,7 @@ The menus, the HUD and the sound are the game's, emulated as they are.
 - An Amiga with an MNT ZZ9000 and a 68020 or better.
 - **XACP XX19d-RIX firmware** or a later compatible XACP firmware with
   RasterIX, and its matching `zz9000.card` driver:
-  https://github.com/Xanxi-Amiga/XACP-ZZ9000/releases/tag/XX19d-RIX
+  Recommended firmware: [XX19f-RIX+](https://github.com/Xanxi-Amiga/XACP-ZZ9000/releases/tag/XX19f-RIX%2B).
   Official MNT firmware 1.0-1.13 and BlitterStudio firmware are not compatible.
   Without RasterIX the emulated 32X renderer can still run at about 20 FPS.
 - AmigaOS 3.x with Picasso96 (or a compatible RTG system) and the ZZ9000

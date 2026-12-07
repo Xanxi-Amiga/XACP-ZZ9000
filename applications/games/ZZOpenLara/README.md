@@ -20,6 +20,10 @@ XACP-compatible Picasso96 `zz9000.card` supplied with the XACP firmware.
 
 Software rendering (640x480) includes the final status/menu-bar drawing correction.
 
+Recommended firmware: **XX19f-RIX+** or later XACP-compatible firmware.
+The RasterIX renderer benefits from noticeably smoother gameplay with
+XX19f-RIX+. No precise comparative FPS gain is reported.
+
 ## Download and installation
 
 The **Amiga binary package** is attached to the corresponding

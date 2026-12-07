@@ -16,8 +16,8 @@ build and was never publicly distributed.
 XX19f-RIX+ is a highly optimized version of the original XACP RasterIX
 implementation introduced with XX19d-RIX.
 
-Benchmarks of previously released XACP games show frame-rate gains of
-**+12% to +41%** over XX19d-RIX, depending on the game and test.
+The release announces gains of +12% to +41%. The comparable benchmark
+results listed below show frame-rate gains of **+12.8% to +40.1%** over XX19d-RIX, depending on the game and test.
 All other tested RasterIX games for which precise benchmarking was not
 practical showed smoother gameplay. The latter is a qualitative
 observation, not a measured FPS gain.
@@ -27,7 +27,9 @@ observation, not a measured FPS gain.
 - Optimized RasterIX edge walking and registered edge look-ahead.
 - Burst framebuffer clear and dedicated DDR command-list reader.
 - Framebuffer write completion guard and colour/depth read credits.
-- RTG PAN reset correction.
+- RTG PAN reset fix: resolves an occasional duplicated display when
+  switching between applications using different screen resolutions.
+  This firmware fix was carried over from the unreleased XX19e firmware.
 - Image Service API 1.4: cooperative JPEG decoding, bounded tile output and
   stricter PNG and direct-render limits. AmigaOS datatypes are not included.
 - XACP v1.8 retained, with a 100 MHz FPGA clock, one TMU and 64-bit HP3.
@@ -38,7 +40,39 @@ The ARM, FSBL, BSP and FPGA source snapshot is under
 [`source/XX19f-RIX+/`](source/XX19f-RIX+/).
 The original FSBL and ARM ELF loadable segments have been verified against
 the BOOT. The cleaned source snapshot has not been rebuilt. See the source
-README and provenance record.
+README and provenance record. [FPGA source guide](../docs/FPGA_RASTERIX_SOURCE_XX19f.md).
+
+[Download XX19f-RIX+ firmware and sources](https://github.com/Xanxi-Amiga/XACP-ZZ9000/releases/tag/XX19f-RIX%2B)
+
+### RasterIX performance comparison
+
+Amiga 4000 / 68060 at 50 MHz / MNT ZZ9000. Results in FPS, without
+overclocking or adding a second TMU. N/A means no comparable previous
+measurement is available.
+
+| Application | Resolution | XX19d-RIX | XX19f-RIX+ | Gain |
+| --- | --- | ---: | ---: | ---: |
+| ZZQuakeGL | 320x240 | 106.5 | 120.1 | +12.8% |
+| ZZQuakeGL | 640x480 | 48.0 | 59.0 | +22.9% |
+| ZZQuakeGL | 800x600 | 35.2 | 42.0 | +19.3% |
+| ZZQuakeGL | 1024x768 | 24.1 | 28.1 | +16.6% |
+| ZZQuake2 (RasterIX) | 640x480 | 33.4 | 46.8 | +40.1% |
+| ZZQuake2 (RasterIX) | 800x600 | N/A | 37.4 | N/A |
+
+ZZOpenLara and ZZHalfLife also benefit from the RasterIX optimizations,
+with noticeably smoother gameplay. No precise comparative FPS gains
+are reported for these two games.
+
+### ZZMiniGL comparison (GLQuake R200, AHI enabled)
+
+| Resolution | XX19d-RIX | XX19f-RIX+ | Gain |
+| --- | ---: | ---: | ---: |
+| 320x240 | 25.0 | 24.9 | -0.4% |
+| 640x480 | 22.2 | 24.5 | +10.4% |
+| 800x600 | 18.6 | 22.4 | +20.4% |
+
+These are separate 68k application measurements. The gain depends on
+resolution; the 320x240 result is essentially unchanged.
 
 ## Qualified hardware configurations
 

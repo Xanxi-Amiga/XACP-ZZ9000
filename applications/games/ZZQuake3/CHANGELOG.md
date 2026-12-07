@@ -1,8 +1,9 @@
 # ZZQuake3 changelog
 
-## 1.0 (2026-12-05)
+## 1.0 (2026-12-07)
 
-First release. Recommended firmware: XX19f-RIX+ or later XACP-compatible firmware.
+Build dated 5 December 2026; first public release on 7 December 2026.
+Recommended firmware: XX19f-RIX+ or later XACP-compatible firmware.
 
 - Quake III Arena (ioquake3 1.36) on ZZ9000 Core1 with RasterIX rendering, 640x480, 800x600, 320x240.
 - PL330 DMA framebuffer copy enabled by default in all three resolutions for eligible screen modes;

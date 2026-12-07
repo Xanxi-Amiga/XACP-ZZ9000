@@ -7,7 +7,7 @@ branch.
 Current public baseline:
 
 ```text
-Firmware: XX19d-RIX
+Firmware: XX19f-RIX+
 Protocol: XACP v1.8
 ```
 
@@ -15,12 +15,15 @@ Firmware build numbers and XACP protocol versions are separate.
 
 ## Current memory-map headers
 
-For XX19d-RIX use `xacp_memory_map_v1_8.h`. It extends v1.7 without moving
+For XX19f-RIX+ and XX19d-RIX use `xacp_memory_map_v1_8.h`. It extends v1.7 without moving
 the high Core1 arena and reserves framebuffer-relative `0x06300000..0x06400000`
 (ARM physical `0x06500000..0x06600000`) for the JPEG/PNG image service.
 
 The image-service ABI is defined by `xacp_image_service.h` (opcode `0x0220`,
-service version 1.3). The `amiga/` directory contains an example 68k client.
+service version 1.4 with XX19f-RIX+; XX19d-RIX introduced version 1.3).
+The `amiga/` directory contains an example 68k client. Clients must check
+service capabilities and handle cooperative JPEG decoding and BUSY status.
+See [Image Service ABI 1.4](../docs/IMAGE_SERVICE_V1_4.md).
 GPU command submission definitions are in `zz_rasterix_submit.h` and must be
 capability-checked independently of the image-service API.
 
@@ -114,7 +117,7 @@ physical addresses and must not be treated as framebuffer-relative offsets.
 For current development, use the explicitly validated combination:
 
 ```text
-XX19d-RIX
+XX19f-RIX+
 XACP v1.8
 matching application binaries and shared-memory definitions
 ```
@@ -141,8 +144,8 @@ being introduced as undocumented hard-coded DDR addresses.
 
 ## Application-level MiniGL compatibility
 
-[ZZMiniGL Beta 1](../applications/ZZMiniGL/README.md) is a separately
-distributed MiniGL 29.1 shared-library implementation for 68060 Amigas
+[ZZMiniGL Beta 1](../applications/ZZMiniGL/README.md) is available separately and in the XX19f-RIX+ firmware package. It is a
+MiniGL 29.1 shared-library implementation for 68060 Amigas
 with a ZZ9000. It translates compatible 68k MiniGL commands to the
 ARM Core1 and RasterIX rendering backend. This is not a new firmware
 service or a general-purpose SDK implementation; applications must use

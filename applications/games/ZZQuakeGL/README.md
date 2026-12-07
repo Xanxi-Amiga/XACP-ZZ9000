@@ -8,12 +8,12 @@ Four resolutions are supported without changing the firmware or FPGA bitstream.
 
 `timedemo demo1`, Amiga 4000/68060 with ZZ9000, 16-bit Picasso96 screen:
 
-| Resolution | FPS |
-| --- | ---: |
-| 320 x 240 | 106.5 |
-| 640 x 480 | 48.0 |
-| 800 x 600 | 35.2 |
-| 1024 x 768 | 24.1 |
+| Resolution | XX19d-RIX (FPS) | XX19f-RIX+ (FPS) | Gain |
+| --- | ---: | ---: | ---: |
+| 320 x 240 | 106.5 | 120.1 | +12.8% |
+| 640 x 480 | 48.0 | 59.0 | +22.9% |
+| 800 x 600 | 35.2 | 42.0 | +19.3% |
+| 1024 x 768 | 24.1 | 28.1 | +16.6% |
 
 Results are measurements on the development machine, not guarantees for other systems. The 1024 x 768 build uses a dedicated DDR framebuffer layout.
 
@@ -26,7 +26,7 @@ Results are measurements on the development machine, not guarantees for other sy
 ## Requirements
 
 - AmigaOS 3.0 or later, Picasso96, Amiga with MNT ZZ9000
-- XACP-compatible `zz9000.card` and **XX19d-RIX** firmware (or another firmware explicitly compatible with its RasterIX G4C interface)
+- XACP-compatible `zz9000.card` and **XX19d-RIX** or later firmware explicitly compatible with its RasterIX G4C interface. Recommended firmware: **XX19f-RIX+** or later XACP-compatible firmware.
 - Original Quake data, shareware or registered; game PAK files are not included
 
 ## Installation

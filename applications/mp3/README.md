@@ -7,7 +7,7 @@ The XACP audio path uses the ZZ9000 ARM Cortex-A9 to perform MPEG audio decoding
 The current recommended platform baseline is:
 
 ```text
-Firmware:  XX19d-RIX
+Firmware:  XX19f-RIX+
 Protocol:  XACP v1.8
 ```
 
@@ -154,7 +154,7 @@ The same general XACP principles were subsequently reused for more advanced proj
 The current recommended XACP installation is:
 
 ```text
-BOOT_XX19d-RIX.bin
+BOOT_XX19f-RIX+.bin
 XACP v1.8
 matching zz9000.card
 ```
@@ -238,7 +238,7 @@ ZZPlayGUI 1.1 is the current graphical MP3 / MP2 player. The XACP-backed
 The current XACP platform baseline is:
 
 ```text
-Firmware XX19d-RIX
+Firmware XX19f-RIX+
 XACP v1.8
 ```
 

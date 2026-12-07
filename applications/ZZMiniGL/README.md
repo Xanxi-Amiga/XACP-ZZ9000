@@ -1,6 +1,6 @@
 # ZZMiniGL for ZZ9000 - Beta 1
 
-**MiniGL 29.1 compatibility library for AmigaOS 3.x, a physical MNT ZZ9000, XACP v1.8, public firmware XX19d-RIX and FPGA RasterIX.**
+**MiniGL 29.1 compatibility library for AmigaOS 3.x, a physical MNT ZZ9000, XACP v1.8, firmware XX19d-RIX or later compatible XACP firmware and FPGA RasterIX.**
 
 ZZMiniGL provides a functional but incomplete subset of the `minigl.library` 29.1 interface (dispatch ABI 5). Unmodified compatible AmigaOS 68k applications run on the 68060; their MiniGL commands are passed through the ZZ9000 ARM Cortex-A9 Core1 to the RasterIX FPGA renderer. The completed 16-bit image is presented through Picasso96.
 
@@ -9,7 +9,7 @@ This is **Beta 1**, not a complete MiniGL or OpenGL implementation.
 ## Requirements
 
 - AmigaOS 3.x with a **68060 and FPU**, a physical ZZ9000 and Picasso96.
-- Public ZZ9000 firmware **XX19d-RIX** with XACP v1.8 and RasterIX.
+- ZZ9000 firmware **XX19d-RIX** or later compatible XACP firmware with XACP v1.8 and RasterIX. Recommended firmware: **XX19f-RIX+** or later XACP-compatible firmware.
 - A ZZ9000 Picasso96 16-bit mode of **320x240**, **640x480** or **800x600**.
 - AHI sound for the tested GLQuake configurations.
 
@@ -69,6 +69,17 @@ The following `timedemo demo1` results were measured with **development build A8
 | 800x600 | 19.4 FPS | 18.6 FPS |
 
 A separate **A8.29** hardware run confirmed **22.2 FPS at 640x480 with AHI**. The other resolutions were not remeasured on A8.29. These results are observations on the stated hardware, not performance guarantees.
+
+### Firmware comparison (GLQuake R200 with AHI)
+
+| Resolution | XX19d-RIX | XX19f-RIX+ | Gain |
+| --- | ---: | ---: | ---: |
+| 320x240 | 25.0 | 24.9 | -0.4% |
+| 640x480 | 22.2 | 24.5 | +10.4% |
+| 800x600 | 18.6 | 22.4 | +20.4% |
+
+Results in FPS on the development A4000/68060 at 50 MHz. The 320x240
+result is essentially unchanged; gains are resolution-dependent.
 
 ## Known limitations
 

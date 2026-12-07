@@ -53,8 +53,8 @@ Digital Rain), ZZVGMPlay and other experimental engines.
 **XX19f-RIX+ is a highly optimized version of our original RasterIX
 implementation for the MNT ZZ9000, introduced with XX19d-RIX.**
 
-Benchmarks of previously released XACP games show frame-rate gains of
-**+12% to +41%** over XX19d-RIX, depending on the game and test.
+The release announces gains of +12% to +41%. The comparable benchmark
+results listed below show frame-rate gains of **+12.8% to +40.1%** over XX19d-RIX, depending on the game and test.
 All other tested RasterIX games for which precise benchmarking was not
 practical showed smoother gameplay. The latter is a qualitative
 observation, not a measured FPS gain.
@@ -63,9 +63,35 @@ These gains are achieved without overclocking or adding a second texture
 mapping unit. The FPGA pipeline improvements include optimized edge walking,
 registered edge look-ahead, burst framebuffer clear, a dedicated DDR command-list
 reader, framebuffer write completion protection and colour/depth read credits.
-It also includes an RTG PAN reset correction and Image Service API 1.4 with
-cooperative JPEG decoding. XACP v1.8 is retained, with a
-100 MHz FPGA clock, one TMU and a 64-bit HP3 interface.
+It also includes Image Service API 1.4 with cooperative JPEG decoding.
+RTG PAN reset fix: resolves an occasional duplicated display when
+switching between applications using different screen resolutions.
+This firmware fix was carried over from the unreleased XX19e firmware.
+XACP v1.8 is retained, with a 100 MHz FPGA clock, one TMU and a 64-bit HP3 interface.
+
+- [Download XX19f-RIX+ firmware and sources](https://github.com/Xanxi-Amiga/XACP-ZZ9000/releases/tag/XX19f-RIX%2B)
+
+### RasterIX performance comparison
+
+Amiga 4000 / 68060 at 50 MHz / MNT ZZ9000. Results in FPS, without
+overclocking or adding a second TMU. N/A means no comparable previous
+measurement is available.
+
+| Application | Resolution | XX19d-RIX | XX19f-RIX+ | Gain |
+| --- | --- | ---: | ---: | ---: |
+| ZZQuakeGL | 320x240 | 106.5 | 120.1 | +12.8% |
+| ZZQuakeGL | 640x480 | 48.0 | 59.0 | +22.9% |
+| ZZQuakeGL | 800x600 | 35.2 | 42.0 | +19.3% |
+| ZZQuakeGL | 1024x768 | 24.1 | 28.1 | +16.6% |
+| ZZQuake2 (RasterIX) | 640x480 | 33.4 | 46.8 | +40.1% |
+| ZZQuake2 (RasterIX) | 800x600 | N/A | 37.4 | N/A |
+
+ZZOpenLara and ZZHalfLife also benefit from the RasterIX optimizations,
+with noticeably smoother gameplay. No precise comparative FPS gains
+are reported for these two games.
+
+For the separate GLQuake R200 / ZZMiniGL comparison, see the
+[firmware benchmarks](firmware/README.md#zzminigl-comparison-glquake-r200-ahi-enabled).
 
 ## Qualified hardware configurations
 
@@ -127,7 +153,7 @@ The ZZQuake2 software and ARM TinyGL renderers, as well as the ZZOpenLara softwa
 - [Firmware and corresponding sources](firmware/README.md)
 - [XACP v1.8 developer notes](docs/XACP_V1_8_DEVELOPER_NOTES.md)
 - [Image service and GPU SDK](sdk/README.md)
-- [RasterIX FPGA source guide](docs/FPGA_RASTERIX_SOURCE.md)
+- [RasterIX FPGA source guide](docs/FPGA_RASTERIX_SOURCE_XX19f.md)
 
 ## ZZQuake3 1.0 - Quake III Arena on classic Amiga
 

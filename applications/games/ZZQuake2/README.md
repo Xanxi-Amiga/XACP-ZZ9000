@@ -19,10 +19,21 @@ supported by the public GUI.
 | RasterIX FPGA | 0.10.3 | 320x240, 640x480, 800x600 |
 
 The software and ARM TinyGL renderers are compatible with XX19c firmware.
-**Upgrading to XX19d-RIX (XACP v1.8) is recommended** to benefit from the
+**Upgrading to XX19f-RIX+ (XACP v1.8) is recommended** to benefit from the
 RasterIX hardware-accelerated OpenGL renderer integrated into the ZZ9000
 FPGA. RasterIX requires XX19d-RIX or a later explicitly compatible XACP
 firmware; TinyGL itself runs in software on the ARM Core1.
+
+### RasterIX performance with XX19f-RIX+
+
+| Resolution | XX19d-RIX (FPS) | XX19f-RIX+ (FPS) | Gain |
+| --- | ---: | ---: | ---: |
+| 640x480 | 33.4 | 46.8 | +40.1% |
+| 800x600 | N/A | 37.4 | N/A |
+
+Measured on Amiga 4000 / 68060 at 50 MHz / ZZ9000. N/A indicates no
+comparable previous measurement; no new game binary is required for these
+firmware-side optimizations.
 
 ## Requirements
 
@@ -31,7 +42,7 @@ firmware; TinyGL itself runs in software on the ARM Core1.
   Users moving from non-XACP firmware must install the driver supplied
   with the XACP firmware; it is unchanged from earlier XACP releases.
 - An XACP-compatible firmware. Software and TinyGL are compatible with
-  XX19c; XX19d-RIX is recommended for its hardware RasterIX renderer.
+  XX19c; RasterIX requires XX19d-RIX or later, with XX19f-RIX+ recommended.
 - Quake II demo or full-game data from a lawful source. No PAK files are
   included with ZZQuake2.
 - Optional MP3 soundtrack files encoded at **128 kbps maximum**, using a

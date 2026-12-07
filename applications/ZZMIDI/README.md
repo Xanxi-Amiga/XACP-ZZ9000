@@ -73,9 +73,9 @@ ZZMIDI 1.01 and the ZZMIDIPlay 1.02 update require:
 
 Current recommended firmware:
 
-**Firmware XX19d-RIX / XACP v1.8**
+**Firmware XX19f-RIX+ / XACP v1.8**
 
-https://github.com/Xanxi-Amiga/XACP-ZZ9000/releases/tag/XX19d-RIX
+https://github.com/Xanxi-Amiga/XACP-ZZ9000/releases/tag/XX19f-RIX%2B
 
 XX19c keeps the XACP v1.7 ABI and fixes the Core0/Core1 startup conflict that could occur when a Core1 application was launched while ZZMIDI realtime was active.
 
@@ -241,7 +241,7 @@ Its source code and documentation are retained for historical reference under:
 archive/ZZMIDIPlay-v0.5/
 ```
 
-**ZZMIDIPlay v0.5 is not compatible with the current XX19c / XACP v1.7 baseline.**
+**ZZMIDIPlay v0.5 is not compatible with the current XACP baseline (XX19c and later compatible firmware).**
 
 Use the current ZZMIDIPlay 1.02 update or the player included in ZZMIDI 1.01 instead.
 
@@ -276,7 +276,7 @@ The historical ZZMIDIPlay v0.5 source remains available in the archive because i
 
 ### Firmware
 
-The XACP / XX19c firmware is a separate project and is distributed under its own open-source licensing terms.
+The XACP firmware is a separate project and is distributed under its own open-source licensing terms.
 
 ### Third-party components
 

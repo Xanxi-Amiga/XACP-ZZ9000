@@ -17,7 +17,7 @@ The 68000, Z80, CPS-A/CPS-B video hardware and sound chips are emulated on Core1
 ## Requirements
 
 - AmigaOS 3.x, 68030 or better (target configuration), MNT ZZ9000.
-- Requires current firmware XX19d-RIX or later XACP-compatible firmware.
+- Requires XX19d-RIX or later XACP-compatible firmware. Recommended firmware: **XX19f-RIX+** or later XACP-compatible firmware.
 - Compatible `zz9000.card`, Picasso96 640x480 32-bit screen mode, AHI configured for audio.
 - Your own legally obtained ROM files. No game ROMs are included.
 
