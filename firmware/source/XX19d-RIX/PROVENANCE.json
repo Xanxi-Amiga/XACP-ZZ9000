@@ -12,7 +12,7 @@
   "fsbl_sha256": "e50e1d55a01e6248811ca1a913db6e1f9520b7369d3be4a1c18698450da1c97e",
   "note": "Identity proven from archived BOOT9 SHA-256 and supplied BOOT image. Clean source snapshot not independently rebuilt with Vivado in this environment.",
   "original_xpr_sha256": "5ade332e7bf57e91fb8e6e61f5268ae6f89b66a109a6bb03749b15a20ec50930",
-  "rasterix_upstream_commit": "9269a01c9bd4c3342bfa70ef8e3cdd751c15c6d0",
+  "rasterix_upstream_commit": "f5bc639a7759e71bbc6dfc0ec355cbfd88d846f8",
   "release": "XX19d-RIX",
   "released_xpr_sha256": "9654a836d6bbf22845f1a268508263b0435fd00467167e995ea3f951b57009e9",
   "source_distribution": "Vivado project metadata was adjusted for relocation and vendor-generated build products omitted; no post-cleanup rebuild performed",

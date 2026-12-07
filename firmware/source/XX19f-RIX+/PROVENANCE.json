@@ -15,7 +15,7 @@
   "previous_boot_sha256": "901393712ca3056ffe8e8895afc08b553d3c50590648d3182a56b1ab2e0ef23b",
   "source_cleanup": "Comment-only HDL edits; non-ASCII comment characters normalized. Obsolete static precheck omitted; credit simulation launcher path corrected.",
   "hdl_code_comparison": "Non-comment token sequences of production HDL identical to supplied FPGA source; no new synthesis or simulation performed.",
-  "rasterix_upstream_commit_inherited_from_xx19d": "9269a01c9bd4c3342bfa70ef8e3cdd751c15c6d0",
+  "rasterix_upstream_commit_inherited_from_xx19d": "f5bc639a7759e71bbc6dfc0ec355cbfd88d846f8",
   "source_manifest": "SOURCE_FILE_SHA256SUMS.txt",
   "elf_hash_origin": "Original ELF inputs supplied and hashed; their nonempty PT_LOAD segments compared against the BOOT.",
   "fsbl_elf_sha256": "e50e1d55a01e6248811ca1a913db6e1f9520b7369d3be4a1c18698450da1c97e",
