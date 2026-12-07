@@ -1,5 +1,5 @@
 /*
- * XACP Image Service ABI v1.3
+ * XACP Image Service ABI v1.4
  *
  * Copyright (C) 2026 Xanxi
  * SPDX-License-Identifier: 0BSD
@@ -19,7 +19,7 @@ typedef uint32_t xacp_img_u32;
 #endif
 
 #define XACP_IMAGE_OPCODE                    0x0220UL
-#define XACP_IMAGE_SERVICE_VERSION           0x00010003UL /* 1.3 */
+#define XACP_IMAGE_SERVICE_VERSION           0x00010004UL /* 1.4 */
 
 /* Subcommands in command.param1. */
 #define XACP_IMAGE_CMD_QUERY                 0UL
@@ -44,6 +44,7 @@ typedef uint32_t xacp_img_u32;
 #define XACP_IMAGE_CAP_CANCEL                (1UL << 20)
 #define XACP_IMAGE_CAP_SCALE_FIT             (1UL << 21)
 #define XACP_IMAGE_CAP_JPEG_ROW_STREAM       (1UL << 22)
+#define XACP_IMAGE_CAP_COOPERATIVE_DECODE    (1UL << 23)
 
 #define XACP_IMAGE_FMT_UNKNOWN               0UL
 #define XACP_IMAGE_FMT_JPEG                  1UL
@@ -67,14 +68,20 @@ typedef uint32_t xacp_img_u32;
  * layouts can still be rejected by the independent decoder-memory budget. */
 #define XACP_IMAGE_MAX_PIXELS                (24UL * 1024UL * 1024UL)
 /* stb_image's PNG path still materialises full inflate/output buffers. Keep a
- * separate conservative PNG ceiling until a dedicated streaming PNG backend
- * is substituted. This does not affect WarpJPEG integration. */
-#define XACP_IMAGE_PNG_MAX_PIXELS            (8UL * 1024UL * 1024UL)
+ * separate very conservative PNG ceiling until a dedicated cooperative PNG backend
+ * is substituted. */
+#define XACP_IMAGE_PNG_MAX_PIXELS            (1UL * 1024UL * 1024UL)
 #define XACP_IMAGE_MAX_OUTPUT_BYTES          (XACP_IMAGE_MAX_PIXELS * 4UL)
 /* Input spool (max 32 MiB) + decoder allocations (max 72 MiB) leaves at
  * least 24 MiB of the 128 MiB Core0 newlib heap nominally outside the image
  * service's own hard budgets. */
 #define XACP_IMAGE_DECODER_HEAP_BUDGET       (72UL * 1024UL * 1024UL)
+/* Keep individual firmware visits short enough that Core0 can return to the
+ * main ZZ9000 service loop between image bands. */
+#define XACP_IMAGE_TILE_MAX_ROWS              16UL
+/* DIRECT_P96 remains a small-image diagnostic path in 1.4. Larger images must
+ * use GET_TILE until direct rendering itself is made cooperative. */
+#define XACP_IMAGE_DIRECT_P96_MAX_PIXELS      (128UL * 1024UL)
 
 /* Service-specific errors in command.error. */
 #define XACP_IMAGE_ERR_NONE                  0x0000UL
@@ -96,7 +103,7 @@ typedef uint32_t xacp_img_u32;
 #define XACP_IMAGE_ERR_BAD_P96_DEST          0x2210UL
 #define XACP_IMAGE_ERR_SCALE                  0x2211UL
 
-/* DECODE request (v1.3):
+/* DECODE request (v1.4):
  *   param2 = maximum output width  (0 = native)
  *   param3 = maximum output height (0 = native)
  * The service never upscales and preserves aspect ratio.
@@ -110,7 +117,10 @@ typedef uint32_t xacp_img_u32;
  *   param3 = output RGBA byte count
  *   param4 = source format
  *
- * JPEG GET_TILE is sequential in v1.3: y must equal the next output row.
+ * JPEG GET_TILE is sequential in v1.4: y must equal the next output row.
+ * JPEG DECODE may remain BUSY while Core0 advances entropy/IDCT work in
+ * bounded slices; clients should poll status rather than assume one-shot
+ * completion.
  */
 
 /* Existing XACP command layout.  All fields are naturally big-endian when

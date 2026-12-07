@@ -6,14 +6,16 @@ XACP uses the ZZ9000 ARM Cortex-A9 cores and DDR memory as a general
 coprocessor platform while AmigaOS handles host integration such as RTG,
 input, files, GUI, AHI audio and CAMD MIDI.
 
-Current public baseline:
+Current firmware:
 
 ```text
-Firmware: XX19d-RIX
+Firmware: XX19f-RIX+
 Protocol: XACP v1.8
 ```
 
 Firmware build numbers and XACP protocol versions are separate.
+XX19f-RIX+ succeeds XX19d-RIX. XX19e was an intermediate private firmware
+build and was never publicly distributed.
 
 ## Why XACP?
 
@@ -41,22 +43,72 @@ synthesis and shared multimedia operations.
 ### Core1 applications
 
 Complete engines can be dynamically loaded onto the second Cortex-A9. Current
-projects include ZZDoom, ZZQuake, ZZQuake HighRes, ZZQuake2, ZZQuakeGL,
+projects include ZZDoom, ZZQuake, ZZQuake HighRes, ZZQuake2, ZZQuakeGL, ZZQuake3,
 ZZVirtuaRacingRIX, ZZHalfLife, ZZDarkForcesNEXT, ZZPicoDrive, ZZRastan,
 ZZStrider, ZZCPS1, ZZPPC, ZZSpeech, ZZScreensavers (Earth, Julia, Solar Winds and
 Digital Rain), ZZVGMPlay and other experimental engines.
 
+## XX19f-RIX+ - Major RasterIX performance update
+
+**XX19f-RIX+ is a highly optimized version of our original RasterIX
+implementation for the MNT ZZ9000, introduced with XX19d-RIX.**
+
+Benchmarks of previously released XACP games show frame-rate gains of
+**+12% to +41%** over XX19d-RIX, depending on the game and test.
+All other tested RasterIX games for which precise benchmarking was not
+practical showed smoother gameplay. The latter is a qualitative
+observation, not a measured FPS gain.
+
+These gains are achieved without overclocking or adding a second texture
+mapping unit. The FPGA pipeline improvements include optimized edge walking,
+registered edge look-ahead, burst framebuffer clear, a dedicated DDR command-list
+reader, framebuffer write completion protection and colour/depth read credits.
+It also includes an RTG PAN reset correction and Image Service API 1.4 with
+cooperative JPEG decoding. XACP v1.8 is retained, with a
+100 MHz FPGA clock, one TMU and a 64-bit HP3 interface.
+
+## Qualified hardware configurations
+
+- Amiga 4000 / CyberStorm MK I / 68060 at 50 MHz / MNT ZZ9000.
+- Amiga 4000 / 68030 at 25 MHz / MNT ZZ9000.
+
+Both configurations use Zorro III. Qualification applies to the firmware;
+individual applications retain their own CPU and software requirements
+(in particular, ZZMiniGL Beta 1 requires a 68060).
+
+## Complete firmware package
+
+`XACP.XX19f-RIX+.firmware.package.zip` includes:
+
+- Complete `BOOT_XX19f-RIX+.bin` firmware image.
+- Required XACP-compatible Picasso96 `zz9000.card`.
+- ZZScanlines, ZZScanlinesGUI with Workbench icon, and ZZFwUpdate.
+- **ZZPlayGUI 1.1** - MP3/MP2 playback, with Workbench icon.
+- **ZZMIDIPlay 1.02** - General MIDI/SoundFont playback, with icon;
+  the complete ZZMIDI 1.01 archive is also supplied separately in the MIDI drawer.
+- **ZZVGMPlay 1.0** - VGM/VGZ playback, with icon and matching Core1 payload.
+- **ZZSIDPlayGUI 1.0** - C64 SID playback, with icon and embedded Core1 engine.
+- XACP `mpega.library` and the published AmigaAMP `zz9000.engine`.
+- ZZMiniGL Beta 1 (optional, private application drawer only).
+- Installation guide, component documentation, credits, licenses and SHA-256 checksums.
+
+The driver and tools are unchanged from the XX19d-RIX package. The four
+audio players and MiniGL are optional AmigaOS applications. No games,
+AmigaAMP executable or AmigaOS JPEG/PNG datatypes are included.
+
 ## XACP v1.8  -  RasterIX and image decoding
 
-XX19d-RIX adds the RasterIX hardware 3D renderer to the ZZ9000 FPGA and
-introduces XACP v1.8 with a dedicated JPEG/PNG image-service window. The
+XX19d-RIX introduced the RasterIX hardware 3D renderer to the ZZ9000 FPGA and
+introduced XACP v1.8 with a dedicated JPEG/PNG image-service window. The
 AmigaOS datatype clients are in development and will be released later.
 
-RasterIX is now used by seven released XACP applications (counting Solar Winds
-and Digital Rain as separate executables within ZZScreensavers):
+With the release of ZZQuake3 1.0 alongside XX19f-RIX+, eight released XACP
+applications now use RasterIX (counting Solar Winds and Digital Rain
+separately within ZZScreensavers):
 
 - [ZZHalfLife 1.0](https://github.com/Xanxi-Amiga/XACP-ZZ9000/releases/tag/ZZHalfLife-1.0) - Half-Life running on ARM Core1 with FPGA RasterIX rendering at 320x240, 640x480 and 800x600. Requires original Steam game data. [Video](https://youtu.be/EkbUq131PZ8).
 - [ZZQuake2 1.0](https://github.com/Xanxi-Amiga/XACP-ZZ9000/releases/tag/ZZQuake2-1.0) - Quake II with software, TinyGL and FPGA RasterIX renderers.
+- [ZZQuake3 1.0](https://github.com/Xanxi-Amiga/XACP-ZZ9000/releases/tag/ZZQuake3-1.0) - Quake III Arena on ARM Core1 with hardware-accelerated RasterIX rendering at 320x240, 640x480 and 800x600. Released alongside XX19f-RIX+. [Video](https://youtu.be/ynAn-ObFlGg).
 - [ZZQuakeGL 1.0](https://github.com/Xanxi-Amiga/XACP-ZZ9000/releases/tag/ZZQuakeGL-1.0) - Original GLQuake renderer with RasterIX FPGA hardware acceleration at 320x240 to 1024x768. [Video](https://youtu.be/cV312wjwoPc).
 - [ZZScreensaverR 1.0 (ZZScreensavers 1.2)](https://github.com/Xanxi-Amiga/XACP-ZZ9000/releases/tag/ZZScreensavers-1.2) - Matrix-style Digital Rain at approximately 60 FPS in 640x480 RGB565 across all three presets. [Video](https://youtu.be/gXnYjHUTfBw).
 - [ZZScreensaverS (ZZScreensavers 1.2)](https://github.com/Xanxi-Amiga/XACP-ZZ9000/releases/tag/ZZScreensavers-1.2) - FPGA-accelerated Solar Winds.
@@ -69,13 +121,49 @@ application engine remains on a real 68060; the ZZ9000 ARM Core1 and
 RasterIX FPGA accelerate the rendering. This differs from ZZQuakeGL,
 which runs the Quake engine and GL renderer on Core1.
 
-The ZZQuake2 software and ARM TinyGL renderers, as well as the ZZOpenLara software renderer, remain compatible with XX19c. RasterIX acceleration requires XX19d-RIX.
+The ZZQuake2 software and ARM TinyGL renderers, as well as the ZZOpenLara software renderer, remain compatible with XX19c. RasterIX acceleration requires XX19d-RIX or a later compatible firmware.
 
-- [Firmware XX19d-RIX release](https://github.com/Xanxi-Amiga/XACP-ZZ9000/releases/tag/XX19d-RIX)
+- [Previous firmware XX19d-RIX release](https://github.com/Xanxi-Amiga/XACP-ZZ9000/releases/tag/XX19d-RIX)
 - [Firmware and corresponding sources](firmware/README.md)
 - [XACP v1.8 developer notes](docs/XACP_V1_8_DEVELOPER_NOTES.md)
 - [Image service and GPU SDK](sdk/README.md)
 - [RasterIX FPGA source guide](docs/FPGA_RASTERIX_SOURCE.md)
+
+## ZZQuake3 1.0 - Quake III Arena on classic Amiga
+
+**ZZQuake3 1.0 accompanies the release of XX19f-RIX+ and showcases the
+major step forward in RasterIX performance on the ZZ9000.**
+
+Based on ioquake3 1.36, the game engine runs on ARM Core1 with FPGA
+RasterIX hardware acceleration. It offers full-screen gameplay at
+320x240, 640x480 and 800x600, three graphics profiles (FAST, NORMAL and
+QUALITY), single-player gameplay and Skirmish matches with bots, keyboard
+and mouse input (including AZERTY), AHI or Paula sound effects, MP3 music
+through the ZZ9000 or MHI, and a Workbench graphical launcher with saved
+settings. Demo playback and benchmark mode are included.
+
+### ZZQuake3 performance
+
+Amiga 4000 / 68060 at 50 MHz, ZZ9000 with XX19f-RIX+, 16-bit Picasso96
+screen, `TIMEDEMO four` (1,260 frames), without sound or music:
+
+| Profile | 320x240 | 640x480 | 800x600 |
+|---|---:|---:|---:|
+| FAST | 62.1 | 46.6 | 37.0 |
+| NORMAL | 45.5 | 29.9 | 23.6 |
+| QUALITY | 37.7 | 25.9 | 20.7 |
+
+Results in FPS. Actual gameplay performance depends on settings and scene.
+
+Requires a 68060, MNT ZZ9000, Picasso96 and original Quake III Arena
+1.32 game data (not included). The recommended firmware is **XX19f-RIX+ or
+later XACP-compatible firmware**. The Windows ZZQ3Data utility and manual
+preparation instructions are provided. Network multiplayer is not supported
+in this release, but may be added in a future version.
+
+- [ZZQuake3 1.0 release](https://github.com/Xanxi-Amiga/XACP-ZZ9000/releases/tag/ZZQuake3-1.0)
+- [Installation, documentation and credits](applications/games/ZZQuake3/README.md)
+- [ZZQuake3 1.0 gameplay video](https://youtu.be/ynAn-ObFlGg)
 
 ## XACP v1.7 (retained memory layout)
 
@@ -99,7 +187,7 @@ docs/XACP_V1_7_DEVELOPER_NOTES.md
 sdk/xacp_memory_map_v1_7.h
 ```
 
-## XX19c stability update (previous release)
+## XX19c stability update (historical release)
 
 XX19c supersedes XX19b while keeping the XACP v1.7 ABI and shared-memory map
 unchanged.
@@ -115,22 +203,25 @@ firmware growth cannot silently reach the framebuffer at `0x00200000`.
 ## Current firmware
 
 ```text
-firmware/BOOT_XX19d-RIX.bin
+firmware/BOOT_XX19f-RIX+.bin
 ```
 
-Corresponding source:
+ARM firmware, FSBL, BSP and FPGA source snapshot:
 
 ```text
-firmware/source/XX19d-RIX/
+firmware/source/XX19f-RIX+/
 ```
 
-Historical builds and source remain archived for regression testing.
+The original BOOT and ARM/FSBL payloads have been verified. The cleaned
+source snapshot has not been independently rebuilt. Historical builds and
+source remain available for regression testing.
+The preceding public BOOT is `firmware/archive/BOOT_XX19d-RIX.bin`.
 
 ## Applications
 
 | Project | Role |
 |---|---|
-| **[ZZMIDI](applications/ZZMIDI/README.md)** | SoundFont MIDI synthesis on Core0 with AHI playback |
+| **[ZZMIDI / ZZMIDIPlay 1.02](applications/ZZMIDI/README.md)** | SoundFont MIDI synthesis on Core0 with AHI playback |
 | **[ZZVGMPlay](applications/ZZVGMPlay/README.md)** | VGM/VGZ game music; arcade, console and computer sound-chip emulation on Core1 |
 | **[ZZSIDPlayGUI 1.0](applications/ZZSID/ZZSIDPlayGUI/README.md)** | Commodore 64 SID music player with ARM Core1 reSID emulation, 1SID/2SID stereo and AHI audio |
 | **[ZZPicoDrive - MD / SMS / 32X / VR / Mega-CD](applications/emulators/ZZPicodrive/README.md)** | Sega console emulation on ARM Core1 |
@@ -141,6 +232,7 @@ Historical builds and source remain archived for regression testing.
 | **[ZZQuakeGL 1.0](applications/games/ZZQuakeGL/README.md)** | Quake 1 with original GLQuake renderer accelerated by RasterIX FPGA hardware |
 | **[ZZMiniGL Beta 1](applications/ZZMiniGL/README.md)** | MiniGL 29.1 shared library for compatible 68060 applications; graphics offloaded to Core1 and RasterIX (pre-release) |
 | **[ZZQuake2 1.0](applications/games/ZZQuake2/README.md)** | Quake II on Core1 with software, ARM TinyGL and FPGA RasterIX rendering |
+| **[ZZQuake3 1.0](applications/games/ZZQuake3/README.md)** | Quake III Arena on ARM Core1 with RasterIX hardware acceleration, full-screen gameplay and bots |
 | **[ZZHalfLife 1.0](applications/games/ZZHalfLife/README.md)** | Half-Life on ARM Core1 with FPGA RasterIX acceleration; original Steam game data required |
 | **[ZZOpenLara 1.0](applications/games/ZZOpenLara/README.md)** | Tomb Raider I on Core1 with ARM software and FPGA RasterIX rendering |
 | **[ZZVirtuaRacingRIX 1.0](applications/games/ZZVirtuaRacingRIX/README.md)** | Enhanced Sega 32X Virtua Racing Deluxe with RasterIX 3D at 640x480, up to 60 interpolated images/s |
@@ -151,7 +243,7 @@ Historical builds and source remain archived for regression testing.
 | **[ZZSpeech](applications/ZZSpeech/README.md)** | Speech synthesis acceleration |
 | **[ZZScreensavers 1.2](applications/ZZScreensaver/README.md)** | Core1 Earth and Julia plus RasterIX-accelerated Solar Winds and Digital Rain (approximately 60 FPS at 640x480) |
 | **[ZZ-MPEG](applications/mpegplayer/README.md)** | MPEG-1 / MP2 playback |
-| **[ZZPlayGUI / MP3 tools](applications/mp3/README.md)** | ARM-accelerated MP3/MP2 decoding |
+| **[ZZPlayGUI 1.1 / MP3 tools](applications/mp3/README.md)** | ARM-accelerated MP3/MP2 decoding |
 | **[zz9000.engine](applications/mp3/README.md)** | AmigaAMP external XACP engine |
 | **[mpega.library integration](applications/mp3/README.md)** | MPEGA-compatible ARM decode path |
 | **[ZZBench GUI](applications/benchmarks/)** | 68k/ARM/memory benchmarking |
@@ -197,10 +289,9 @@ Driver material lives under `drivers/`.
 
 ## Compatibility
 
-XX19d-RIX / XACP v1.8 is the current public baseline. It retains the
-v1.7 high Core1 arena. Applications targeting v1.7 must still check
-runtime capabilities for new GPU and image-service functions.
-
+XX19f-RIX+ retains XACP v1.8 and the v1.7 high Core1 arena. Applications
+targeting v1.7 must still check runtime capabilities for new GPU and
+image-service functions.
 
 Use application, firmware, shared-memory definitions and `zz9000.card`
 combinations that have been explicitly validated together. After replacing
@@ -232,5 +323,6 @@ directory documents its own source/licensing split.
 
 XACP / Xanxi, 2026.
 
-Thanks to MNT Research and the ZZ9000/Amiga community for the hardware
-platform, testing and technical discussion.
+RasterIX GPU by ToNi3141. Original ZZ9000 hardware and firmware by MNT
+Research. XACP integration and optimizations by Xanxi. Thanks to the
+ZZ9000/Amiga community for testing and technical discussion.

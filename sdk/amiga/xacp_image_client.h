@@ -1,5 +1,5 @@
 /*
- * Minimal 68k client for XACP Image Service 1.3.
+ * Minimal 68k client for XACP Image Service 1.4.
  * Intended to stay usable from SAS/C, VBCC and GCC.
  *
  * SPDX-License-Identifier: 0BSD
@@ -10,7 +10,7 @@
 #define XACP_IMAGE_CLIENT_H
 
 #include <exec/types.h>
-#include "xacp_image_service.h"
+#include "../include/xacp_image_service.h"
 
 #define XACP_IMAGE_CLIENT_OK          0
 #define XACP_IMAGE_CLIENT_ERROR      -1

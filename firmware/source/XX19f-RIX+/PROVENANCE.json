@@ -1,0 +1,73 @@
+{
+  "release": "XX19f-RIX+",
+  "status": "Original BOOT and ELF payloads verified; source snapshot not independently rebuilt.",
+  "boot_size_bytes": 4595392,
+  "boot_sha256": "f4c4dcde1433409293be2150ef4f4ecf98517bd9cb2137d594bcc5f64e987f45",
+  "bitstream_sha256": "dea7cac949d92fefaddd0acb4bec3593be2e8585a58798112ebff7b829235308",
+  "fpga_source_files": 166,
+  "xpr_file_references_resolved": 103,
+  "original_xpr_sha256": "d7962f684a91ea52f63d845dd217eedec790938944417e0e535b36e903946c3d",
+  "staged_xpr_sha256": "1cb4fc0035e3d30d03228c401de9ecede5bcbf779fddd710da6e6be64adf50ed",
+  "xpr_change": "Project Path attribute only; not opened in Vivado after staging",
+  "arm_and_fsbl_status": "Supplied ARM, FSBL and BSP source snapshot integrated; original ELF hashes and all four nonempty loadable segments independently verified against BOOT. FSBL generated PS initialization files and BSP build products require regeneration. No independent ARM or FSBL rebuild.",
+  "vivado_version": "2025.2",
+  "fpga_build_date": "2026-11-29",
+  "previous_boot_sha256": "901393712ca3056ffe8e8895afc08b553d3c50590648d3182a56b1ab2e0ef23b",
+  "source_cleanup": "Comment-only HDL edits; non-ASCII comment characters normalized. Obsolete static precheck omitted; credit simulation launcher path corrected.",
+  "hdl_code_comparison": "Non-comment token sequences of production HDL identical to supplied FPGA source; no new synthesis or simulation performed.",
+  "rasterix_upstream_commit_inherited_from_xx19d": "9269a01c9bd4c3342bfa70ef8e3cdd751c15c6d0",
+  "source_manifest": "SOURCE_FILE_SHA256SUMS.txt",
+  "elf_hash_origin": "Original ELF inputs supplied and hashed; their nonempty PT_LOAD segments compared against the BOOT.",
+  "fsbl_elf_sha256": "e50e1d55a01e6248811ca1a913db6e1f9520b7369d3be4a1c18698450da1c97e",
+  "arm_elf_sha256": "352b83a4e838702b3263b4e1069e90ea7cb47c8b9b6f9dc02d9b72977a72311f",
+  "processor_partitions": [
+    {
+      "elf": "FSBL_exec_HP3_64.elf",
+      "physical_load_address": "0x0",
+      "boot_offset": 5888,
+      "length": 98312,
+      "sha256": "eb3166ca673c3be217b1486eed9eed3d4208aae12d120be9f42625e9209c9655"
+    },
+    {
+      "elf": "ZZ9000OS.elf",
+      "physical_load_address": "0x100000",
+      "boot_offset": 4149824,
+      "length": 420692,
+      "sha256": "d94c055c5c9488dc7c2497f16e5dcbd70e3bc78a269139240d9884d224a89770"
+    },
+    {
+      "elf": "ZZ9000OS.elf",
+      "physical_load_address": "0x168000",
+      "boot_offset": 4570560,
+      "length": 16588,
+      "sha256": "b2de13366c7201cc7abbe7f862d7c03c0b952bd9680f257661078d7f109e5cf4"
+    },
+    {
+      "elf": "ZZ9000OS.elf",
+      "physical_load_address": "0x3fcf0000",
+      "boot_offset": 4587200,
+      "length": 8192,
+      "sha256": "3f3fba956e45c253d38917ce45cca696597b7e11c99906590b25f3e45b84b9c4"
+    }
+  ],
+  "intermediate_boot_sha256": "9948b3a1307e9f28be7273aecb77818e5783dcbe1e6838fd89a355750bb36824",
+  "arm_input_source_manifest_matches": 515,
+  "arm_input_source_manifest_entries_checked": 516,
+  "arm_input_manifest_exception": "ZZ9000OS/Makefile: supplied MSYS fix changed the Makefile after the older source manifest was generated; original package MSYS_FIX1.txt describes SHELL := sh.",
+  "arm_original_source_snapshot_sha256_manifest": "ARM_INPUT_SOURCE_SHA256SUMS.txt",
+  "arm_comment_cleanup_files": 31,
+  "arm_c_family_files_checked": 475,
+  "arm_excluded_generated_bsp_archives": [
+    {
+      "path": "arm/ZZ9000_proto.sdk/zz9000_bsp_new/ps7_cortexa9_0/lib/libxil.a",
+      "sha256": "9a813300b512a99012304d65cbbeab28b74ea7e105b9e701460b2603533b2c7c"
+    },
+    {
+      "path": "arm/ZZ9000_proto.sdk/zz9000_bsp_new/ps7_cortexa9_0/lib/libxilffs.a",
+      "sha256": "b550c33454bcd6a4be6fd2135819697a3c30008a3cd48638110457c4c0cb30d2"
+    }
+  ],
+  "image_service_abi": "1.4",
+  "vendor_redistribution_review": "Inherited Analog Devices-generated adau.h and adau_PARAM.h retain original notices restricting third-party redistribution; permission has not been independently established.",
+  "testbench_note": "FastClear testbench filename, module name and success log normalized; testbench not rerun."
+}

@@ -1,4 +1,4 @@
-/* Minimal 68k transport implementation for XACP Image Service 1.3.
+/* Minimal 68k transport implementation for XACP Image Service 1.4.
  * SPDX-License-Identifier: 0BSD
  */
 #include <exec/types.h>
@@ -6,7 +6,7 @@
 #include <proto/dos.h>
 #include <string.h>
 #include "xacp_image_client.h"
-#include "xacp_memory_map_v1_8.h"
+#include "../include/xacp_memory_map_v1_8.h"
 
 #define MNT_FB_BASE     0x00010000UL
 #define REG_CMD         0x0064UL

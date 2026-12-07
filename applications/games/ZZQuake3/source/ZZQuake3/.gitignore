@@ -1,0 +1,10 @@
+/build/
+__pycache__/
+*.pk3
+baseq3/
+zzq3.log
+zzq3-frame.ppm
+
+/Amiga/
+/build.log
+/ZZQuake3_data/

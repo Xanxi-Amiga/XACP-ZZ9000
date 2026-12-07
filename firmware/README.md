@@ -1,18 +1,78 @@
-# XACP Firmware Builds
+# XX19f-RIX+ - Major RasterIX performance update
 
-Current public baseline:
+Current firmware:
 
 ```text
-Firmware: XX19d-RIX
+Firmware: XX19f-RIX+
 Protocol: XACP v1.8
 ```
 
 Firmware build numbers and XACP protocol versions are separate.
+XX19f-RIX+ succeeds XX19d-RIX. XX19e was an intermediate private firmware
+build and was never publicly distributed.
 
-XX19d-RIX supersedes XX19c as the public firmware baseline. XACP v1.8
+## New in XX19f-RIX+
+
+XX19f-RIX+ is a highly optimized version of the original XACP RasterIX
+implementation introduced with XX19d-RIX.
+
+Benchmarks of previously released XACP games show frame-rate gains of
+**+12% to +41%** over XX19d-RIX, depending on the game and test.
+All other tested RasterIX games for which precise benchmarking was not
+practical showed smoother gameplay. The latter is a qualitative
+observation, not a measured FPS gain.
+
+### Technical changes
+
+- Optimized RasterIX edge walking and registered edge look-ahead.
+- Burst framebuffer clear and dedicated DDR command-list reader.
+- Framebuffer write completion guard and colour/depth read credits.
+- RTG PAN reset correction.
+- Image Service API 1.4: cooperative JPEG decoding, bounded tile output and
+  stricter PNG and direct-render limits. AmigaOS datatypes are not included.
+- XACP v1.8 retained, with a 100 MHz FPGA clock, one TMU and 64-bit HP3.
+  No overclocking.
+
+Firmware: `BOOT_XX19f-RIX+.bin`.
+The ARM, FSBL, BSP and FPGA source snapshot is under
+[`source/XX19f-RIX+/`](source/XX19f-RIX+/).
+The original FSBL and ARM ELF loadable segments have been verified against
+the BOOT. The cleaned source snapshot has not been rebuilt. See the source
+README and provenance record.
+
+## Qualified hardware configurations
+
+- Amiga 4000 / CyberStorm MK I / 68060 at 50 MHz / MNT ZZ9000.
+- Amiga 4000 / 68030 at 25 MHz / MNT ZZ9000.
+
+Both configurations use Zorro III. Qualification applies to the firmware;
+individual applications retain their own CPU and software requirements
+(in particular, ZZMiniGL Beta 1 requires a 68060).
+
+## Complete firmware package
+
+`XACP.XX19f-RIX+.firmware.package.zip` includes:
+
+- Complete `BOOT_XX19f-RIX+.bin` firmware image.
+- Required XACP-compatible Picasso96 `zz9000.card`.
+- ZZScanlines, ZZScanlinesGUI with Workbench icon, and ZZFwUpdate.
+- **ZZPlayGUI 1.1** - MP3/MP2 playback, with Workbench icon.
+- **ZZMIDIPlay 1.02** - General MIDI/SoundFont playback, with icon;
+  the complete ZZMIDI 1.01 archive is also supplied separately in the MIDI drawer.
+- **ZZVGMPlay 1.0** - VGM/VGZ playback, with icon and matching Core1 payload.
+- **ZZSIDPlayGUI 1.0** - C64 SID playback, with icon and embedded Core1 engine.
+- XACP `mpega.library` and the published AmigaAMP `zz9000.engine`.
+- ZZMiniGL Beta 1 (optional, private application drawer only).
+- Installation guide, component documentation, credits, licenses and SHA-256 checksums.
+
+The driver and tools are unchanged from the XX19d-RIX package. The four
+audio players and MiniGL are optional AmigaOS applications. No games,
+AmigaAMP executable or AmigaOS JPEG/PNG datatypes are included.
+
+## XX19d-RIX (previous public release)
+
+XX19d-RIX superseded XX19c as the public firmware baseline. XACP v1.8
 retains existing v1.7 allocations and introduces the image-service window.
-
-## New in XX19d-RIX
 
 - RasterIX hardware texturing, Z testing and blending inside the ZZ9000 FPGA.
   The separately released [ZZQuake2 1.0](https://github.com/Xanxi-Amiga/XACP-ZZ9000/releases/tag/ZZQuake2-1.0)
@@ -21,19 +81,18 @@ retains existing v1.7 allocations and introduces the image-service window.
   adds the FPGA-accelerated Solar Winds screensaver.
   The separately released [ZZMiniGL Beta 1](https://github.com/Xanxi-Amiga/XACP-ZZ9000/releases/tag/ZZMiniGL-Beta1)
   exposes partial MiniGL 29.1 compatibility to 68060 applications
-  through Core1 and RasterIX; it is not bundled with the firmware.
+  through Core1 and RasterIX; it was not bundled with XX19d-RIX.
 - JPEG and PNG decoding backends and XACP Image Service API v1.3.
 - XACP v1.8: dedicated 1 MiB shared image window. AmigaOS datatypes are
   under development and are not shipped with the firmware.
 - Public headers and example client in the repository's `sdk/` directory.
 
-Firmware release: [XX19d-RIX](https://github.com/Xanxi-Amiga/XACP-ZZ9000/releases/tag/XX19d-RIX).
-Firmware: `BOOT_XX19d-RIX.bin`. Corresponding source and FPGA Vivado project
-are supplied as `XACP.XX19d-RIX.sources.zip` on the release page.
+Previous firmware release: [XX19d-RIX](https://github.com/Xanxi-Amiga/XACP-ZZ9000/releases/tag/XX19d-RIX).
+Previous firmware: `archive/BOOT_XX19d-RIX.bin`. Corresponding source and FPGA Vivado project
+are supplied as `XACP.XX19d-RIX.sources.zip` on that release page.
 
-The reference hardware is an Amiga A4000/Zorro III with MNT ZZ9000. Install
-from a backed-up FAT32 microSD card and cold-start the machine. Do not assume
-compatibility with different expansion boards or Zorro II installations.
+Install from a backed-up FAT32 microSD card and cold-start the machine.
+Do not assume compatibility with different expansion boards or Zorro II installations.
 
 See `../docs/XACP_V1_8_DEVELOPER_NOTES.md` and the previous XX19c release
 for the history of Core0/Core1 corrections.
@@ -100,7 +159,6 @@ memory map.
 Historical v1.7 header: `../sdk/xacp_memory_map_v1_7.h`.
 Current XACP v1.8 header: `../sdk/xacp_memory_map_v1_8.h`.
 
-
 The high arena is ARM-only. Host-side data must be staged through visible
 memory and copied by ARM code.
 
@@ -113,18 +171,19 @@ requests are unsupported. IMA ADPCM and unrelated paths are unchanged.
 
 ## Source
 
-XX19d-RIX corresponding sources are available directly in the repository:
-`source/XX19d-RIX/`, including the ARM firmware, FSBL, FPGA RTL and
-Vivado project. The XX19c sources remain under `source/XX19c/`.
-
+The XX19f-RIX+ ARM, FSBL, BSP and FPGA snapshot is available under `source/XX19f-RIX+/`.
+The XX19d-RIX corresponding sources remain under `source/XX19d-RIX/`,
+including the ARM firmware, FSBL, FPGA RTL and Vivado project.
+The XX19c sources remain under `source/XX19c/`.
 
 The firmware source is distributed under the repository firmware licensing;
 see `COPYING` and the notices in the source tree.
 
 ## Installation
 
-Install `BOOT_XX19d-RIX.bin` from the release package using the documented
-microSD method, then perform a complete power-off before validation.
-Keep the prior `BOOT_XX19c.bin` for rollback.
+Back up the existing microSD card. Use the documented microSD method
+to install `BOOT_XX19f-RIX+.bin` as `BOOT.bin`, then perform a complete
+power-off before validation. Use the matching XACP `zz9000.card`.
+Keep `archive/BOOT_XX19d-RIX.bin` for rollback.
 
 Historical firmware remains under `archive/`.
