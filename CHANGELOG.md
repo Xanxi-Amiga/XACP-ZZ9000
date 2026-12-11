@@ -24,6 +24,15 @@ Documentation: [ZZCPS2](applications/emulators/ZZCPS2/README.md).
 
 ---
 
+## ZZCPS1 1.0.1 - 11 December 2026
+
+- Fixed a flashing line at the top of the screen, notably in Street Fighter Zero.
+- Fixed duplicate button inputs when a CD32 controller is detected through both lowlevel.library and the DB9 lines.
+
+Release: [ZZCPS1 1.0.1](https://github.com/Xanxi-Amiga/XACP-ZZ9000/releases/tag/ZZCPS1_V1.0).
+
+---
+
 ## XX19f-RIX+ - Major RasterIX performance update - 7 December 2026
 
 - Supersedes XX19d-RIX; retains XACP v1.8. XX19e was never distributed.
