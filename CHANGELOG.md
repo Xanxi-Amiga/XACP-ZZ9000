@@ -1,5 +1,29 @@
 # Changelog
 
+## ZZCPS2 1.0 - Capcom CPS-2 Arcade Emulation - 11 December 2026
+
+First public release of ZZCPS2 for AmigaOS 3.x and the MNT ZZ9000.
+
+- Builds on the ZZCPS1 and ZZStrider architecture.
+- 36 arcade games and 257 recognised ROM sets.
+- CPS-2 hardware emulation and software rendering on ARM Core1.
+- QSound stereo with audio output limiter.
+- Fullscreen Picasso96 display, scanlines and vertical-game rotation.
+- Two-player and six-button controller support.
+- Workbench GUI and ZZCPS2PadTest controller utility.
+- ROM recognition by size and CRC32, with CPS-2 program decryption at load time.
+- Requires XACP firmware XX19c or later. Recommended: current firmware XX19f-RIX+.
+- Non-commercial freeware with corresponding Core1 sources and licences.
+- No commercial ROMs or game keys included.
+
+Release: [ZZCPS2 1.0](https://github.com/Xanxi-Amiga/XACP-ZZ9000/releases/tag/ZZCPS2_V1.0).
+
+Video: [ZZCPS2 gameplay](https://youtu.be/dHT-9l4hwoY).
+
+Documentation: [ZZCPS2](applications/emulators/ZZCPS2/README.md).
+
+---
+
 ## XX19f-RIX+ - Major RasterIX performance update - 7 December 2026
 
 - Supersedes XX19d-RIX; retains XACP v1.8. XX19e was never distributed.
