@@ -45,6 +45,7 @@ The only exception is the set of **very early fractal / Core1 demonstration prog
 | `emulators/ZZPicodrive/ZZPicodriveVR/` | **[ZZPicoDriveVR 1.2](emulators/ZZPicodrive/ZZPicodriveVR/README.md)** | Original Mega Drive Virtua Racing cartridge with SVP emulation | Current |
 | `emulators/ZZPicodrive/ZZPicodriveMegaCD/` | **[ZZPicoDriveMegaCD 1.2](emulators/ZZPicodrive/ZZPicodriveMegaCD/README.md)** | Sega Mega-CD / Sega CD, CHD disc images and Sega CD 32X support | Current |
 | `emulators/ZZCPS1/` | **[ZZCPS1 1.0](emulators/ZZCPS1/README.md)** | Capcom CPS-1 arcade emulation on ARM Core1; 30 games, 142 ROM sets and QSound stereo | Current |
+| `emulators/ZZCPS2/` | **[ZZCPS2 1.0](emulators/ZZCPS2/README.md)** | Capcom CPS-2 arcade emulation on ARM Core1; 36 games, 257 ROM sets and QSound stereo | Current |
 | `games/ZZDoom/` | **ZZDoom** | Doom engine running on ARM Core1 | Current |
 | `games/ZZQuake/`                        | **ZZQuake 1.0**           | Quake software renderer running on ARM Core1   | Current              |
 | `games/ZZQuakeGL/` | **[ZZQuakeGL 1.0](games/ZZQuakeGL/README.md)** | Original GLQuake renderer with FPGA RasterIX 3D acceleration | Current |
@@ -631,3 +632,31 @@ catalog and third-party licence notices are provided.
 
 [Download ZZCPS1 1.0](https://github.com/Xanxi-Amiga/XACP-ZZ9000/releases/tag/ZZCPS1_V1.0) |
 [Documentation](emulators/ZZCPS1/README.md)
+
+---
+
+# ZZCPS2 1.0
+
+Directory: [`emulators/ZZCPS2/`](emulators/ZZCPS2/README.md)
+
+ZZCPS2 extends the ZZCPS1 and ZZStrider architecture to Capcom CPS-2
+arcade hardware, using an adapted FB Alpha 2012 engine on the ZZ9000
+ARM Cortex-A9 Core1. AmigaOS handles ROM loading, Picasso96 display,
+input and AHI audio.
+
+- 36 games and 257 recognised ROM sets.
+- Full-screen RTG display, scanlines and vertical-game rotation.
+- QSound stereo with audio output limiter.
+- Two players and six-button controller support.
+- Workbench GUI and ZZCPS2PadTest controller utility.
+- CRC32-based ROM recognition and program decryption at load time.
+
+Requires XACP firmware XX19c or later. Recommended: current firmware XX19f-RIX+.
+Picasso96 and AHI are required. RasterIX and ZZ9000AX are not required.
+
+Original arcade ROMs and matching key files are required and are not included.
+ZZCPS2 is freeware for non-commercial use; ARM Core1 sources, the shared
+catalog and third-party licence notices are provided.
+
+[Download ZZCPS2 1.0](https://github.com/Xanxi-Amiga/XACP-ZZ9000/releases/tag/ZZCPS2_V1.0) |
+[Documentation](emulators/ZZCPS2/README.md)

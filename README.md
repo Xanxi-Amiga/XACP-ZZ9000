@@ -45,7 +45,7 @@ synthesis and shared multimedia operations.
 Complete engines can be dynamically loaded onto the second Cortex-A9. Current
 projects include ZZDoom, ZZQuake, ZZQuake HighRes, ZZQuake2, ZZQuakeGL, ZZQuake3,
 ZZVirtuaRacingRIX, ZZHalfLife, ZZDarkForcesNEXT, ZZPicoDrive, ZZRastan,
-ZZStrider, ZZCPS1, ZZPPC, ZZSpeech, ZZScreensavers (Earth, Julia, Solar Winds and
+ZZStrider, ZZCPS1, ZZCPS2, ZZPPC, ZZSpeech, ZZScreensavers (Earth, Julia, Solar Winds and
 Digital Rain), ZZVGMPlay and other experimental engines.
 
 ## XX19f-RIX+ - Major RasterIX performance update
@@ -252,6 +252,7 @@ The preceding public BOOT is `firmware/archive/BOOT_XX19d-RIX.bin`.
 | **[ZZSIDPlayGUI 1.0](applications/ZZSID/ZZSIDPlayGUI/README.md)** | Commodore 64 SID music player with ARM Core1 reSID emulation, 1SID/2SID stereo and AHI audio |
 | **[ZZPicoDrive - MD / SMS / 32X / VR / Mega-CD](applications/emulators/ZZPicodrive/README.md)** | Sega console emulation on ARM Core1 |
 | **[ZZCPS1 1.0](applications/emulators/ZZCPS1/README.md)** | Capcom CPS-1 arcade emulation on ARM Core1; 30 games, 142 ROM sets and QSound stereo |
+| **[ZZCPS2 1.0](applications/emulators/ZZCPS2/README.md)** | Capcom CPS-2 arcade emulation on ARM Core1; 36 games, 257 ROM sets and QSound stereo |
 | **[ZZPPC](applications/emulators/ZZPPC/README.md)** | Experimental PPC32/FPU execution on Core1 |
 | **[ZZDoom](applications/games/ZZDoom/README.md)** | Doom engine on Core1 |
 | **[ZZQuake](applications/games/ZZQuake/README.md)** | WinQuake/quakegeneric software renderer on Core1 |

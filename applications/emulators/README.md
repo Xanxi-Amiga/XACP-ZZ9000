@@ -3,7 +3,7 @@
 
 This directory contains emulator projects developed for classic Amigas equipped with an MNT ZZ9000 and XACP firmware.
 
-For ZZPicoDrive and ZZCPS1, emulation runs on the ZZ9000 ARM Cortex-A9 Core1, while AmigaOS handles the Workbench launcher, Picasso96 display, input, files and audio output.
+For ZZPicoDrive, ZZCPS1 and ZZCPS2, emulation runs on the ZZ9000 ARM Cortex-A9 Core1, while AmigaOS handles the Workbench launcher, Picasso96 display, input, files and audio output.
 
 ## ZZPicoDrive series
 
@@ -40,6 +40,26 @@ game catalog and third-party licence notices are provided. No commercial
 ROMs are included.
 
 [Download ZZCPS1 1.0](https://github.com/Xanxi-Amiga/XACP-ZZ9000/releases/tag/ZZCPS1_V1.0)
+
+## ZZCPS2 1.0
+
+**[ZZCPS2 1.0](ZZCPS2/README.md)** is a multi-game Capcom CPS-2 arcade
+emulator running on the ZZ9000 ARM Cortex-A9 Core1.
+
+- 36 games and 257 recognised ROM sets.
+- Full-screen RTG display, scanlines and vertical-game rotation.
+- QSound stereo with audio output limiter.
+- Two players, six-button controller support and ZZCPS2PadTest.
+- CRC32-based ROM recognition and program decryption at load time.
+
+Requires XACP firmware XX19c or later. Recommended: current firmware XX19f-RIX+.
+Picasso96 and AHI are required. RasterIX and ZZ9000AX are not required.
+
+ZZCPS2 is freeware for non-commercial use. ARM Core1 sources, the shared
+catalog and third-party licence notices are provided. No commercial
+ROMs or game keys are included.
+
+[Download ZZCPS2 1.0](https://github.com/Xanxi-Amiga/XACP-ZZ9000/releases/tag/ZZCPS2_V1.0)
 
 ## Other emulator projects
 
