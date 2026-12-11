@@ -100,7 +100,7 @@ static const eeprom_interface zzc_pang3_eeprom_interface =
 	0
 };
 
-/* --- handler 0 wrappers: keep cps_rw.cpp untouched, add the A1 diagnostics around it --------- */
+/* --- handler 0 wrappers: keep cps_rw.cpp untouched, add the diagnostics around it ------------ */
 static UINT8 __fastcall ZzcReadByte(UINT32 a)
 {
 	if ((a & 0xFF8000) == 0x800000)
@@ -212,7 +212,7 @@ static UINT32 RotateDirs(UINT32 w, UINT32 deg)
    ZZC_PORTS_CPS1_2P (FB Alpha CpsInp000/001/018, MAME IN0/IN1):
      0x800001 player 1 : R L D U B1 B2 B3       0x800000 player 2 : same bits
      0x800018 system   : coin 1, coin 2, service, -, start 1, start 2
-   3 and 4 players: below (A2b, A2c). SF2 kicks: refused at ROM_BEGIN until A3. */
+   3 and 4 players, 6-button boards: below. */
 static void LatchInputs(void)
 {
 	UINT32 rot = zzc_video_input_rotation();
@@ -442,7 +442,7 @@ extern "C" void zzc_machine_publish(void)
 	ZZC_SH(ZZC_SH_STARS_DRAWN)    = ZzcStarsDrawn;
 	ZZC_SH(ZZC_SH_LAYER_ORDER)    = ZzcLayerOrder;
 	ZZC_SH(ZZC_SH_DRAW_MASK)      = ZzcDrawMask;
-	if (Cps1Qs || PangEEP) {				/* A6.1 */
+	if (Cps1Qs || PangEEP) {
 		ZZC_SH(ZZC_SH_EEPROM_READS)  = zzc_eeprom_stat(0);
 		ZZC_SH(ZZC_SH_EEPROM_CELLS)  = zzc_eeprom_stat(1);
 		ZZC_SH(ZZC_SH_EEPROM_CMDS)   = zzc_eeprom_stat(2);

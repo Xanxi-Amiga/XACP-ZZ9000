@@ -1,5 +1,5 @@
 /* ZZCPS-1 Core1 linker script - firmware XX19d-RIX / XACP v1.8. ASCII only.
- * ZZCPS-1 A0: .bss and the stack moved from 0x22000000 to the XACP Core1 arena at 0x30000000.
+ * .bss and the stack moved from 0x22000000 to the XACP Core1 arena at 0x30000000.
  * Derived from zzrastan.ld. Changes: .ARM.extab/.ARM.exidx kept with __exidx_start/__exidx_end,
  * a private stack section, and explicit asserts for every boundary of docs/MEMORY_MAP.md. */
 ENTRY(core1_entry)

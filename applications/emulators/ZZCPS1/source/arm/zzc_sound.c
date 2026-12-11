@@ -96,7 +96,7 @@ static zzc_u64 g_prof_z80, g_prof_ym, g_prof_oki, g_prof_total;
 /* ------------------------------------------------------------------------------------------ */
 /* Called by the Jarek IRQ handler - the core is the single authority for the YM IRQ line.
    The Z80's IM1 handler acknowledges the timer in the middle of Cz80_Exec(); the line must
-   follow at once or EI would re-enter the handler on a stale level (ZZRastan finding). */
+   follow at once or EI would re-enter the handler on a stale level. */
 void zzr_z80_set_irq(int level)
 {
     if (level != g_ym_irq) {
@@ -295,7 +295,7 @@ int zzc_snd_init(void)
     g_clip = 0;
     g_prof_z80 = g_prof_ym = g_prof_oki = g_prof_total = 0;
     g_qs = 0;
-    if (g_zzc_game->sound == ZZC_SND_QSOUND)          /* A5 */
+    if (g_zzc_game->sound == ZZC_SND_QSOUND)
         return qs_init();
 
     /* DIRECT maps for plain memory, handlers only where they are needed. CZ80 decodes a
@@ -331,7 +331,7 @@ int zzc_snd_init(void)
     Cz80_Set_OUTPort(&g_z80, z80_out_port);
 
     /* CZ80 has a SECOND table for OPCODE FETCH, separate from z80_read_map. Cz80_Init() fills
-       it with 0xFF = RST 38h; every executable area must be set explicitly (ZZRastan finding).
+       it with 0xFF = RST 38h; every executable area must be set explicitly.
        The areas FB Alpha maps "in case it tries to fetch" elsewhere keep CZ80's RST 38h. */
     Cz80_Set_Fetch(&g_z80, 0x0000, 0x7FFF, (FPTR)g_z80_rom);
     bank_map();
@@ -353,13 +353,13 @@ void zzc_snd_reset_z80(void)
    UNCONDITIONAL (phases, envelopes and ADPCM positions must advance with emulated time); what
    happens to the samples depends on whether the PCM output is up. */
 /* Production rate control. The game is paced by the CPU clock, AHI plays at the rate of its
-   own hardware: the two differ by a fraction of a percent (measured on the A4000: about
-   35 samples per second too many). Instead of throwing queued samples away, the number of
+   own hardware: the two differ by a fraction of a percent (typically some 35 samples per
+   second). Instead of throwing queued samples away, the number of
    samples produced per emulated second follows the queue level, within +/- 1.5 %: pitch is
    unchanged (the chips are still rendered at 22050 Hz), only the chip time drifts by that
    fraction against the game. Called once per frame, after the frame's samples are queued. */
 /* one AHI buffer (512) in the ring + one frame of production (370, made in a burst during
-   the emulation) + margin = 1024 samples, 46 ms (A2b: 1412, 64 ms). */
+   the emulation) + margin = 1024 samples, 46 ms. */
 #define ZZC_SND_CUSHION 512u                 /* samples kept in the FIFO */
 #define ZZC_SND_TARGET  1024u
 #define ZZC_SND_TRIM_ABOVE (ZZC_SND_TARGET + 1024u)   /* beyond this, cut the excess at once */

@@ -1,6 +1,6 @@
 /*
  * zzc_qsound.c - QSound chip (DSP16A running Capcom's sample player), high-level emulation for
- * ZZCPS-1 (A5).
+ * ZZCPS-1.
  *
  * Model and register map are FB Alpha 2012's qs_c.cpp (FB Alpha: "QSound - emulator for the
  * QSound Chip"), the same high-level model MAME used before its DSP-level QSound:
@@ -18,8 +18,8 @@
  *   - linear interpolation between two samples instead of FB Alpha's 4-point cubic table;
  *   - the key-on ramp from 0 to the first sample (FB Alpha "handle 1st sample") is skipped:
  *     playback starts on the first sample;
- *   - A5: the stereo pair was mixed to MONO; A7: left and right are kept (stereo AHI), the
- *     launcher's "mono" option mixes them again in zzc_sound.c, (left + right) / 2.
+ *   - left and right are kept (stereo AHI); the launcher's "mono" option mixes them in
+ *     zzc_sound.c, (left + right) / 2.
  * The chip is rendered at the output rate (22050 Hz) as FB Alpha does at its own rate.
  *
  * ASCII only.

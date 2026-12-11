@@ -39,7 +39,7 @@ qemu-arm "$W/harness.elf" "$W/roms" "$W/out_scan448" ${2:-130} scan448 > "$W/out
 mkdir -p "$W/roms_ghouls" "$W/out_ghouls"
 python3 "$T/make_synth_ghouls.py" "$W/roms_ghouls"
 qemu-arm "$W/harness.elf" "$W/roms_ghouls" "$W/out_ghouls" 1 ghouls > "$W/out_ghouls/harness.log" || true
-# A2a: every catalog entry (A2a.1: revisions included) on synthetic files, one process each
+# every catalog entry (revisions included) on synthetic files, one process each
 SETS=$(sed -n -E 's/^ *0x[0-9A-F]*UL, "([a-z0-9]*)", (0|"[a-z0-9]*"),.*/\1/p' "$P/arm/zzc_catalog.c")
 echo "$SETS" > "$W/catalog_sets.txt"
 for S in $SETS; do
@@ -47,7 +47,7 @@ for S in $SETS; do
   qemu-arm "$W/harness.elf" "$W/roms" "$W/out_cat_$S" 30 "cat:$S" > "$W/out_cat_$S/harness.log" || true
   tail -n 1 "$W/out_cat_$S/harness.log"
 done
-# A5: QSound board on a synthetic Kabuki-encrypted Z80 program
+# QSound board on a synthetic Kabuki-encrypted Z80 program
 mkdir -p "$W/out_qsound"
 qemu-arm "$W/harness.elf" "$W/roms" "$W/out_qsound" 60 qsound > "$W/out_qsound/harness.log" || true
 tail -n 2 "$W/out_qsound/harness.log"

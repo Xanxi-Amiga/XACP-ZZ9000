@@ -1,5 +1,5 @@
 /*
- * zzc_kabuki.c - "Kabuki" Z80 decryption of the CPS-1 QSound boards, for ZZCPS-1 (A5).
+ * zzc_kabuki.c - "Kabuki" Z80 decryption of the CPS-1 QSound boards, for ZZCPS-1.
  *
  * The Kabuki is a custom Z80 that runs encrypted code: every byte of 0x0000-0x7FFF decodes to
  * one value when fetched as an opcode and to another when read as data (operands included).

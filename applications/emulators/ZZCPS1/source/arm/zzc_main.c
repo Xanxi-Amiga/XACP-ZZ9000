@@ -14,7 +14,7 @@
  */
 #include "zzc.h"
 
-#define ZZC_BUILD_ID 0x20261137u   /* ZZCPS-1 1.0 */
+#define ZZC_BUILD_ID 0x20261138u   /* ZZCPS-1 1.0.1 */
 
 extern char _bss_start, _bss_end;
 extern char _zzc_stack_bottom, _zzc_stack_top;
@@ -128,7 +128,7 @@ static int ram_probe(zzc_u32 addr, zzc_u32 pattern)
 }
 
 /* The arena regions as the MMU really maps them (ATS1CPR): inner attributes 5 = WB/WA. The
-   guard after the arena must fault. Published for the exit report (A0 test: MMU attributes). */
+   guard after the arena must fault. Published for the exit report. */
 static void publish_arena_par(void)
 {
     ZZC_SH(ZZC_SH_PAR_BSS)       = zzc_mmu_par(ZZC_ARM_BSS);
@@ -161,13 +161,13 @@ static void cmd_init(void)
     ZZC_SH(ZZC_SH_STATUS) = ZZC_ST_READY;
 }
 
-/* A2c - pacer locked on the display.
+/* pacer locked on the display.
  *
- * The 640x480 output now runs at 25 MHz / (800 x 524), the very rate of the CPS-1, but Core1's
+ * The 640x480 output runs at 25 MHz / (800 x 524), the very rate of the CPS-1, but Core1's
  * frame grid and the vblank keep an arbitrary phase. When a vblank falls inside the window where
  * frames finish (2.7 to 12 ms after the frame start, depending on the scene), two frames can be
  * ready within one vblank interval: the second waits a whole refresh, no buffer is free for the
- * next one, and that next frame is emulated but never drawn (41 frames in 5 min in A2b).
+ * next one, and that next frame is emulated but never drawn.
  * The launcher writes FLIP_SEQ as soon as it sees the firmware's PAN acknowledge (1 ms tick).
  * Core1 time-stamps that change and slews its frame grid by at most 100 us per frame, so that
  * the acknowledge is seen 1.5 ms after the frame start: the vblank then sits in the first
@@ -197,7 +197,7 @@ static void vlock_frame_end(void)
     if (!g_vl_have) return;
     g_vl_have = 0;
     /* an ack seen while waiting at the end of the previous frame gives a negative value
-       here (A2d rejected it, so the loop never engaged when the work was short): fold it. */
+       here (frequent when the work is short): fold it into the frame. */
     e = (zzc_s32)(g_vl_t - g_frame_start);
     if (e < -(zzc_s32)(2u * g_zzc_pace_period) || e > (zzc_s32)(2u * g_zzc_pace_period)) return;
     while (e < 0) e += (zzc_s32)g_zzc_pace_period;
@@ -299,8 +299,8 @@ static void cmd_start(void)
         zzc_fatal(ZZC_ERR_CPU_RESET, ZZC_SH(ZZC_SH_M68K_PC));
         return;
     }
-    /* The sound board runs from the first frame (ZZRastan finding: enabling it from the 68k
-       across the Zorro bus races with the game's first sound command). This is the sound
+    /* The sound board runs from the first frame: enabling it from the 68k across the Zorro bus
+       would race with the game's first sound command. This is the sound
        LOGIC; PCM output stays gated by PCM_ENABLE until AHI is up. */
     ZZC_SH(ZZC_SH_SND_ENABLE) = 1;
     ZZC_SH(ZZC_SH_DIAG) = ZZC_DIAG_CPU_RESET_OK;

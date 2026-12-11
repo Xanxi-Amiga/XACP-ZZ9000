@@ -1,13 +1,13 @@
 /*
  * zzc_eeprom.cpp - serial EEPROM (93C46 organised as 128 x 8 bits) of the CPS-1 QSound boards,
- * for ZZCPS-1 (A5). The 68000 drives it bit by bit at 0xF1C007 (data in = bit 0, clock = bit 6,
+ * for ZZCPS-1. The 68000 drives it bit by bit at 0xF1C007 (data in = bit 0, clock = bit 6,
  * chip select = bit 7) and reads data out on bit 0 of the same address (cps_rw.cpp).
  *
  * Derived from FB Alpha 2012 devices/eeprom.cpp (itself from MAME's eeprom.c): command matching,
  * serial shifting, read / write / erase / lock. Removed: the .nv file load and save (there is no
  * file system on Core1) - the cells start erased (0xFF) at every machine init, which is what a
  * new board shows; the games then write their factory settings. Keeping them between sessions
- * would need the launcher to save the cells: not part of A5.
+ * would need the launcher to save the cells, which it does not do.
  *
  * ASCII only.
  */

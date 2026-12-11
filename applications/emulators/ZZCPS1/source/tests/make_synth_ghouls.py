@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-make_synth_ghouls.py - SYNTHETIC files with the names and sizes of the MAME set "ghouls" (A1).
+make_synth_ghouls.py - SYNTHETIC files with the names and sizes of the MAME set "ghouls".
 
 Pseudo-random contents (fixed seed), no Capcom data. Only the 68000 reset vectors are made
 plausible (SSP 0x00FF0000, PC 0x00000400) so that ROM_COMMIT accepts the set. The host test

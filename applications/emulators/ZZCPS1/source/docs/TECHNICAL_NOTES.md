@@ -4,7 +4,7 @@ ZZCPS-1 is derived from ZZStrider and ZZRastan. The CPS-1 driver is based on FB 
 
 ## Video and memory
 
-The ARM compositor produces a 384 x 224 indexed image. The presentation code converts it to Picasso96 buffers, with a 640 x 448 scanline path for horizontal games and rotation for vertical games. The frame scheduler follows the original board timings. The MMU maps the P96 buffers on demand and cleans the changed page-table descriptors through PL310 before invalidating the TLB. The private Core1 arena uses the XACP v1.8 memory contract.
+The ARM compositor produces a 384 x 224 indexed image. The presentation code converts it to Picasso96 buffers, with a 640 x 448 scanline path for horizontal games and rotation for vertical games. The frame scheduler follows the original board timings. The MMU maps the P96 buffers as inner WB/WA and outer non-cacheable on demand and cleans the changed page-table descriptors through PL310 before invalidating the TLB. The private Core1 arena uses the XACP v1.8 memory contract.
 
 ## Catalog and ROMs
 

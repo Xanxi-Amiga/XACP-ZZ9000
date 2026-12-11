@@ -6,7 +6,7 @@ tile address both mappers give for every code (0..0xFFFF) of the four layers.
 
   python3 tools/cps1_mapper_eq.py <mame>/src/mame/capcom/cps1_v.cpp S222B S224B
 
-Used for A2a.1: S222B/S224B, WL22B/WL24B, CK22B/CK24B, MS22B/MS24B, TK24B1/TK22B are identical,
+Result: S222B/S224B, WL22B/WL24B, CK22B/CK24B, MS22B/MS24B, TK24B1/TK22B are identical,
 so the engine's 24B tables serve the 8-bit ROM boards. ASCII only.
 """
 import re, sys

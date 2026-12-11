@@ -2,10 +2,6 @@
  * zzc_catalog.c - CPS-1 game catalog, shared by the ARM blob and Amiga programs.
  * Derived from MAME CPS-1 ROM definitions and FB Alpha 2012 driver data; see licenses/README.md.
  * Individual entries identify their references.
- 
-
-
-
 */
 #include "zzc_catalog.h"
 
@@ -32,7 +28,7 @@
 #define CAT_CPS_B_21_BT5    18
 #define CAT_CPS_B_21_BT6    19
 #define CAT_CPS_B_21_BT7    20
-#define CAT_CPS_B_21_QS1    21   /* A5 */
+#define CAT_CPS_B_21_QS1    21
 #define CAT_CPS_B_21_QS2    22
 #define CAT_CPS_B_21_QS3    23
 #define CAT_CPS_B_21_QS4    24
@@ -67,7 +63,7 @@
 #define CAT_mapper_TN2292   35
 #define CAT_mapper_RCM63B   36
 #define CAT_mapper_PKB10B   37
-#define CAT_mapper_TK263B   29   /* A5 */
+#define CAT_mapper_TK263B   29
 #define CAT_mapper_CD63B    30
 #define CAT_mapper_PS63B    31
 #define CAT_mapper_MB63B    32
@@ -673,7 +669,7 @@ static const zzc_dip_t threewonders_dips[] = {
     { "Game Mode",                     2, 0x80, 2, threewonders_dip13 }
 };
 
-/* ---- A2b: vertical games ---- */
+/* ---- vertical games ---- */
 /* ===========================================================================================
  * 1941: Counter Attack (World 900227) - MAME / FB Alpha set "1941" (parent).
  *   MAME cps1.cpp   : ROM_START( 1941 ), cps1_10MHz, INPUT_PORTS_START( 1941 ), ROT270
@@ -781,7 +777,7 @@ static const zzc_dip_t mercs_dips[] = {
 };
 
 /* ==========================================================================================
- * A2a.1 - REVISIONS. Every official Capcom revision of the games above that MAME runs on the same
+ * REVISIONS. Every official Capcom revision of the games above that MAME runs on the same
  * 10 MHz board (cps1_10MHz, empty_init); bootlegs, hacks and the 12 MHz "Resale" boards are not
  * listed. An entry's "parent" names the game it is a revision of: the GUI shows the parents only,
  * and the launcher switches to the revision whose files it finds (ZZCPS1.c, find_revision).
@@ -2911,7 +2907,7 @@ static const zzc_dip_t wonder3_dips[] = {
     { "Game Mode",                     2, 0x80, 2, wonder3_dip13 }
 };
 
-/* ---- A2b: revisions of 1941 and Mercs ---- */
+/* ---- revisions of 1941 and Mercs ---- */
 /* ===========================================================================================
  * 1941: Counter Attack (World) - MAME / FB Alpha set "1941r1".
  *   MAME cps1.cpp   : ROM_START( 1941r1 ), cps1_10MHz, INPUT_PORTS_START( 1941 ), ROT270
@@ -6816,7 +6812,7 @@ static const zzc_dip_t pnickj_dips[] = {
     { "Game Mode",                     2, 0x80, 2, pnickj_dip7 }
 };
 
-/* ===================== A5: CPS-1 QSound games (MAME machine "qsound") ===================== */
+/* ===================== CPS-1 QSound games (MAME machine "qsound") ===================== */
 /* ===========================================================================================
  * Warriors of Fate (World 921031) - MAME / FB Alpha set "wof" (parent).
  *   MAME cps1.cpp   : ROM_START( wof ), qsound, INPUT_PORTS_START( wof ), ROT0
@@ -7433,7 +7429,7 @@ static const zzc_dip_t mbombrdj_dips[] = {
     { "Freeze",                        2, 0x08, 2, mbombrdj_dip0 }
 };
 
-/* ===================== A6: Pang! 3 (EEPROM, encrypted program) ===================== */
+/* ===================== Pang! 3 (EEPROM, encrypted program) ===================== */
 /* ===========================================================================================
  * Pang! 3 (Europe 950601) - MAME / FB Alpha set "pang3" (parent).
  *   MAME cps1.cpp   : ROM_START( pang3 ), pang3, INPUT_PORTS_START( pang3 ), ROT0
@@ -7632,7 +7628,7 @@ const zzc_game_t zzc_catalog[] = {
         (zzc_cat_u8)(sizeof(threewonders_dips) / sizeof(threewonders_dips[0])), threewonders_dips,
         (zzc_cat_u8)(sizeof(threewonders_roms) / sizeof(threewonders_roms[0])), threewonders_roms
     },
-    /* ---- A2b: vertical games ---- */
+    /* ---- vertical games ---- */
     {
         0x0000010CUL, "1941", 0, "1941: Counter Attack", "1990", "Capcom", "World",
         ZZC_BOARD_CPS1, ZZC_SND_Z80_YM2151_OKI, ZZC_PORTS_CPS1_2P, 0,
@@ -7657,7 +7653,7 @@ const zzc_game_t zzc_catalog[] = {
         (zzc_cat_u8)(sizeof(mercs_dips) / sizeof(mercs_dips[0])), mercs_dips,
         (zzc_cat_u8)(sizeof(mercs_roms) / sizeof(mercs_roms[0])), mercs_roms
     },
-    /* ---- A2a.1: revisions (parent set in the third field) ---- */
+    /* ---- revisions (parent set in the third field) ---- */
 {
         0x00010102UL, "ghoulsu", "ghouls", "Ghouls'n Ghosts", "1988", "Capcom", "USA",
         ZZC_BOARD_CPS1, ZZC_SND_Z80_YM2151_OKI, ZZC_PORTS_CPS1_2P, 0,
@@ -8078,7 +8074,7 @@ const zzc_game_t zzc_catalog[] = {
         (zzc_cat_u8)(sizeof(wonder3_dips) / sizeof(wonder3_dips[0])), wonder3_dips,
         (zzc_cat_u8)(sizeof(wonder3_roms) / sizeof(wonder3_roms[0])), wonder3_roms
     },
-    /* ---- A2b: revisions ---- */
+    /* ---- revisions of the vertical games ---- */
     {
         0x0001010CUL, "1941r1", "1941", "1941: Counter Attack", "1990", "Capcom", "World",
         ZZC_BOARD_CPS1, ZZC_SND_Z80_YM2151_OKI, ZZC_PORTS_CPS1_2P, 0,

@@ -119,7 +119,7 @@ static void dump(const char *dir, const char *name, const void *p, zzc_u32 n)
     fclose(f);
 }
 
-/* A1 - ghouls: synthetic files (tests/make_synth_ghouls.py), transfer in reverse order with a
+/* ghouls: synthetic files (tests/make_synth_ghouls.py), transfer in reverse order with a
    wrong hint on every file (CRC check is off here, so the hint decides: reverse order proves that
    the transfer order does not matter), then the stores are dumped for check_host.py. */
 static int run_ghouls(const char *romdir, const char *outdir)
@@ -159,7 +159,7 @@ static int run_ghouls(const char *romdir, const char *outdir)
     return g_fail ? 1 : 0;
 }
 
-/* A2a - cat:<set>: every catalog entry, in its own process. Synthetic files built here with
+/* cat:<set>: every catalog entry, in its own process. Synthetic files built here with
    the sizes of the entry (pseudo-random bytes, no Capcom data); the 68000 image at 0 holds the
    reset vectors (SSP 0x00FF0000, PC 0x400) and "bra.s *" at 0x400, split over the even / odd /
    word files exactly as the decoders expect. The test proves that the entry is accepted
@@ -175,7 +175,7 @@ static zzc_u8 cat_image(zzc_u32 a)
     return 0xFFu;
 }
 
-/* A5 - qsound: the Warriors of Fate entry with a synthetic Kabuki-encrypted Z80 program (built
+/* qsound: the Warriors of Fate entry with a synthetic Kabuki-encrypted Z80 program (built
    below with the wof key, no Capcom code), checking the opcode / data split, the bank, the two
    shared RAMs, the 250 Hz interrupt, the QSound registers and the EEPROM. */
 extern int zzc_kabuki_byte(unsigned key_index, zzc_u32 a, int value, int as_opcode);
@@ -228,7 +228,7 @@ static void qs_build(unsigned char *d)
     qs_reg(0x05, 0x1000);                          /* end */
     qs_reg(0x04, 0x0800);                          /* loop */
     qs_reg(0x02, 0x1000);                          /* pitch */
-    qs_reg(0x80, 0x0010);                          /* pan: full left (A7: the right channel stays silent) */
+    qs_reg(0x80, 0x0010);                          /* pan: full left (the right channel stays silent) */
     qs_reg(0x06, 0x1000);                          /* volume: key on */
     qs_op(0xF1); qs_op(0xFB); qs_op(0xED); qs_op(0x4D);   /* POP AF, EI, RETI */
     g_qs_pos = 0x0100u;
@@ -290,7 +290,7 @@ static void qs_checks(const zzc_game_t *g)
           (unsigned)ZZC_SH(ZZC_SH_YM_KEYON), (unsigned)ZZC_SH(ZZC_SH_OKI_STATUS));
     CHECK(ZZC_SH(ZZC_SH_SND_PEAK) > 1000u, "qsound peak %u", (unsigned)ZZC_SH(ZZC_SH_SND_PEAK));
     CHECK(ZZC_SH(ZZC_SH_EEPROM_SIZE) == 128u, "eeprom size %u", (unsigned)ZZC_SH(ZZC_SH_EEPROM_SIZE));
-    CHECK(ZZC_SH(ZZC_SH_PCM_CHANNELS) == 2u, "qsound PCM channels %u (A7: stereo)", (unsigned)ZZC_SH(ZZC_SH_PCM_CHANNELS));
+    CHECK(ZZC_SH(ZZC_SH_PCM_CHANNELS) == 2u, "qsound PCM channels %u (stereo expected)", (unsigned)ZZC_SH(ZZC_SH_PCM_CHANNELS));
     CHECK(g_qs_frames > 20000u && g_qs_lpeak > 1000 && g_qs_rpeak == 0, "qsound stereo ring: %u frames, L peak %d, R peak %d",
           (unsigned)g_qs_frames, g_qs_lpeak, g_qs_rpeak);
     v = ee_read(0x05);
@@ -400,7 +400,7 @@ static int run_catalog(const char *set, const char *outdir)
           (unsigned)ZZC_SH(ZZC_SH_INPUT_ROT_DEG));
     CHECK(ZZC_SH(ZZC_SH_STATUS) == ZZC_ST_RUNNING && ZZC_SH(ZZC_SH_FRAME) >= 30u, "%s stopped at frame %u err %u",
           set, (unsigned)ZZC_SH(ZZC_SH_FRAME), (unsigned)ZZC_SH(ZZC_SH_ERROR));
-    {   /* the engine's tile length = every tile file (Pang! 3 A6 regression: 0 -> black) */
+    {   /* the engine's tile length = every tile file (0 would give a black screen in Pang! 3) */
         extern unsigned int nCpsGfxLen;
         zzc_u32 tiles = 0;
         for (i = 0; i < g->nroms; i++)

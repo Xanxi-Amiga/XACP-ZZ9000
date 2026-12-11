@@ -16,7 +16,7 @@
  * 4:3 screen exactly; nothing is cropped. Any other geometry goes through a generic table path
  * (a 384 x 224 screen would be copied 1:1).
  *
- * ZZCPS-1 A0: rotation. A game whose monitor stood vertically (catalog rotation 90 or 270, as
+ * Rotation. A game whose monitor stood vertically (catalog rotation 90 or 270, as
  * MAME ROT90 / ROT270) is shown upright on the 640 x 480 screen (no hardware line doubling:
  * the scanlines of a turned tube would be vertical anyway): the 224 x 384 picture becomes
  * 360 x 480, the 3:4 portrait of the arcade tube inside the 4:3 screen, centred, black on both
@@ -60,12 +60,11 @@ static zzc_u64 g_buf_sum[4];
 #define ROT_H 480u                       /* 384 source columns -> 480 lines */
 #define ROT_X0 ((640u - ROT_W) / 2u)     /* 140 */
 static zzc_u32 g_rot, g_in_rot;
-static zzc_u32 g_rot_rowoff[ROT_W];      /* screen column -> source row (A4: index in a transposed column) */
+static zzc_u32 g_rot_rowoff[ROT_W];      /* screen column -> source row (index in a transposed column) */
 /* the frame transposed, one source COLUMN of 224 pixels after another (384 x 224 u16, 168 KiB).
    Reading a column of the frame directly (stride 768 bytes) used only 32 of the 256 sets of the
    4-way 32 KiB L1 (768 = 24 lines, gcd(24, 256) = 8): 224 lines did not fit in 128, every read
-   missed - Varth measured 7.3 ms per rotated conversion (L1D refills 93k per frame) against
-   0.9 ms unrotated, Core1 work 12.6 ms average, 4 % of the frames not rendered. */
+   missed: a rotated conversion cost about eight times an unrotated one. */
 static zzc_u32 g_rot_c[SRC_W * SRC_H];   /* the transposed frame, already in colours (336 KiB) */
 /* g_rot_rep[k] = how many screen columns (1 or 2) show the k-th pixel of a column, in screen
    order (224 -> 360 nearest neighbour). The first and last are 2, so a pixel can always be written
@@ -187,10 +186,10 @@ static void convert_640x480(const zzc_u32 *pal, zzc_u32 *fb, zzc_u32 stride_px)
     }
 }
 
-/* The same 384 x 224 -> 640 x 480 picture, written as ONE sequential stream (A2).
+/* The same 384 x 224 -> 640 x 480 picture, written as ONE sequential stream.
  *
- * Measured on the A4000 with the loop above: 2.7 ms on the title screens, 8 to 10 ms on average
- * in game, up to 20 ms. The work is the same (86 016 palette look-ups, 1.2 MiB written); what
+ * With the loop above the conversion time depends on the picture (from under 3 ms to 20 ms),
+ * although the work is the same (86 016 palette look-ups, 1.2 MiB written); what
  * changes with the picture is which palette lines are needed, i.e. how the look-ups and the
  * 38 400 destination cache lines fight over the 32 KiB L1 data cache. This version removes
  * that interaction with documented Cortex-A9 means:
@@ -249,11 +248,11 @@ static void convert_640x480_stream(const zzc_u32 *pal, zzc_u32 *fb, int prefetch
     (void)zzc_actlr_one_way(0);
 }
 
-/* A2d - 640 x 240 picture, doubled vertically by the ZZ9000 (scale mode bit 1), so that the
+/* 640 x 240 picture, doubled vertically by the ZZ9000 (scale mode bit 1), so that the
  * ZZScanlines logic of the video formatter applies (it is enabled when the vertical scaler is
  * on): every arcade line becomes exactly two screen lines, one of them darkened.
  * rows = 240: 640x480 output, the 224 game lines in rows 8..231, black borders.
- * rows = 224 (A2e, scan448): custom 640x448 output, no border at all.
+ * rows = 224 (scan448): custom 640x448 output, no border at all.
  * Horizontal: same 3 -> 5 pattern. Half the bytes of the 640 x 480 path. Requires stride == 640. */
 static void convert_640xN_stream(const zzc_u32 *pal, zzc_u32 *fb, zzc_u32 rows, int prefetch)
 {
@@ -292,10 +291,10 @@ static void convert_640xN_stream(const zzc_u32 *pal, zzc_u32 *fb, zzc_u32 rows, 
 /* Rotated picture, 640 x 480 screen, rows contiguous (stride 640). A source pixel (sx, sy) of the
    384 x 224 frame goes to (223 - sy, sx) for ROT90 (clockwise) and to (sy, 383 - sx) for ROT270,
    then 224 -> 360 and 384 -> 480, nearest neighbour at pixel centres. One screen line reads one
-   source column. A4: the columns are read from the transposed copy g_rot_c (contiguous), see
+   source column. The columns are read from the transposed copy g_rot_c (contiguous), see
    rot_transpose(). Writes are one sequential stream per line, as the other paths. */
 /* blocked transpose of the frame, 16 x 16 pixels at a time: a block reads 16 source lines
-   and writes 16 destination lines, all in L1. A4.2: the palette is applied here, once per source
+   and writes 16 destination lines, all in L1. The palette is applied here, once per source
    pixel (86 016 look-ups instead of 172 800 when each screen pixel looked its colour up). */
 static void rot_transpose(const zzc_u32 *pal)
 {

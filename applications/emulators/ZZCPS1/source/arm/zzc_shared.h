@@ -7,18 +7,6 @@
  * the Amiga accesses them through rd32/wr32 with byte-swapped 16-bit halves.
  * Slots 2, 8, 26, 27 and 28 are fixed by the ARM exception-vector ABI (zzc_vectors.S).
  * Derived from ZZStrider and ZZRastan. See docs/MEMORY_MAP.md.
- 
-
-
-
-
-
-
-
-
-
-
-
 */
 
 #define ZZC_MAGIC            0x5A435053UL   /* 'ZCPS' */
@@ -47,7 +35,7 @@
  *        +0x01400000 Z80 1 MiB (largest: QSound 128 KiB, x 2 once decrypted)
  *        +0x01500000 MSM6295 samples 1 MiB (largest: 256 KiB)
  *        +0x01600000 QSound samples 8 MiB (largest: slammast 4 MiB) - reserved
- *   ARM 0x36000000..0x3F800000  not used by A0
+ *   ARM 0x36000000..0x3F800000  not used
  * ------------------------------------------------------------------------------------------ */
 #define ZZC_ARM_FB_PHYS      0x00200000UL
 
@@ -181,7 +169,7 @@
 #define ZZC_SH_PCM_UNDERRUNS     48
 #define ZZC_SH_SND_ENABLE        49
 
-/* 68000 state (A1 diagnostics) */
+/* 68000 state (diagnostics) */
 #define ZZC_SH_M68K_PC           50
 #define ZZC_SH_M68K_SP           51
 #define ZZC_SH_M68K_SR           52
@@ -303,7 +291,7 @@
 #define ZZC_SH_PCTRACE0          158
 #define ZZC_PCTRACE_MAX          32
 
-/* --- A2: conversion histogram, PMU event counters, sound rate control (ARM -> 68k) --- */
+/* --- conversion histogram, PMU event counters, sound rate control (ARM -> 68k) --- */
 #define ZZC_SH_CONV_H0          190   /* conversions shorter than 3 ms */
 #define ZZC_SH_CONV_H1          191   /*  3 ..  5 ms */
 #define ZZC_SH_CONV_H2          192   /*  5 ..  8 ms */
@@ -331,7 +319,7 @@
 #define ZZC_SH_SND_BACKLOG_MAX  214
 #define ZZC_SH_PUMP_CALLS       215   /* calls of the FIFO -> ring pump */
 #define ZZC_SH_ACTLR            216   /* ACTLR as read during a conversion */
-/* --- A2b: per Picasso96 buffer (k = 0..2, in the order Core1 first saw them) --- */
+/* --- per Picasso96 buffer (k = 0..2, in the order Core1 first saw them) --- */
 #define ZZC_SH_BUF_BASE(k)      (217 + 5 * (k))   /* ARM address of the buffer */
 #define ZZC_SH_BUF_COUNT(k)     (218 + 5 * (k))   /* conversions into it */
 #define ZZC_SH_BUF_AVG_US(k)    (219 + 5 * (k))
@@ -340,7 +328,7 @@
 #define ZZC_SH_L2_ENABLED       232   /* PL310 control register bit 0 */
 #define ZZC_SH_L2_FIX           233   /* 1 = descriptors cleaned to DDR through the PL310 */
 #define ZZC_SH_BUF_BAD(k)       (234 + (k))   /* conversions where that buffer was NOT WB/WA */
-/* --- A2c: frame pacing locked on the display, sound latency --- */
+/* --- frame pacing locked on the display, sound latency --- */
 #define ZZC_SH_VL_ENABLED       237   /* 1 = the pacer follows the PAN acknowledges */
 #define ZZC_SH_VL_PHASE_US      238   /* last observed ack time after frame start, us */
 #define ZZC_SH_VL_ERR_US        239   /* filtered phase error, us (signed) */
@@ -352,7 +340,7 @@
 #define ZZC_SH_AQ_TRIMS         245   /* excess backlog trimmed at once */
 #define ZZC_SH_AQ_PRESTART      246   /* samples not queued before AHI's first read */
 #define ZZC_SH_AHI_START_FRAME  247   /* frame at which AHI read the ring for the first time */
-/* --- ZZCPS-1 A0 --- */
+/* --- game selection, ROM files, inputs, EEPROM --- */
 #define ZZC_SH_GAME_ID          248   /* 68k -> ARM: catalog id of the game, before ROM_BEGIN */
 #define ZZC_SH_GAME_FP          249   /* 68k -> ARM: the launcher's fingerprint of that entry */
 #define ZZC_SH_CATALOG_REV      250   /* ARM -> 68k: ZZC_CATALOG_REV of the blob */
@@ -365,7 +353,7 @@
 #define ZZC_SH_INPUT_P3         260
 #define ZZC_SH_INPUT_P4         261
 #define ZZC_SH_INPUT_ROT(p)     (262 + (p))   /* reserved: rotary position per player, 4 words */
-#define ZZC_SH_PCM_CHANNELS     266   /* ARM -> 68k: 1 = mono, 2 = interleaved stereo L,R (A7: QSound games) */
+#define ZZC_SH_PCM_CHANNELS     266   /* ARM -> 68k: 1 = mono, 2 = interleaved stereo L,R (QSound games) */
 #define ZZC_SH_PCM_FORMAT       267   /* ARM -> 68k: 1 = signed 16-bit little-endian */
 #define ZZC_SH_EEPROM_SIZE      268   /* ARM -> 68k: EEPROM bytes of the game, 0 = none (reserved) */
 #define ZZC_SH_EEPROM_STATE     269   /* reserved: 1 = image dirty, to be saved by the launcher */
@@ -382,11 +370,11 @@
 #define ZZC_SH_PAR_INCOMING     280
 #define ZZC_SH_PAR_GUARD        281   /* must FAULT (bit 0 set): the guard is unmapped */
 #define ZZC_SH_GAME_FP_BLOB     282   /* ARM -> 68k: the blob's fingerprint of the selected entry */
-#define ZZC_SH_EEPROM_READS     283   /* A6.1 ARM -> 68k: reads of the EEPROM data-out line by the 68000 */
+#define ZZC_SH_EEPROM_READS     283   /* ARM -> 68k: reads of the EEPROM data-out line by the 68000 */
 #define ZZC_SH_EEPROM_CLOCKS    284   /* rising clock edges seen by the EEPROM */
 #define ZZC_SH_EEPROM_CMDS      285   /* read / write / erase commands decoded */
 #define ZZC_SH_EEPROM_CELLS     286   /* cells written */
-#define ZZC_SH_SND_CLIPPED      287   /* A7 ARM -> 68k: output samples clipped at +/-32767 */
+#define ZZC_SH_SND_CLIPPED      287   /* ARM -> 68k: output samples clipped at +/-32767 */
 #define ZZC_SH_SLOT_COUNT       288   /* 288 slots = 1152 bytes, below the 0xFE0 limit */
 
 #define ZZC_ROT_REQ_NATIVE      0xFFFFFFFFUL   /* follow the catalog (normal play) */
@@ -416,8 +404,8 @@
 #define ZZC_ERR_ROM_STATE       2    /* file command outside BEGIN..COMMIT, or out of sequence */
 #define ZZC_ERR_ROM_BOUNDS      3    /* bad file size, offset, length or parity */
 #define ZZC_ERR_ROM_ORDER       4    /* chunk is not the next one expected */
-#define ZZC_ERR_ROM_CRC         5    /* (not an error any more: a file that matches nothing is
-                                        reported by FILE_END with ROM_MATCHES = 0) */
+#define ZZC_ERR_ROM_CRC         5    /* not raised: a file that matches nothing is reported by
+                                        FILE_END with ROM_MATCHES = 0 */
 #define ZZC_ERR_ROM_INCOMPLETE  6    /* COMMIT with entries missing */
 #define ZZC_ERR_BAD_VECTOR      7
 #define ZZC_ERR_MEMMAP          8
@@ -449,9 +437,9 @@
 #define ZZC_RUNF_NO_SOUND   0x0001   /* do not run the Z80 / YM2151 / MSM6295 */
 #define ZZC_RUNF_NO_VIDEO   0x0002   /* run the game but never render */
 #define ZZC_RUNF_NO_PACE    0x0004   /* free-run (benchmark only) */
-#define ZZC_RUNF_CONV_PLAIN 0x0010   /* conversion as in A0/A1 (comparison only) */
+#define ZZC_RUNF_CONV_PLAIN 0x0010   /* plain conversion, no one-way allocation (comparison only) */
 #define ZZC_RUNF_CONV_NOPLD 0x0020   /* one-way allocation without software prefetch (comparison only) */
-#define ZZC_RUNF_NO_L2FIX   0x0040   /* A2 remap: descriptors cleaned to L2 only (comparison only) */
+#define ZZC_RUNF_NO_L2FIX   0x0040   /* remap: descriptors cleaned to L2 only (comparison only) */
 #define ZZC_RUNF_NO_VLOCK   0x0080   /* free pacer, not locked on the display (comparison only) */
 #define ZZC_RUNF_MONO       0x0100   /* mono PCM even for a stereo (QSound) board */
 

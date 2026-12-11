@@ -2,7 +2,7 @@
 #define ZZC_M68000_INTF_H
 /*
  * m68000_intf.h - "Sek" 68000 interface of FB Alpha, re-implemented for ZZCPS-1 on top of the
- * Cyclone 68000 core already validated in ZZRastan (zzc_burn.cpp). Same names and the same
+ * Cyclone 68000 core, as in ZZRastan (zzc_burn.cpp). Same names and the same
  * semantics as the FB Alpha interface so the CPS-1 files compile unchanged:
  *   - 24-bit bus, 1 KiB pages, three maps (read / write / fetch);
  *   - a map entry is either a host pointer (direct access) or a small handler index;

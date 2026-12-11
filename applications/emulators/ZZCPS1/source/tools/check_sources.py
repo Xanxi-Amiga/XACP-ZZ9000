@@ -39,8 +39,8 @@ for pattern in OWN:
             for a, b in ("{}", "()"):
                 if text.count(a) != text.count(b):
                     errors.append("%s: unbalanced %s%s (%d / %d)" % (path.relative_to(ROOT), a, b, text.count(a), text.count(b)))
-# 1.0: the Amiga programs take their release from amiga_private/zzc_version.h only (the GUI of A7
-# still showed A6 because its $VER and title were written by hand).
+# The Amiga programs take their release from amiga_private/zzc_version.h only: no $VER or title
+# written by hand, so the three programs cannot show different releases.
 import re
 for path in sorted(ROOT.glob("amiga_private/*.c")):
     text = path.read_text(encoding="ascii", errors="replace")

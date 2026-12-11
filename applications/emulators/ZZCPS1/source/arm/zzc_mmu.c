@@ -1,7 +1,7 @@
 /*
  * zzc_mmu.c - Core1 MMU for ZZCPS-1 (firmware XX19d-RIX, XACP v1.8).
  *
- * TECHNIQUE: unchanged from zzrastan_mmu.c, itself copied from the validated ZZDoom mmu_init.c
+ * TECHNIQUE: unchanged from zzrastan_mmu.c, itself copied from the ZZDoom mmu_init.c
  * (page table, descriptor bits, set/way clean, ACTLR.SMP, enable sequence, by-MVA maintenance).
  * CHANGED: only the section map, re-pointed to the ZZCPS-1 plan (docs/MEMORY_MAP.md):
  *
@@ -34,6 +34,7 @@ static uint32_t __attribute__((aligned(0x4000))) page_table[4096];
 #define ATTR_DEVICE           (SECT_B)
 #define ATTR_NORMAL_NC        (SECT_TEX(1U))
 #define ATTR_NORMAL_WBWA      (SECT_TEX(1U)|SECT_C|SECT_B)
+#define ATTR_NORMAL_IWB_ONC   (SECT_TEX(4U)|SECT_B)   /* inner WB/WA, outer non-cacheable (TRE = 0) */
 #define BASE_FLAGS (SECT_TYPE|SECT_DOMAIN(0)|SECT_AP_RW|SECT_S)
 static inline uint32_t make_sect(uint32_t mb,uint32_t a){ return (mb<<20)|BASE_FLAGS|a; }
 
@@ -74,7 +75,7 @@ void dcache_inval_range(void *addr,uint32_t len){
  * Indispensable pour ecrire VITE dans un framebuffer P96 : sans ca, ces sections
  * sont Strongly-Ordered par defaut et chaque ecriture pixel stalle l'ARM (3d
  * lent). A appeler une fois par nouvelle adresse de buffer. */
-/* PL310 (L2C-310) of the Zynq, registers as in the validated ZZQuakeGL / ZZQuake2 blobs. */
+/* PL310 (L2C-310) of the Zynq. */
 #define PL310_BASE      0xF8F02000u
 #define PL310_CTRL      (*(volatile uint32_t *)(PL310_BASE + 0x100u))
 #define PL310_SYNC      (*(volatile uint32_t *)(PL310_BASE + 0x730u))
@@ -82,23 +83,33 @@ void dcache_inval_range(void *addr,uint32_t len){
 
 int g_zzc_l2_fix = 1;
 
+/* The Picasso96 buffers are read by the VDMA straight from the DDR, and a by-MVA clean
+ * (dcache_clean_range) only empties L1: with an outer-cacheable mapping the pixels can stay in the
+ * shared PL310 until the firmware cleans the whole L2 in its vblank interrupt. That interrupt
+ * restarts the VDMA BEFORE it cleans the L2 (video.c, isr_video: init_vdma, then the flushes), and
+ * the restarted VDMA reads the first line of the new buffer at once (512-pixel line buffer + FIFO):
+ * that line could show pixels three frames old - the flashing line at the top of the screen.
+ * Fix: the buffers are inner write-back / outer NON-cacheable (TEX = 100, B = 1), the mapping the
+ * GPU-read memory of the RasterIX ports already uses: the L1 clean then reaches the DDR by itself,
+ * at no measurable cost to the conversion. */
+
 uint32_t zzc_l2_enabled(void) { return PL310_CTRL & 1u; }
 
-/* Remap the 1 MiB sections covering addr..addr+len-1 WB/WA. Called once per new P96 buffer.
+/* Remap the 1 MiB sections covering addr..addr+len-1 inner WB/WA. Called once per new P96 buffer.
  *
- * A2b. The page table lives in cached memory, while the table walks of this MMU are
+ * The page table lives in cached memory, while the table walks of this MMU are
  * non-cacheable (TTBR0 walk attribute bits are 0). A by-MVA clean (DCCMVAC) pushes the new
  * descriptor out of L1 only: on the Zynq it then sits dirty in the PL310 L2, and a walk reads
  * the OLD Strongly-Ordered descriptor from DDR, which the TLB then keeps. The firmware cleans
  * the whole L2 at every vblank, so the new value reaches DDR within one frame, but a walk made
- * in between leaves that buffer uncached for as long as the TLB holds the entry.
- * Measured in A2 (25/11): conversion 3-5 ms on two buffers, 16-20 ms on exactly one third.
+ * in between leaves that buffer uncached for as long as the TLB holds the entry (conversion
+ * four times slower into that buffer only).
  * Fix: clean the descriptor lines through the PL310 by physical address (identity map), wait
  * for the sync, THEN invalidate the TLB. */
 void mmu_set_wbwa(uint32_t addr,uint32_t len)
 {
     uint32_t s=addr>>20, e=(addr+len-1)>>20, i, p;
-    for(i=s;i<=e;i++) page_table[i]=make_sect(i,ATTR_NORMAL_WBWA);
+    for(i=s;i<=e;i++) page_table[i]=make_sect(i,ATTR_NORMAL_IWB_ONC);
     dcache_clean_range(page_table+s,(e-s+1)*4); dsb();
     if (g_zzc_l2_fix && (PL310_CTRL & 1u)) {
         uint32_t a=(uint32_t)(uintptr_t)(page_table+s)&~31U, b=(uint32_t)(uintptr_t)(page_table+e+1);
@@ -166,8 +177,7 @@ void mmu_init(void)
 
 /* PMU cycle counter (CCNT, divider off): the only clock of the blob. Kept here with the other
    privileged CP15 accesses so that zzc_main.c holds no hardware access of its own. */
-/* The six event counters are set up exactly as in the ZZPicoDriveSMS blob, where they were
-   validated on the board (DDI0388 table 11-5): 0x68 instructions through the rename stage,
+/* The six event counters (DDI0388 table 11-5): 0x68 instructions through the rename stage,
    0x10 branches mispredicted, 0x03 L1 D refills, 0x01 L1 I refills, 0x61 data-side stall
    cycles, 0x60 instruction-side stall cycles. */
 #define ZZC_PMU_NEV 6

@@ -74,7 +74,7 @@ typedef unsigned char  zzc_cat_u8;
 #define ZZC_Q_STARS             0x0001UL  /* star field: 2 x 0x1000 bytes appended to the gfx */
 #define ZZC_Q_DIAL              0x0002UL  /* rotary input (Forgotten Worlds) - reserved */
 #define ZZC_Q_EEPROM            0x0004UL  /* 93C46 settings EEPROM: 128 x 8 at 0xF1C007 (QSound boards),
-                                             A6: 64 x 16 at 0x80017B (Pang! 3, FB Alpha PangEEP) */
+                                             64 x 16 at 0x80017B (Pang! 3, FB Alpha PangEEP) */
 #define ZZC_Q_PRG_ENCRYPTED     0x0008UL  /* 68000 program above 0x80000 decrypted at ROM_COMMIT (MAME init_pang3) */
 #define ZZC_Q_KABUKI            0x0010UL  /* Kabuki Z80, key index in bits 8-11 (ZZC_Q_KABUKI_KEY) */
 #define ZZC_Q_4WAY              0x0020UL  /* 4-way joystick (MAME PORT_4WAY, FB Alpha "Ghouls") */
@@ -127,7 +127,7 @@ typedef struct zzc_game_s {
     zzc_cat_u8   board;     /* ZZC_BOARD_* */
     zzc_cat_u8   sound;     /* ZZC_SND_* */
     zzc_cat_u8   ports;     /* ZZC_PORTS_* */
-    zzc_cat_u8   eeprom;    /* 0, or the EEPROM size in 16-bit words (A5/A6: 64 = one 93C46) */
+    zzc_cat_u8   eeprom;    /* 0, or the EEPROM size in 16-bit words (64 = one 93C46) */
     int          cps_b_id;  /* CPS_B_xx of arm/cps1/cps.h */
     int          mapper;    /* mapper_xxx of arm/cps1/cps.h */
     zzc_cat_u32  quirks;    /* ZZC_Q_* */

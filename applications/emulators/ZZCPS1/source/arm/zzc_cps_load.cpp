@@ -43,18 +43,18 @@ typedef char zzc_check_mapper_ck24b[(mapper_CK24B == 15) ? 1 : -1];
 typedef char zzc_check_mapper_nm24b[(mapper_NM24B == 16) ? 1 : -1];
 typedef char zzc_check_mapper_ca24b[(mapper_CA24B == 17) ? 1 : -1];
 typedef char zzc_check_mapper_rt24b[(mapper_RT24B == 20) ? 1 : -1];
-typedef char zzc_check_cps_b_21_bt2[(CPS_B_21_BT2 == 15) ? 1 : -1];   /* A2c */
+typedef char zzc_check_cps_b_21_bt2[(CPS_B_21_BT2 == 15) ? 1 : -1];
 typedef char zzc_check_cps_b_21_bt3[(CPS_B_21_BT3 == 16) ? 1 : -1];
 typedef char zzc_check_cps_b_21_bt4[(CPS_B_21_BT4 == 17) ? 1 : -1];
 typedef char zzc_check_mapper_kd29b[(mapper_KD29B == 22) ? 1 : -1];
 typedef char zzc_check_mapper_cc63b[(mapper_CC63B == 23) ? 1 : -1];
 typedef char zzc_check_mapper_kr63b[(mapper_KR63B == 24) ? 1 : -1];
-typedef char zzc_check_cps_b_17[(CPS_B_17 == 11) ? 1 : -1];           /* A3 */
+typedef char zzc_check_cps_b_17[(CPS_B_17 == 11) ? 1 : -1];
 typedef char zzc_check_cps_b_18[(CPS_B_18 == 12) ? 1 : -1];
 typedef char zzc_check_cps_b_21_def[(CPS_B_21_DEF == 13) ? 1 : -1];
 typedef char zzc_check_mapper_stf29[(mapper_STF29 == 19) ? 1 : -1];
 typedef char zzc_check_mapper_s9263b[(mapper_S9263B == 25) ? 1 : -1];
-typedef char zzc_check_cps_b_21_bt5[(CPS_B_21_BT5 == 18) ? 1 : -1];   /* A4 */
+typedef char zzc_check_cps_b_21_bt5[(CPS_B_21_BT5 == 18) ? 1 : -1];
 typedef char zzc_check_cps_b_21_bt6[(CPS_B_21_BT6 == 19) ? 1 : -1];
 typedef char zzc_check_cps_b_21_bt7[(CPS_B_21_BT7 == 20) ? 1 : -1];
 typedef char zzc_check_mapper_va63b[(mapper_VA63B == 26) ? 1 : -1];
@@ -64,7 +64,7 @@ typedef char zzc_check_mapper_qd22b[(mapper_QD22B == 33) ? 1 : -1];
 typedef char zzc_check_mapper_tn2292[(mapper_TN2292 == 35) ? 1 : -1];
 typedef char zzc_check_mapper_rcm63b[(mapper_RCM63B == 36) ? 1 : -1];
 typedef char zzc_check_mapper_pkb10b[(mapper_PKB10B == 37) ? 1 : -1];
-typedef char zzc_check_cps_b_21_qs1[(CPS_B_21_QS1 == 21) ? 1 : -1];   /* A5 */
+typedef char zzc_check_cps_b_21_qs1[(CPS_B_21_QS1 == 21) ? 1 : -1];
 typedef char zzc_check_cps_b_21_qs2[(CPS_B_21_QS2 == 22) ? 1 : -1];
 typedef char zzc_check_cps_b_21_qs3[(CPS_B_21_QS3 == 23) ? 1 : -1];
 typedef char zzc_check_cps_b_21_qs4[(CPS_B_21_QS4 == 24) ? 1 : -1];

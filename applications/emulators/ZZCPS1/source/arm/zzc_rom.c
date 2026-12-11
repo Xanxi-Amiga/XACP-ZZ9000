@@ -39,7 +39,7 @@ zzc_u8 *g_zzc_gfx = (zzc_u8 *)ZZC_STORE_GFX;
 zzc_u8 *g_zzc_prg = (zzc_u8 *)ZZC_STORE_PRG;
 zzc_u8 *g_zzc_z80 = (zzc_u8 *)ZZC_STORE_Z80;
 zzc_u8 *g_zzc_oki = (zzc_u8 *)ZZC_STORE_OKI;
-zzc_u8 *g_zzc_qs  = (zzc_u8 *)ZZC_STORE_QS;     /* A5 */
+zzc_u8 *g_zzc_qs  = (zzc_u8 *)ZZC_STORE_QS;
 
 static zzc_u32 g_ok[ZZC_MAX_ROMS / 32];         /* bitmap: catalog entry filled */
 static zzc_u32 g_nok;                           /* entries filled */
@@ -129,7 +129,7 @@ static void sep_init(void)
 static int game_supported(const zzc_game_t *g, zzc_u32 *why)
 {
     int i;
-    int qs = (g->board == ZZC_BOARD_CPS1_QSOUND);               /* A5 */
+    int qs = (g->board == ZZC_BOARD_CPS1_QSOUND);
     if (g->board != ZZC_BOARD_CPS1 && !qs) { *why = 1u; return 0; }
     if (g->sound != (qs ? ZZC_SND_QSOUND : ZZC_SND_Z80_YM2151_OKI)) { *why = 2u; return 0; }
     if (qs) {   /* the QSound board: its own input ports, a Kabuki Z80 with a known key, the EEPROM */
@@ -148,7 +148,7 @@ static int game_supported(const zzc_game_t *g, zzc_u32 *why)
     if (g->ports != ZZC_PORTS_CPS1_2P && g->ports != ZZC_PORTS_CPS1_3P &&
         g->ports != ZZC_PORTS_CPS1_4P && g->ports != ZZC_PORTS_CPS1_6B &&
         g->ports != ZZC_PORTS_CPS1_6B_1FD && g->ports != ZZC_PORTS_CPS1_4B &&
-        g->ports != ZZC_PORTS_CHANGER && g->ports != ZZC_PORTS_QSOUND) { *why = 3u; return 0; }          /* A2c 4P; A3 SF2; A4 quiz, Changer */
+        g->ports != ZZC_PORTS_CHANGER && g->ports != ZZC_PORTS_QSOUND) { *why = 3u; return 0; }
     if (g->quirks & ~(ZZC_Q_STARS | ZZC_Q_4WAY | ZZC_Q_NO_BGHI | ZZC_Q_EEPROM |
                       (qs ? (ZZC_Q_KABUKI | ZZC_Q_KABUKI_KEY_MASK) : ZZC_Q_PRG_ENCRYPTED))) { *why = 4u; return 0; }
     if (g->rotation != ZZC_ROT_0 && g->rotation != ZZC_ROT_90 && g->rotation != ZZC_ROT_270) { *why = 5u; return 0; }
@@ -168,7 +168,7 @@ static int game_supported(const zzc_game_t *g, zzc_u32 *why)
         case ZZC_RK_GFX_W: case ZZC_RK_GFX_B: case ZZC_RK_GFX_W_SPLIT: region = g->gfx_size; break;
         case ZZC_RK_Z80: region = g->z80_size; break;
         case ZZC_RK_OKI: region = g->oki_size; break;
-        case ZZC_RK_QSOUND: region = g->qs_size; break;     /* A5 */
+        case ZZC_RK_QSOUND: region = g->qs_size; break;
         default: *why = 0x100u | (zzc_u32)i; return 0;
         }
         if (r->size == 0 || r->size > ZZC_ROM_FILE_MAX || (r->size & 1u)) { *why = 0x200u | (zzc_u32)i; return 0; }
@@ -293,7 +293,7 @@ static void decode(const zzc_rom_t *f, const zzc_u8 *d, zzc_u32 n)
                 pt += 2;                                /* next 8 pixels: + 8 bytes */
             }
             if (f->star != 0u) {
-                /* A2a.1 - CpsLoadStarsByte() (8-bit tile ROM boards, e.g. Strider Hiryu):
+                /* CpsLoadStarsByte() (8-bit tile ROM boards, e.g. Strider Hiryu):
                    pStar[k] = rom[k], k < 0x1000 */
                 zzc_u8 *star = g_zzc_gfx + g_zzc_game->gfx_size + (zzc_u32)(f->star - 1u) * 0x1000u;
                 for (i = 0; i < n && i < 0x1000u; i++)
@@ -495,9 +495,9 @@ int zzc_rom_commit(void)
     ZZC_SH(ZZC_SH_RESET_PC) = pc;
     /* With the CRCs right this can only fail if the decoder itself is wrong, which is exactly
        what it guards: the reset PC must be an even address inside the program. The 68000 drives
-       24 address lines, so only the low 24 bits count. A2a.2: the SSP is NOT range-checked any
-       more - Willow's reset SSP is outside work RAM (its code sets the stack itself), which the
-       A2a.1 check refused although the files were right. Only its parity is checked. */
+       24 address lines, so only the low 24 bits count. The SSP is NOT range-checked: Willow's
+       reset SSP is outside work RAM (its code sets the stack itself). Only its parity is
+       checked. */
     if ((ssp & 1u) != 0u || (pc & 0x00FFFFFFu) >= g->prg_size || (pc & 1u) != 0u) {
         rom_error(ZZC_ERR_BAD_VECTOR, pc);
         return 0;

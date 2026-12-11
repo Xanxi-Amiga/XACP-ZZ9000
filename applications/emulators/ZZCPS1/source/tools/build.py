@@ -7,7 +7,7 @@ build.py - offline build of ZZCPS-1, started by build_all.sh.
   3. launcher, GUI, pad test -> out/ZZCPS1, out/ZZCPS1GUI, out/ZZCPS1PadTest (m68k-amigaos-gcc, -mcrt=nix20)
   4. checksums         -> out/CHECKSUMS.txt
   5. Amiga drawer      -> out/ZZCPS1_Amiga/   (no ROM)
-  6. release package   -> out/ZZCPS1_<release>.zip  (1.0: Amiga drawer + licences + the public
+  6. release package   -> out/ZZCPS1_<release>.zip  (Amiga drawer + licences + the public
                           source of the blob; no private source, no ROM; checked before zipping)
 
 No download, no change to PATH. The compilers are called through the explicit paths below; each
@@ -52,7 +52,7 @@ ARM_C = [
     ("arm/zzc_platform.c", ["-fno-tree-loop-distribute-patterns"]),   # memset must not call memset
     ("arm/zzc_rom.c", []), ("arm/zzc_video.c", []), ("arm/zzc_audio.c", []), ("arm/zzc_sound.c", []),
     ("arm/zzc_msm6295.c", []), ("arm/zzc_ym_jarek.c", []), ("arm/zzc_catalog.c", []),
-    ("arm/zzc_qsound.c", []), ("arm/zzc_kabuki.c", []),                                   # A5
+    ("arm/zzc_qsound.c", []), ("arm/zzc_kabuki.c", []),                                   # QSound
     ("third_party/ym2151/ym2151.c", ["-w"]), ("third_party/cz80/cz80.c", ["-w"]),
     ("third_party/cyclone/generated/Cyclone.s", []),
 ]
@@ -119,12 +119,12 @@ def build_amiga():
     run([gcc] + AMIGA_FLAGS + ["-o", "../out/ZZCPS1", "ZZCPS1.c", "../out/zzc_ahi.o", "../out/zzc_catalog_68k.o",
                                "-lamiga"], cwd=src)
     run([gcc] + AMIGA_FLAGS + ["-o", "../out/ZZCPS1GUI", "ZZCPS1GUI.c", "../out/zzc_catalog_68k.o", "-lamiga"], cwd=src)
-    # A2b.1: the controller test (no ZZ9000, no ROM), same input code as the launcher
+    # the controller test (no ZZ9000, no ROM), same input code as the launcher
     run([gcc] + AMIGA_FLAGS + ["-o", "../out/ZZCPS1PadTest", "ZZCPS1PadTest.c", "-lamiga"], cwd=src)
     return [OUT / "ZZCPS1", OUT / "ZZCPS1GUI", OUT / "ZZCPS1PadTest"]
 
 
-# ---- 6. release package (1.0) --------------------------------------------------------------------
+# ---- 6. release package --------------------------------------------------------------------
 # What goes public: the binaries, the licences and the COMPLETE source of the Core1 blob (required by
 # the FB Alpha terms). What never goes public: amiga_private/ (launcher, GUI, pad test, AHI sources)
 # and any ROM. The tree is assembled in out/release/, checked, then zipped.
@@ -132,7 +132,7 @@ PUBLIC_SRC = ["arm", "third_party", "licenses", "tests", "tools", "docs", "build
 PRIVATE_NAMES = {"ZZCPS1.c", "ZZCPS1GUI.c", "ZZCPS1PadTest.c", "zzc_ahi.c", "zzc_padmap.h", "zzc_version.h",
                  "README_PRIVATE.txt"}
 SKIP = {"__pycache__", "work", ".git",
-        "RELEASE_1_0.md", "TESTING_1_0.txt", "ARCHITECTURE_A0.md", "AUDIT.md",
+        "RELEASE_1_0.md", "TESTING_1_0.txt", "RELEASE_1_0_1.md", "ARCHITECTURE_A0.md", "AUDIT.md",
         "A1_GHOULS.md", "A2A_CLASS1.md", "A2B_VERTICAL.md", "A2C_CLASS2.md",
         "A3_SF2.md", "A4_CLASS2.md", "A5_QSOUND.md", "A6_PANG3_WOFCH.md",
         "A7_STEREO.md", "host_test_scene.png"}  # private engineering reports

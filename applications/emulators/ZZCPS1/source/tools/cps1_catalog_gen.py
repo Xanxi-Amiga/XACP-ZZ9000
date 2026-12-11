@@ -15,11 +15,11 @@ Where every value comes from:
         ROM_LOAD16_BYTE       -> PRG_EVEN / PRG_ODD       ROM_LOAD16_WORD_SWAP -> PRG_WORDS
         ROM_LOAD16_WORD       -> PRG_WORDS_SWAP           ROM_LOAD64_WORD      -> GFX_W
         ROM_LOAD64_BYTE       -> GFX_B                    "audiocpu" ROM_LOAD  -> Z80
-        "oki" ROM_LOAD        -> OKI                      "qsound" ROM_LOAD    -> QSOUND (A5)
+        "oki" ROM_LOAD        -> OKI                      "qsound" ROM_LOAD    -> QSOUND
   CPS-B id and mapper ......... MAME cps1_v.cpp gameconfig, checked against FB Alpha ConfigTable
   init function ............... FB Alpha driver of the SAME ROM set (matched by CRC32): anything
                                 but DrvInit is reported as a WARNING to be handled by hand
-  machine (clock) ............. MAME GAME() line: cps1_10MHz / cps1_12MHz / qsound (A5: 12 MHz,
+  machine (clock) ............. MAME GAME() line: cps1_10MHz / cps1_12MHz / qsound (12 MHz,
                                 Z80 8 MHz, Kabuki key from the FB Alpha ConfigTable or MAME init)
   rotation, title, year ....... MAME GAME() line
   DIP switches and defaults ... MAME INPUT_PORTS (raw, active low), macros expanded
@@ -105,7 +105,7 @@ class Mame:
         m = re.search(r"^GAME\(\s*(\d+),\s*%s,\s*(\w+),\s*(\w+),\s*(\w+),\s*\w+,\s*(\w+),\s*(ROT\d+),\s*\"([^\"]*)\",\s*\"([^\"]*)\""
                       % re.escape(name), self.text, re.M)
         if not m:
-            # A4: the CPS Changer sets are CONS() lines: year, name, parent, compat, machine, input,
+            # the CPS Changer sets are CONS() lines: year, name, parent, compat, machine, input,
             # class, init, company, title (no rotation)
             c = re.search(r"^CONS\(\s*(\d+),\s*%s,\s*(\w+),\s*\w+,\s*(\w+),\s*(\w+),\s*\w+,\s*(\w+),\s*\"([^\"]*)\",\s*\"([^\"]*)\""
                           % re.escape(name), self.text, re.M)
@@ -138,10 +138,10 @@ class Mame:
                 a = split_args(line[line.index("(") + 1:line.rindex(")")])
                 prev["size"] += int(a[1], 0)
                 prev["continued"] = True
-                prev["cont_off"] = int(a[0], 0)      # A6: Pang! 3 tiles continue at +4
+                prev["cont_off"] = int(a[0], 0)      # Pang! 3 tiles continue at +4
                 continue
             if line.startswith("ROM_IGNORE"):
-                # A6: Pang! 3 Z80: 0x8000 used of a 128 KiB file (the rest is skipped by MAME)
+                # Pang! 3 Z80: 0x8000 used of a 128 KiB file (the rest is skipped by MAME)
                 prev = out[-1]
                 a = split_args(line[line.index("(") + 1:line.rindex(")")])
                 prev["size"] += int(a[0], 0)
@@ -293,31 +293,31 @@ class Fba:
 # ------------------------------------------------------------------------------------- entry
 # FB Alpha inits that are DrvInit plus one engine flag, expressed as a catalog quirk
 INIT_QUIRKS = {"MercsInit": "ZZC_Q_NO_BGHI",      # Cps1DisableBgHi = 1; return DrvInit();
-               "Sf2jcInit": "ZZC_Q_NO_BGHI",      # A3: same body as MercsInit (FB Alpha 2012 and FBNeo)
-               "TwelveMhzInit": "",               # A4: only the 12 MHz clock, = MAME cps1_12MHz
-               "QadInit": "ZZC_Q_NO_BGHI",        # A4: Cps1DisableBgHi = 1; return TwelveMhzInit();
-               "SfzchInit": "",                   # A4: TwelveMhzInit(); Cps = 3 (CPS Changer: CPS-1 sound kept)
-               "Sf2ceInit": ""}                   # A3: only nCPS68KClockspeed = 7 MHz in FB Alpha 2012;
+               "Sf2jcInit": "ZZC_Q_NO_BGHI",      # same body as MercsInit (FB Alpha 2012 and FBNeo)
+               "TwelveMhzInit": "",               # only the 12 MHz clock, = MAME cps1_12MHz
+               "QadInit": "ZZC_Q_NO_BGHI",        # Cps1DisableBgHi = 1; return TwelveMhzInit();
+               "SfzchInit": "",                   # TwelveMhzInit(); Cps = 3 (CPS Changer: CPS-1 sound kept)
+               "Sf2ceInit": ""}                   # only nCPS68KClockspeed = 7 MHz in FB Alpha 2012;
                                                   # the clock comes from CLOCK_OVERRIDE / MAME instead
-# A3: 68000 clocks of FBNeo, which replaced FB Alpha 2012's 7 MHz Sf2ceInit: sf2ce family
+# 68000 clocks of FBNeo, which replaced FB Alpha 2012's 7 MHz Sf2ceInit: sf2ce family
 # TwelveMhzInit (= MAME cps1_12MHz), sf2hf family Sf2hfInit 8.5 MHz ("game runs too fast - RN
 # compared MAME/FBA to PCB ... 0 frame diff", FBNeo d_cps1.cpp)
 CLOCK_OVERRIDE = {"sf2hf": 8500000, "sf2hfu": 8500000, "sf2hfj": 8500000}
 
 MAPPER_EQUIV = {"mapper_YI22B": "mapper_YI24B", "mapper_S222B": "mapper_S224B", "mapper_WL22B": "mapper_WL24B", "mapper_CK22B": "mapper_CK24B",
                 "mapper_MS22B": "mapper_MS24B", "mapper_TK24B1": "mapper_TK22B",
-                # A2c: KD22B = KD29B identical; KR22B: every code KR22B maps has the KR63B address,
+                # KD22B = KD29B identical; KR22B: every code KR22B maps has the KR63B address,
                 # KR63B only maps more codes (blank on the 22B board) - FB Alpha uses KR63B too
                 "mapper_KD22B": "mapper_KD29B", "mapper_KR22B": "mapper_KR63B",
-                # A4: identical tables (cps1_mapper_eq.py): VA24B = VA63B, QAD63B (qadjr, MAME's PAL
+                # identical tables (cps1_mapper_eq.py): VA24B = VA63B, QAD63B (qadjr, MAME's PAL
                 # dump; FB Alpha 2012 had a narrower guess "QD63B") = VA63B, SFZ63B = RCM63B
                 "mapper_VA24B": "mapper_VA63B", "mapper_QAD63B": "mapper_VA63B",
                 "mapper_SFZ63B": "mapper_RCM63B",
-                # A6: CP1B1F (Pang! 3, MAME PAL dump) = TK263B, every code of every layer
+                # CP1B1F (Pang! 3, MAME PAL dump) = TK263B, every code of every layer
                 # (cps1_mapper_eq.py); FB Alpha 2012 used its own narrower "mapper_pang3"
                 "mapper_CP1B1F": "mapper_TK263B"}
 
-# A5: Kabuki keys of the QSound Z80 (FB Alpha kabuki.cpp / MAME kabuki.cpp), index stored in the
+# Kabuki keys of the QSound Z80 (FB Alpha kabuki.cpp / MAME kabuki.cpp), index stored in the
 # catalog quirks (ZZC_Q_KABUKI_KEY) and resolved by arm/zzc_kabuki.c
 KABUKI_KEYS = {"wof_decode": 1, "dino_decode": 2, "punisher_decode": 3, "slammast_decode": 4}
 KABUKI_BY_INIT = {"init_wof": 1, "init_dino": 2, "init_punisher": 3, "init_slammast": 4}
@@ -361,7 +361,7 @@ def build(mame, fba, setname, gid):
                 k = (base & 7) // 2
                 kind, shift = "ZZC_RK_GFX_W", (k & 1) * 2
                 if r.get("continued"):
-                    # A6: Pang! 3 - one file holds both 32-bit halves: first half at +0/+2,
+                    # Pang! 3 - one file holds both 32-bit halves: first half at +0/+2,
                     # ROM_CONTINUE at +4/+6 (MAME pang3, FB Alpha CpsLoadTilesPang)
                     if k >= 2 or r.get("cont_off") != base + 4:
                         warn("%s: tile ROM %s: ROM_CONTINUE not at +4" % (setname, r["name"]))
@@ -373,15 +373,15 @@ def build(mame, fba, setname, gid):
                 base = (base & ~7) + (4 if k >= 4 else 0)
         elif reg == "audiocpu" and mac == "ROM_LOAD":
             kind = "ZZC_RK_Z80"
-            # classic board: one 64 KiB file, 0x8000 + CONTINUE; A5 QSound board: one 128 KiB
+            # classic board: one 64 KiB file, 0x8000 + CONTINUE; QSound board: one 128 KiB
             # file, 0x8000 + CONTINUE(0x10000, 0x18000) - kept as the file (FB Alpha CpsZRom)
             if r.get("ignored") and r["size"] == 0x20000 and base == 0:
-                pass        # A6: Pang! 3, kept whole as FB Alpha loads it (MAME: 0x8000 used)
+                pass        # Pang! 3, kept whole as FB Alpha loads it (MAME: 0x8000 used)
             elif r["size"] not in (0x10000, 0x20000) or not r.get("continued") or base != 0:
                 warn("%s: Z80 ROM %s is not one 64/128 KiB file loaded as 0x8000 + CONTINUE" % (setname, r["name"]))
             z80_size = max(z80_size, r["size"])
         elif reg == "qsound" and mac == "ROM_LOAD":
-            kind = "ZZC_RK_QSOUND"          # A5: QSound samples, 8-bit signed, copied as is
+            kind = "ZZC_RK_QSOUND"          # QSound samples, 8-bit signed, copied as is
         elif reg == "oki" and mac == "ROM_LOAD":
             kind = "ZZC_RK_OKI"
         if kind is None:
@@ -455,8 +455,8 @@ def build(mame, fba, setname, gid):
         kabuki = KABUKI_BY_INIT.get(gl["init"], 0)
         if not kabuki:
             warn("%s: QSound set without a known Kabuki key (init %s)" % (setname, gl["init"]))
-    # A5: MAME qsound machine = cps1_12MHz + Z80 8 MHz (verified on pcb) + QSound, no YM2151/OKI
-    # A6: MAME pang3 machine = cps1_12MHz + a 93C46 (64 x 16) EEPROM at 0x80017B; init_pang3
+    # MAME qsound machine = cps1_12MHz + Z80 8 MHz (verified on pcb) + QSound, no YM2151/OKI
+    # MAME pang3 machine = cps1_12MHz + a 93C46 (64 x 16) EEPROM at 0x80017B; init_pang3
     # decrypts the program above 0x80000
     pang3 = gl["machine"] == "pang3"
     clock = CLOCK_OVERRIDE.get(setname) or {"cps1_10MHz": 10000000, "cps1_12MHz": 12000000,
@@ -517,10 +517,10 @@ def build(mame, fba, setname, gid):
     labels = used_labels + ["Button %d" % (i + 1) for i in range(len(used_labels), wired)]
     used = len(used_labels)
     if used > wired:
-        # A4: the quiz games include cps1_3b but use a 4th button on bit 7 (FB Alpha "Answer 4")
+        # the quiz games include cps1_3b but use a 4th button on bit 7 (FB Alpha "Answer 4")
         wired = used
     out = []
-    # C identifiers cannot start with a digit: 3wonders -> threewonders (A2a), others -> c<set>
+    # C identifiers cannot start with a digit: 3wonders -> threewonders, others -> c<set>
     v = setname if not setname[0].isdigit() else (
         setname.replace("3", "three", 1) if setname.startswith("3wonders") else "c" + setname)
     out.append("/* ===========================================================================================")
@@ -574,19 +574,19 @@ def build(mame, fba, setname, gid):
                  gl["year"], gl["maker"], region))
     ports = {3: "ZZC_PORTS_CPS1_3P", 4: "ZZC_PORTS_CPS1_4P"}.get(players, "ZZC_PORTS_CPS1_2P")
     if wired == 4 or (used == 4 and wired < 4):
-        # A4: quiz games, answer 4 on bit 7 of the player ports (FB Alpha QadInputList CpsInp001+7)
+        # quiz games, answer 4 on bit 7 of the player ports (FB Alpha QadInputList CpsInp001+7)
         ports = "ZZC_PORTS_CPS1_4B"
     if gl["inputs"] == "sfzch":
-        # A4: CPS Changer pad (MAME INPUT_PORTS sfzch, FB Alpha SfzchInputList): no coin
+        # CPS Changer pad (MAME INPUT_PORTS sfzch, FB Alpha SfzchInputList): no coin
         ports = "ZZC_PORTS_CHANGER"
     elif wired == 6:
-        # A3: kicks on the CPS-B "in2" port (MAME in2_addr 0x36): 0x800177 on a B-board whose
+        # kicks on the CPS-B "in2" port (MAME in2_addr 0x36): 0x800177 on a B-board whose
         # registers sit at 0x800140; the CPS-B-18 sits at the 0x8001C0 mirror (ID at 0x1D0,
         # in2_addr 0x3c) -> 0x8001FD (FBNeo Sf2ueInputList, CpsInp1fd)
         ports = "ZZC_PORTS_CPS1_6B_1FD" if cpsb == "CPS_B_18" else "ZZC_PORTS_CPS1_6B"
     if qsound:
-        # A5: P3 / P4 at 0xF1C001 / 0xF1C003 (FB Alpha CpsInpc001 / CpsInpc003, MAME IN2 / IN3);
-        # A6: the CPS Changer version (wofch, INPUT_PORTS wofch = sfzch) keeps the Changer pad
+        # P3 / P4 at 0xF1C001 / 0xF1C003 (FB Alpha CpsInpc001 / CpsInpc003, MAME IN2 / IN3);
+        # the CPS Changer version (wofch, INPUT_PORTS wofch = sfzch) keeps the Changer pad
         if "sfzch" not in mame.include_chain(gl["inputs"]):
             ports = "ZZC_PORTS_QSOUND"
         else:
@@ -594,7 +594,7 @@ def build(mame, fba, setname, gid):
         # eeprom field: size in 16-bit words - 93C46 as 128 x 8 bits = 64 words
         entry.append("        ZZC_BOARD_CPS1_QSOUND, ZZC_SND_QSOUND, %s, 64," % ports)
     else:
-        # A6: Pang! 3, 93C46 as 64 x 16 bits = 64 words
+        # Pang! 3, 93C46 as 64 x 16 bits = 64 words
         entry.append("        ZZC_BOARD_CPS1, ZZC_SND_Z80_YM2151_OKI, %s, %d," % (ports, 64 if pang3 else 0))
     entry.append("        CAT_%s, CAT_%s, %s," % (cpsb, mapper, " | ".join(quirks) if quirks else "0UL"))
     if qsound:

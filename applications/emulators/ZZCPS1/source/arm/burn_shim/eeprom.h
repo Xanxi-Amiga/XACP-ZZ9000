@@ -1,6 +1,6 @@
 #ifndef ZZC_EEPROM_SHIM_H
 #define ZZC_EEPROM_SHIM_H
-/* eeprom.h - A5: the serial 93C46 of the CPS-1 QSound boards (arm/zzc_eeprom.c, derived from
+/* eeprom.h - the serial 93C46 of the CPS-1 QSound boards (arm/zzc_eeprom.c, derived from
  * FB Alpha 2012 devices/eeprom.cpp). Same interface as FB Alpha's, without the .nv files: the
  * cells start erased (0xFF) at every machine init. Pang! 3 (PangEEP) is not in the catalog.
  * ASCII only. */

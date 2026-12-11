@@ -178,7 +178,7 @@ for SCAN, ROWS in ((W / "out_scan", 240), (W / "out_scan448", 224)):
                     bad += 1
         check(bad == 0, "640x%d frame %d: %d pixels differ" % (ROWS, frame, bad))
 
-# ---------------------------------------------------------------- 2c. rotated pictures (ZZCPS-1 A0)
+# ---------------------------------------------------------------- 2c. rotated pictures
 for R in (90, 270):
   ROT = W / ("out_rot%d" % R)
   if (ROT / "harness.log").exists():
@@ -208,7 +208,7 @@ for R in (90, 270):
     check(m2 is not None and int(m2.group(1), 16) == R and int(m2.group(2), 16) == R,
           "rot%d: ROT_ACTIVE / INPUT_ROT_DEG not reported" % R)
 
-# ---------------------------------------------------------------- 2d. ghouls decoders (A1)
+# ---------------------------------------------------------------- 2d. ghouls decoders
 G = W / "out_ghouls"
 if (G / "harness.log").exists():
     check("harness failures: 0" in (G / "harness.log").read_text(), "ghouls run: the harness reported failures")
@@ -243,7 +243,7 @@ if (G / "harness.log").exists():
     check((G / "store_z80.bin").read_bytes() == rd("26.10a"), "ghouls Z80 store differs")
     check((G / "store_oki.bin").read_bytes() == b"\xff" * 0x40000, "ghouls sample region is not 0xFF")
 
-# ---------------------------------------------------------------- 2e. every catalog entry (A2a)
+# ---------------------------------------------------------------- 2e. every catalog entry
 sets = (W / "catalog_sets.txt").read_text().split() if (W / "catalog_sets.txt").exists() else []
 check(len(sets) >= 125, "catalog: only %d entries were run" % len(sets))
 for s_ in sets:
@@ -252,7 +252,7 @@ for s_ in sets:
     check(re.search(r"^catalog %s .*: ok$" % re.escape(s_), t, re.M) is not None,
           "catalog entry %s: %s" % (s_, (t.strip().splitlines() or ["no log"])[-1]))
 
-# ---------------------------------------------------------------- 2f. A2a layouts, written from MAME's ROM_START
+# ---------------------------------------------------------------- 2f. layouts, written from MAME's ROM_START
 def tiles_ok(store, region):
     bad = 0
     for n in range(0, len(region), 4):
@@ -345,10 +345,10 @@ if len(smp) > 6000:
     zc = sum(1 for i in range(1, len(seg)) if (seg[i - 1] < 0) != (seg[i] < 0))
     freq = zc * 22050.0 / (2 * len(seg))
     check(peak > 1000, "YM2151 tone too quiet (peak %d)" % peak)
-    check(400 < freq < 480, "YM2151 tone at %.1f Hz, expected 440 (A4)" % freq)
+    check(400 < freq < 480, "YM2151 tone at %.1f Hz, expected 440" % freq)
     print("audio: %d samples, YM tone %.1f Hz peak %d, overall peak %d" % (len(smp), freq, peak, max(abs(v) for v in smp)))
 
-# ---------------------------------------------------------------- A5. QSound board
+# ---------------------------------------------------------------- 2g. QSound board
 QS = W / "out_qsound" / "harness.log"
 check(QS.exists(), "qsound run: no log")
 if QS.exists():
