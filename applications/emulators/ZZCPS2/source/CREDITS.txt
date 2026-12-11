@@ -1,0 +1,11 @@
+ZZCPS2 1.0 - Credits
+
+- Xanxi: XACP integration, platform, presentation and Amiga applications.
+- FB Alpha 2012 / FinalBurn and FBNeo contributors: CPS-2 engine and sound-related code.
+- Paul Leaman, Andreas Naive, Nicola Salmoria and Charles MacDonald: MAME CPS-2 code and decryption; Razoola: extraction of encryption data.
+- MAME contributors: hardware references and inherited sound-chip implementations.
+- Dave (FinalDave) and Grazvydas Ignotas (notaz): Cyclone 68000; PicoDrive contributors: port headers and CZ80 integration.
+- Stephane Dallongeville: CZ80; Jarek Burczynski: YM2151 (inherited CPS-1 code, not used by CPS-2 games).
+- MNT Research: ZZ9000; Capcom: original CPS-2 hardware and games.
+
+See licenses/ for component origins and terms.
