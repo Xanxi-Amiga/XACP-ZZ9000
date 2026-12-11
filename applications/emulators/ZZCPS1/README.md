@@ -76,7 +76,7 @@ Two simultaneous players; additional arcade players remain idle. QSound games an
 
 ## Downloads
 
-The [ZZCPS1 1.0.1 release](https://github.com/Xanxi-Amiga/XACP-ZZ9000/releases/tag/ZZCPS1_V1.0.1) provides the Amiga binary package and the corresponding Core1 source archive.
+The [ZZCPS1 1.0.1 release](https://github.com/Xanxi-Amiga/XACP-ZZ9000/releases/tag/ZZCPS1_V1.0) provides the Amiga binary package and the corresponding Core1 source archive.
 
 ## Source and licensing
 
