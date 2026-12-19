@@ -1,0 +1,15 @@
+ZZSystem16 1.0 - Credits
+
+- Xanxi: XACP integration, Core1 adaptation, video and audio port, Amiga applications and real-hardware testing.
+- FB Alpha 2012 / FinalBurn contributors: System 16 and System 18 emulation and sound cores.
+- FBNeo contributors: MCS-51 integration and Moonwalker MCU timing reference.
+- Steve Ellenoff: original MCS-51 emulator; Manuel Abadia and Couriersud: contributions to the inherited MCS-51 core.
+- Mirko Buffoni and Dan Boris: Intel 8039 emulation.
+- Jarek Burczynski and Tatsuyuki Satoh: Yamaha FM sound emulation.
+- MAME contributors: arcade hardware documentation and references.
+- Dave (FinalDave) and notaz: Cyclone 68000; notaz and PicoDrive contributors: supporting components.
+- Stephane Dallongeville: CZ80.
+- MNT Research: ZZ9000 hardware.
+- Sega: original arcade hardware; Sega and the respective development teams and rights holders: original games.
+
+See licenses/README.md for full component origins and terms.
