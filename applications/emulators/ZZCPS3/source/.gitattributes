@@ -1,0 +1,8 @@
+# Preserve vendored files byte-for-byte, including original line endings.
+arm/fbneo/** -text
+licenses/FBNeo-License.txt -text
+# Generated translations are checked byte-for-byte by the generator.
+arm/zz3_sh2.cpp -text
+arm/zz3_cps3run.cpp -text
+arm/zzc_catalog.c -text
+arm/zz3_drivers.h -text

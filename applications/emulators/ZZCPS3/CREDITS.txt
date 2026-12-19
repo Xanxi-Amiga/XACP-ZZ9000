@@ -1,0 +1,13 @@
+ZZCPS3 1.0 - Credits
+
+- Xanxi: XACP integration, Core1 adaptation and Amiga applications.
+- FBNeo / FinalBurn and MAME contributors: CPS-3 emulation.
+- David Haywood, Andreas Naive, ElSemi, Tomasz Slanina and Philip Bennett: original CPS-3 driver, decryption, SCSI and sound emulation; MetalliC: driver fixes.
+- OopsWare: FB Alpha ports; CaptainCPS-X and BisonSAS: CPS-3 driver contributions.
+- Juergen Buchmueller: SH-2 interpreter.
+- dink and iq_132: input processing.
+- Fitzsteve: real-hardware testing.
+- MNT Research: ZZ9000 hardware.
+- Capcom and the respective rights holders: original arcade hardware and games.
+
+See licenses/README.md for full component origins and terms.
