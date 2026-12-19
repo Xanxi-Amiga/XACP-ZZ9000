@@ -1,0 +1,13 @@
+ZZNeoGeo 1.0 - Credits
+=======================
+
+- Xanxi: XACP integration, Core1 adaptation and Amiga applications.
+- FBNeo / FinalBurn and MAME contributors: Neo Geo emulation.
+- Bryan McPhail, Fuzz, Ernesto Corvi, Andrew Prime, Zsolt Vasvari and IQ_132: Neo Geo decryption code.
+- Jarek Burczynski, Tatsuyuki Satoh and Hiromitsu Shioya: FM/ADPCM sound cores; the MAME and FBNeo AY/SSG contributors.
+- FinalDave and notaz: Cyclone 68000.
+- Stephane Dallongeville and NJ: CZ80; notaz and the PicoDrive contributors: PicoDrive code.
+- MNT Research: ZZ9000 hardware.
+- SNK and the respective rights holders: original Neo Geo hardware and games.
+
+See licenses/README.md and source notices for component provenance and licences.

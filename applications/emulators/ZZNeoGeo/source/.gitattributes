@@ -1,0 +1,9 @@
+# Preserve vendored sources and generated files byte-for-byte.
+arm/fbneo/** -text
+third_party/** -text
+licenses/** -text
+arm/zzn_neo_palette.cpp -text
+arm/neo_sprite_func.h -text
+arm/zzc_catalog.c -text
+arm/zzn_drivers.h -text
+docs/GAMES.txt -text
