@@ -17,6 +17,41 @@ Firmware build numbers and XACP protocol versions are separate.
 XX19f-RIX+ succeeds XX19d-RIX. XX19e was an intermediate private firmware
 build and was never publicly distributed.
 
+[Download the current XACP firmware and matching driver](https://github.com/Xanxi-Amiga/XACP-ZZ9000/releases/tag/XX19f-RIX%2B) | [Browse all applications](applications/README.md)
+
+## XACP arcade collection
+
+**250 games and 779 recognised ROM sets across five multi-game arcade emulators.**
+The standalone ZZRastan and ZZStrider releases are also available.
+
+Play classics from Capcom, Sega and SNK on a real Amiga with a ZZ9000.
+The arcade engines execute on ARM Core1; AmigaOS handles display, controls,
+file access and audio output.
+
+| Emulator | Arcade platform | Games | ROM sets | Download |
+| --- | --- | ---: | ---: | --- |
+| [ZZCPS1 1.0.1](applications/emulators/ZZCPS1/README.md) | Capcom CPS-1 | 30 | 142 | [Release](https://github.com/Xanxi-Amiga/XACP-ZZ9000/releases/tag/ZZCPS1_V1.0) |
+| [ZZCPS2 1.0](applications/emulators/ZZCPS2/README.md) | Capcom CPS-2 | 36 | 257 | [Release](https://github.com/Xanxi-Amiga/XACP-ZZ9000/releases/tag/ZZCPS2_V1.0) |
+| [ZZSystem16 1.0](applications/emulators/ZZSystem16/README.md) | Sega System 16A/16B/18 | 34 | 89 | [Release](https://github.com/Xanxi-Amiga/XACP-ZZ9000/releases/tag/ZZSystem16_V1.0) |
+| [ZZCPS3 1.0](applications/emulators/ZZCPS3/README.md) | Capcom CPS-3 | 6 | 53 | [Release](https://github.com/Xanxi-Amiga/XACP-ZZ9000/releases/tag/ZZCPS3_V1.0) |
+| [ZZNeoGeo 1.0](applications/emulators/ZZNeoGeo/README.md) | SNK Neo Geo MVS/AES | 144 | 238 | [Release](https://github.com/Xanxi-Amiga/XACP-ZZ9000/releases/tag/ZZNeoGeo_V1.0) |
+
+Selection of supported games:
+
+- **ZZCPS1**: Street Fighter II, Final Fight, Ghouls'n Ghosts, Cadillacs and Dinosaurs, The Punisher.
+- **ZZCPS2**: Super Street Fighter II Turbo, Street Fighter Alpha, Marvel vs. Capcom, Darkstalkers, Alien vs. Predator.
+- **ZZSystem16**: Golden Axe, Moonwalker, Altered Beast, Alien Storm, Shinobi, Shadow Dancer.
+- **ZZCPS3**: Street Fighter III trilogy, JoJo's Venture, JoJo's Bizarre Adventure, Red Earth / Warzard.
+- **ZZNeoGeo**: Metal Slug 1-5 and X, The King of Fighters '94-2003, Garou, Samurai Shodown, Blazing Star, Windjammers.
+
+The arcade collection does not require RasterIX or a ZZ9000AX audio expansion.
+Use a 68030 or better, Picasso96, the matching XACP card driver and AHI for sound.
+XX19f-RIX+ is recommended; each release documents its minimum requirements,
+supported ROM sets and installation instructions. Game ROMs and BIOS ROMs
+are not supplied.
+
+[Complete arcade and console emulator catalogue](applications/emulators/README.md)
+
 ## Why XACP?
 
 The ZZ9000 is already an excellent RTG graphics card. XACP explores another
@@ -44,9 +79,10 @@ synthesis and shared multimedia operations.
 
 Complete engines can be dynamically loaded onto the second Cortex-A9. Current
 projects include ZZDoom, ZZQuake, ZZQuake HighRes, ZZQuake2, ZZQuakeGL, ZZQuake3,
-ZZVirtuaRacingRIX, ZZHalfLife, ZZDarkForcesNEXT, ZZPicoDrive, ZZRastan,
-ZZStrider, ZZCPS1, ZZCPS2, ZZPPC, ZZSpeech, ZZScreensavers (Earth, Julia, Solar Winds and
-Digital Rain), ZZVGMPlay and other experimental engines.
+ZZVirtuaRacingRIX, ZZHalfLife, ZZOpenLara, ZZDarkForcesNEXT, ZZPicoDrive,
+ZZRastan, ZZStrider, ZZCPS1, ZZCPS2, ZZSystem16, ZZCPS3, ZZNeoGeo,
+ZZSpeech, ZZScreensavers (Earth, Julia, Solar Winds and Digital Rain),
+ZZVGMPlay and experimental engines such as ZZPPC.
 
 ## XX19f-RIX+ - Major RasterIX performance update
 
@@ -115,7 +151,7 @@ individual applications retain their own CPU and software requirements
 - **ZZVGMPlay 1.0** - VGM/VGZ playback, with icon and matching Core1 payload.
 - **ZZSIDPlayGUI 1.0** - C64 SID playback, with icon and embedded Core1 engine.
 - XACP `mpega.library` and the published AmigaAMP `zz9000.engine`.
-- ZZMiniGL Beta 1 (optional, private application drawer only).
+- ZZMiniGL Beta 1 (optional, local application drawer only).
 - Installation guide, component documentation, credits, licenses and SHA-256 checksums.
 
 The driver and tools are unchanged from the XX19d-RIX package. The four
@@ -253,7 +289,10 @@ The preceding public BOOT is `firmware/archive/BOOT_XX19d-RIX.bin`.
 | **[ZZPicoDrive - MD / SMS / 32X / VR / Mega-CD](applications/emulators/ZZPicodrive/README.md)** | Sega console emulation on ARM Core1 |
 | **[ZZCPS1 1.0.1](applications/emulators/ZZCPS1/README.md)** | Capcom CPS-1 arcade emulation on ARM Core1; 30 games, 142 ROM sets and QSound stereo |
 | **[ZZCPS2 1.0](applications/emulators/ZZCPS2/README.md)** | Capcom CPS-2 arcade emulation on ARM Core1; 36 games, 257 ROM sets and QSound stereo |
-| **[ZZPPC](applications/emulators/ZZPPC/README.md)** | Experimental PPC32/FPU execution on Core1 |
+| **[ZZSystem16 1.0](applications/emulators/ZZSystem16/README.md)** | Sega System 16A, 16B and 18 arcade emulation on ARM Core1; 34 games, 89 ROM sets |
+| **[ZZCPS3 1.0](applications/emulators/ZZCPS3/README.md)** | All six Capcom CPS-3 arcade games on ARM Core1; 53 ROM sets |
+| **[ZZNeoGeo 1.0](applications/emulators/ZZNeoGeo/README.md)** | SNK Neo Geo cartridge emulation on ARM Core1; 144 games, 238 ROM sets, MVS and AES BIOS modes |
+| **[ZZPPC](applications/emulators/ZZPPC/README.md)** | Experimental PPC32/FPU execution on Core1 (proof of concept) |
 | **[ZZDoom](applications/games/ZZDoom/README.md)** | Doom engine on Core1 |
 | **[ZZQuake](applications/games/ZZQuake/README.md)** | WinQuake/quakegeneric software renderer on Core1 |
 | **[ZZQuakeGL 1.0](applications/games/ZZQuakeGL/README.md)** | Quake 1 with original GLQuake renderer accelerated by RasterIX FPGA hardware |

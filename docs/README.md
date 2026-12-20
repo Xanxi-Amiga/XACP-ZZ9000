@@ -179,6 +179,12 @@ ZZQuake
 ZZDarkForcesNEXT
 ZZPicoDrive
 ZZRastan
+ZZStrider
+ZZCPS1
+ZZCPS2
+ZZSystem16
+ZZCPS3
+ZZNeoGeo
 ZZSpeech
 ZZPPC
 JuliaV2
@@ -373,12 +379,22 @@ ZZScreensavers     Core1 Earth/Julia and RasterIX Solar Winds/Digital Rain
 ZZSIDPlayGUI       Core1 SID music player
 ZZStrider          Core1 Capcom Strider arcade emulation
 ZZCPS1             Core1 Capcom CPS-1 arcade emulation
+ZZCPS2             Core1 Capcom CPS-2 arcade emulation
+ZZSystem16         Core1 Sega System 16A/16B/18 arcade emulation
+ZZCPS3             Core1 Capcom CPS-3 arcade emulation
+ZZNeoGeo           Core1 SNK Neo Geo cartridge emulation
 ZZPPC              experimental PPC32 / FPU execution
 ZZ-MPEG            MPEG-1 / MP2 multimedia playback
 ZZPlayGUI          MP3 / MP2 playback
 ZZBench            68k / ARM / memory benchmarking
 JuliaV2            Core1 validation and rendering
 ```
+
+The five multi-game arcade emulators are documented in the
+[arcade and console emulator catalogue](../applications/emulators/README.md):
+**250 games and 779 recognised ROM sets**. Each release provides its own
+compatibility requirements, installation instructions, source distribution
+and licensing information.
 
 Additional integration includes ARM-assisted MP3/MP2 playback through:
 

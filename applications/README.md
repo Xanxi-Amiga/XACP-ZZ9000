@@ -29,6 +29,16 @@ The only exception is the set of **very early fractal / Core1 demonstration prog
 
 ---
 
+## Arcade and console emulation
+
+The five multi-game arcade emulators cover **250 games and 779 recognised ROM sets**.
+Classics include Street Fighter II and III, Final Fight, Golden Axe,
+Moonwalker, Altered Beast, Alien Storm, Metal Slug, The King of Fighters
+and Garou: Mark of the Wolves.
+
+[Arcade and console emulator catalogue](emulators/README.md) |
+[Games and standalone arcade releases](games/README.md)
+
 ## Application overview
 
 | Directory                               | Application               | Role                                           | Status               |
@@ -46,6 +56,9 @@ The only exception is the set of **very early fractal / Core1 demonstration prog
 | `emulators/ZZPicodrive/ZZPicodriveMegaCD/` | **[ZZPicoDriveMegaCD 1.2](emulators/ZZPicodrive/ZZPicodriveMegaCD/README.md)** | Sega Mega-CD / Sega CD, CHD disc images and Sega CD 32X support | Current |
 | `emulators/ZZCPS1/` | **[ZZCPS1 1.0.1](emulators/ZZCPS1/README.md)** | Capcom CPS-1 arcade emulation on ARM Core1; 30 games, 142 ROM sets and QSound stereo | Current |
 | `emulators/ZZCPS2/` | **[ZZCPS2 1.0](emulators/ZZCPS2/README.md)** | Capcom CPS-2 arcade emulation on ARM Core1; 36 games, 257 ROM sets and QSound stereo | Current |
+| `emulators/ZZSystem16/` | **[ZZSystem16 1.0](emulators/ZZSystem16/README.md)** | Sega System 16A/16B/18 arcade emulation on ARM Core1; 34 games, 89 ROM sets | Current |
+| `emulators/ZZCPS3/` | **[ZZCPS3 1.0](emulators/ZZCPS3/README.md)** | Capcom CPS-3 arcade emulation on ARM Core1; 6 games, 53 ROM sets | Current |
+| `emulators/ZZNeoGeo/` | **[ZZNeoGeo 1.0](emulators/ZZNeoGeo/README.md)** | SNK Neo Geo MVS/AES cartridge emulation on ARM Core1; 144 games, 238 ROM sets | Current |
 | `games/ZZDoom/` | **ZZDoom** | Doom engine running on ARM Core1 | Current |
 | `games/ZZQuake/`                        | **ZZQuake 1.0**           | Quake software renderer running on ARM Core1   | Current              |
 | `games/ZZQuakeGL/` | **[ZZQuakeGL 1.0](games/ZZQuakeGL/README.md)** | Original GLQuake renderer with FPGA RasterIX 3D acceleration | Current |
@@ -660,3 +673,72 @@ catalog and third-party licence notices are provided.
 
 [Download ZZCPS2 1.0](https://github.com/Xanxi-Amiga/XACP-ZZ9000/releases/tag/ZZCPS2_V1.0) |
 [Documentation](emulators/ZZCPS2/README.md)
+
+---
+
+# ZZSystem16 1.0
+
+Directory: [`emulators/ZZSystem16/`](emulators/ZZSystem16/README.md)
+
+Sega System 16A, System 16B and System 18 arcade emulation on ARM Core1,
+including Golden Axe, Michael Jackson's Moonwalker, Altered Beast, Alien Storm,
+Shinobi, Shadow Dancer, Fantasy Zone and Cotton.
+
+- 34 games and 89 recognised ROM sets.
+- Full-screen RTG, ZZScanlines for horizontal games, automatic vertical rotation.
+- Original System 18 refresh option (57.23 Hz) and 60 FPS mode.
+- AHI sound, two players, keyboard, DB9 joystick and CD32/USB gamepads.
+- Workbench GUI with ROM verification and ZZSystem16PadTest controller utility.
+
+Requires XX19d-RIX or later compatible XACP firmware; XX19f-RIX+ is recommended.
+Use supported extracted ROM sets, including decrypted program ROMs where
+required and the Moonwalker MCU ROM. No ROMs are included.
+
+[Download ZZSystem16 1.0](https://github.com/Xanxi-Amiga/XACP-ZZ9000/releases/tag/ZZSystem16_V1.0) |
+[Documentation](emulators/ZZSystem16/README.md)
+
+---
+
+# ZZCPS3 1.0
+
+Directory: [`emulators/ZZCPS3/`](emulators/ZZCPS3/README.md)
+
+All six Capcom CPS-3 arcade games on ARM Core1: Street Fighter III: New Generation,
+2nd Impact and 3rd Strike, JoJo's Venture, JoJo's Bizarre Adventure and Red Earth / Warzard.
+
+- 6 games and 53 recognised ROM sets.
+- Full-screen RTG with ZZScanlines, original 59.6 Hz refresh and alternative 60.10 Hz mode.
+- Stereo AHI sound, six game buttons and two simultaneous players.
+- Workbench GUI with ROM verification and ZZCPS3PadTest controller utility.
+- Arcade board settings saved between sessions.
+
+Requires XX19d-RIX or later compatible XACP firmware; XX19f-RIX+ is recommended.
+Use merged MAME ROM sets, including supported NO CD variants. CHD files
+are not required. No ROMs are included.
+
+[Download ZZCPS3 1.0](https://github.com/Xanxi-Amiga/XACP-ZZ9000/releases/tag/ZZCPS3_V1.0) |
+[Documentation](emulators/ZZCPS3/README.md)
+
+---
+
+# ZZNeoGeo 1.0
+
+Directory: [`emulators/ZZNeoGeo/`](emulators/ZZNeoGeo/README.md)
+
+SNK Neo Geo cartridge emulation on ARM Core1, including Metal Slug 1-5 and X,
+The King of Fighters '94-2003, Garou: Mark of the Wolves, Fatal Fury,
+Samurai Shodown, Blazing Star, Pulstar, Windjammers and many more.
+
+- 144 games and 238 recognised ROM sets.
+- Eight selectable BIOS options, including MVS, AES and Universe BIOS; MVS free play.
+- Full-screen RTG with ZZScanlines, original 59.19 Hz refresh and alternative 60.10 Hz mode.
+- Stereo AHI sound, four game buttons and two players.
+- Workbench GUI with ROM verification and ZZNeoGeoPadTest controller utility.
+- Board backup memory and high scores saved between sessions; synchronised real-time clock.
+
+Requires XX19d-RIX or later compatible XACP firmware; XX19f-RIX+ is recommended.
+Use merged MAME or FBNeo sets and the required Neo Geo BIOS files.
+Neo Geo CD is not supported. No game ROMs or BIOS ROMs are included.
+
+[Download ZZNeoGeo 1.0](https://github.com/Xanxi-Amiga/XACP-ZZ9000/releases/tag/ZZNeoGeo_V1.0) |
+[Documentation](emulators/ZZNeoGeo/README.md)

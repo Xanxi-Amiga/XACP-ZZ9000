@@ -1,5 +1,78 @@
 # Changelog
 
+## ZZNeoGeo 1.0 - SNK Neo Geo Arcade Emulation - 20 December 2026
+
+First public release of ZZNeoGeo for AmigaOS 3.x and the MNT ZZ9000.
+
+- 144 games and 238 recognised MAME / FBNeo ROM sets for the Neo Geo cartridge platform.
+- Neo Geo arcade emulation on ARM Core1; representative titles tested at arcade speed on a real Amiga 4000/68060.
+- Metal Slug 1-5 and X, The King of Fighters '94-2003, Garou: Mark of the Wolves, Samurai Shodown, Blazing Star and many more.
+- Eight selectable BIOS options, including MVS, AES and Universe BIOS; MVS free play.
+- Full-screen Picasso96 display, ZZScanlines and original 59.19 Hz refresh; optional 60.10 Hz mode.
+- Stereo AHI sound, two players and four game buttons.
+- Workbench GUI with ROM verification and ZZNeoGeoPadTest controller utility.
+- Arcade backup memory and high scores saved between sessions; clock synchronised with the Amiga.
+- Requires a 68030 or better and XACP firmware XX19d-RIX or later.
+  XX19f-RIX+ is recommended; RasterIX and ZZ9000AX are not required.
+- Merged MAME or FBNeo sets and the required Neo Geo BIOS files must be supplied by the user.
+- Non-commercial freeware with corresponding Core1 sources and licences.
+- No game ROMs or BIOS ROMs included.
+
+Release: [ZZNeoGeo 1.0](https://github.com/Xanxi-Amiga/XACP-ZZ9000/releases/tag/ZZNeoGeo_V1.0).
+
+Documentation: [ZZNeoGeo](applications/emulators/ZZNeoGeo/README.md).
+
+---
+
+## ZZCPS3 1.0 - Capcom CPS-3 Arcade Emulation - 19 December 2026
+
+First public release of ZZCPS3 for AmigaOS 3.x and the MNT ZZ9000.
+
+- All six Capcom CPS-3 arcade games and 53 recognised ROM sets.
+- Street Fighter III: New Generation, 2nd Impact, 3rd Strike, JoJo's Venture,
+  JoJo's Bizarre Adventure and Red Earth / Warzard.
+- Full-speed arcade emulation on ARM Core1, tested on real 68030 and 68060 Amigas.
+- Full-screen Picasso96 display, ZZScanlines, original 59.6 Hz refresh and optional 60.10 Hz mode.
+- Stereo AHI sound, two simultaneous players and six-button control.
+- Workbench GUI with ROM verification and ZZCPS3PadTest controller utility.
+- Arcade board settings saved between sessions.
+- Requires a 68030 or better and XACP firmware XX19d-RIX or later.
+  XX19f-RIX+ is recommended; RasterIX and ZZ9000AX are not required.
+- Use merged MAME ROM sets, including supported NO CD variants; no CHD files are needed.
+- Non-commercial freeware with corresponding Core1 sources and licences.
+- No game ROMs included.
+
+Release: [ZZCPS3 1.0](https://github.com/Xanxi-Amiga/XACP-ZZ9000/releases/tag/ZZCPS3_V1.0).
+
+Documentation: [ZZCPS3](applications/emulators/ZZCPS3/README.md).
+
+---
+
+## ZZSystem16 1.0 - Sega System 16 and System 18 Arcade Emulation - 19 December 2026
+
+First public release of ZZSystem16 for AmigaOS 3.x and the MNT ZZ9000.
+
+- Emulates Sega System 16A, System 16B and System 18 on ARM Core1.
+- 34 games and 89 recognised ROM sets.
+- Golden Axe, Michael Jackson's Moonwalker, Altered Beast, Alien Storm,
+  Shinobi, Shadow Dancer, Fantasy Zone, Cotton and Wonder Boy III: Monster Lair.
+- All 34 games ran at arcade speed on a real Amiga 4000/68060 during development.
+- Full-screen Picasso96 display, ZZScanlines for horizontal games, automatic vertical rotation.
+- Original System 18 refresh option (57.23 Hz) and 60 FPS mode.
+- AHI sound, two simultaneous players and up to four game buttons.
+- Workbench GUI with ROM verification and ZZSystem16PadTest controller utility.
+- Requires a 68030 or better and XACP firmware XX19d-RIX or later.
+  XX19f-RIX+ is recommended; RasterIX and ZZ9000AX are not required.
+- Use supported extracted MAME sets, including decrypted program ROMs where required.
+- Non-commercial freeware with corresponding Core1 sources and licences.
+- No game ROMs included.
+
+Release: [ZZSystem16 1.0](https://github.com/Xanxi-Amiga/XACP-ZZ9000/releases/tag/ZZSystem16_V1.0).
+
+Documentation: [ZZSystem16](applications/emulators/ZZSystem16/README.md).
+
+---
+
 ## ZZCPS2 1.0 - Capcom CPS-2 Arcade Emulation - 11 December 2026
 
 First public release of ZZCPS2 for AmigaOS 3.x and the MNT ZZ9000.

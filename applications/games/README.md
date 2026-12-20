@@ -5,6 +5,13 @@ Games running on the ZZ9000 ARM Core1 through XACP.
 Recommended firmware for current RasterIX games: [XX19f-RIX+](https://github.com/Xanxi-Amiga/XACP-ZZ9000/releases/tag/XX19f-RIX%2B).
 See each game for its minimum firmware and CPU requirements.
 
+## Arcade emulation
+
+The standalone ZZRastan and ZZStrider releases are listed below. For the
+five multi-game arcade emulators (ZZCPS1, ZZCPS2, ZZSystem16, ZZCPS3 and
+ZZNeoGeo), see the [emulator catalogue](../emulators/README.md), covering
+**250 games and 779 recognised ROM sets** across Capcom CPS-1/2/3, Sega System 16/18 and SNK Neo Geo.
+
 ## Available games
 
 ### ZZDoom
