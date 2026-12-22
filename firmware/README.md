@@ -1,6 +1,36 @@
-# XX19f-RIX+ - Major RasterIX performance update
+# XX19g-PM-RIX+ - Automatic Power Management
 
-Current firmware:
+New on 22 December 2026: the optimized RasterIX implementation from XX19f-RIX+
+now has automatic idle clock gating, alongside an independent ARM frequency
+governor. **No overclocking, undervolting or voltage modification.** Active
+RasterIX remains at 100 MHz and full-speed ARM remains at 666 MHz.
+
+ZZPowerManager 1.0 is a native AmigaOS commodity with fixed frequencies, automatic
+profiles, RIX ON/AUTO/OFF, saved startup settings and temperature monitoring.
+Recommended: **ECO+ (166-666 MHz) with RIX AUTO**.
+Historical measurements in a densely populated Amiga 4000 showed approximately
+4 degrees C reduction of the Zynq-to-interior temperature differential with RIX gating
+alone and approximately 9 degrees C with both mechanisms combined at 111 MHz. Actual
+cooling depends on the system and workload.
+
+The full set of XX19f-RIX+ firmware-package utilities and audio players is retained
+and ZZPowerManager 1.0 is included. XACP v1.8 remains compatible with existing
+applications. The validated BOOT is unchanged from the tested image.
+
+- [ZZPowerManager 1.0 user guide](../docs/XX19g-PM-RIX+/ZZPowerManager.md)
+- [Thermal evaluation and chart](../docs/XX19g-PM-RIX+/THERMAL_REPORT.md)
+- [RTG performance and P96Speed data](../docs/XX19g-PM-RIX+/RTG_PERFORMANCE.md)
+- [Application qualification](../docs/XX19g-PM-RIX+/QUALIFICATION.md)
+- [Corresponding firmware source](source/XX19g-PM-RIX+/README.md)
+
+![Thermal comparison](../docs/XX19g-PM-RIX+/images/thermal_comparison.png)
+
+
+[Download current firmware and source](https://github.com/Xanxi-Amiga/XACP-ZZ9000/releases/tag/XX19g-PM-RIX%2B)
+
+## Previous release: XX19f-RIX+ - Major RasterIX performance update
+
+Previous firmware:
 
 ```text
 Firmware: XX19f-RIX+
@@ -35,7 +65,7 @@ observation, not a measured FPS gain.
 - XACP v1.8 retained, with a 100 MHz FPGA clock, one TMU and 64-bit HP3.
   No overclocking.
 
-Firmware: `BOOT_XX19f-RIX+.bin`.
+Firmware: `archive/BOOT_XX19f-RIX+.bin`.
 The ARM, FSBL, BSP and FPGA source snapshot is under
 [`source/XX19f-RIX+/`](source/XX19f-RIX+/).
 The original FSBL and ARM ELF loadable segments have been verified against
@@ -85,9 +115,10 @@ individual applications retain their own CPU and software requirements
 
 ## Complete firmware package
 
-`XACP.XX19f-RIX+.firmware.package.zip` includes:
+`XACP.XX19g-PM-RIX+.firmware.package.zip` includes:
 
-- Complete `BOOT_XX19f-RIX+.bin` firmware image.
+- Complete `BOOT_XX19g-PM-RIX+.bin` firmware image.
+- **ZZPowerManager 1.0** - native commodity.
 - Required XACP-compatible Picasso96 `zz9000.card`.
 - ZZScanlines, ZZScanlinesGUI with Workbench icon, and ZZFwUpdate.
 - **ZZPlayGUI 1.1** - MP3/MP2 playback, with Workbench icon.
@@ -205,6 +236,8 @@ requests are unsupported. IMA ADPCM and unrelated paths are unchanged.
 
 ## Source
 
+The current snapshot is under `source/XX19g-PM-RIX+/`.
+
 The XX19f-RIX+ ARM, FSBL, BSP and FPGA snapshot is available under `source/XX19f-RIX+/`.
 The XX19d-RIX corresponding sources remain under `source/XX19d-RIX/`,
 including the ARM firmware, FSBL, FPGA RTL and Vivado project.
@@ -216,8 +249,9 @@ see `COPYING` and the notices in the source tree.
 ## Installation
 
 Back up the existing microSD card. Use the documented microSD method
-to install `BOOT_XX19f-RIX+.bin` as `BOOT.bin`, then perform a complete
+to install `BOOT_XX19g-PM-RIX+.bin` as `BOOT.bin`, then perform a complete
 power-off before validation. Use the matching XACP `zz9000.card`.
-Keep `archive/BOOT_XX19d-RIX.bin` for rollback.
+Keep `archive/BOOT_XX19f-RIX+.bin` or earlier firmware for rollback.
 
 Historical firmware remains under `archive/`.
+

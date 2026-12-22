@@ -1,5 +1,21 @@
 # Changelog
 
+## XX19g-PM-RIX+ - Automatic Power Management - 22 December 2026
+
+- Automatic ARM scaling: Balanced 333/666, ECO 222/666 and ECO+ 166/666 MHz.
+- Fixed 666, 333, 222, 166 and 111 MHz modes.
+- Independent RasterIX clock gating with ON, AUTO and OFF policies.
+- Core1 activity observer and conservative workload holds; existing applications do not need rebuilding.
+- ZZPowerManager 1.0 native commodity, hidden startup, Exchange, hotkey, preferences and diagnostics.
+- Approximately 4 degrees C RIX-only and 9 degrees C combined differential reduction in historical development measurements.
+- P96Speed results and all-frequency RTG performance chart documented.
+- XACP v1.8, RIX+ performance improvements and existing utility/driver package retained. No voltage changes or overclocking.
+
+[Release](https://github.com/Xanxi-Amiga/XACP-ZZ9000/releases/tag/XX19g-PM-RIX%2B) | [Manual](docs/XX19g-PM-RIX+/ZZPowerManager.md) | [Thermal report](docs/XX19g-PM-RIX+/THERMAL_REPORT.md)
+
+---
+
+
 ## ZZNeoGeo 1.0 - SNK Neo Geo Arcade Emulation - 20 December 2026
 
 First public release of ZZNeoGeo for AmigaOS 3.x and the MNT ZZ9000.
@@ -1189,3 +1205,4 @@ The current platform baseline is:
 XX19f-RIX+
 XACP v1.8
 ```
+

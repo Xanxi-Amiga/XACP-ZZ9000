@@ -9,15 +9,14 @@ input, files, GUI, AHI audio and CAMD MIDI.
 Current firmware:
 
 ```text
-Firmware: XX19f-RIX+
+Firmware: XX19g-PM-RIX+
 Protocol: XACP v1.8
 ```
 
 Firmware build numbers and XACP protocol versions are separate.
-XX19f-RIX+ succeeds XX19d-RIX. XX19e was an intermediate private firmware
-build and was never publicly distributed.
+XX19g-PM-RIX+ succeeds XX19f-RIX+ and retains XACP v1.8.
 
-[Download the current XACP firmware and matching driver](https://github.com/Xanxi-Amiga/XACP-ZZ9000/releases/tag/XX19f-RIX%2B) | [Browse all applications](applications/README.md)
+[Download the current XACP firmware and matching driver](https://github.com/Xanxi-Amiga/XACP-ZZ9000/releases/tag/XX19g-PM-RIX%2B) | [Browse all applications](applications/README.md)
 
 ## Why XACP?
 
@@ -50,6 +49,33 @@ ZZVirtuaRacingRIX, ZZHalfLife, ZZOpenLara, ZZDarkForcesNEXT, ZZPicoDrive,
 ZZRastan, ZZStrider, ZZCPS1, ZZCPS2, ZZSystem16, ZZCPS3, ZZNeoGeo,
 ZZSpeech, ZZScreensavers (Earth, Julia, Solar Winds and Digital Rain),
 ZZVGMPlay and experimental engines such as ZZPPC.
+
+## XX19g-PM-RIX+ - Automatic Power Management
+
+New on 22 December 2026: the optimized RasterIX implementation from XX19f-RIX+
+now has automatic idle clock gating, alongside an independent ARM frequency
+governor. **No overclocking, undervolting or voltage modification.** Active
+RasterIX remains at 100 MHz and full-speed ARM remains at 666 MHz.
+
+ZZPowerManager 1.0 is a native AmigaOS commodity with fixed frequencies, automatic
+profiles, RIX ON/AUTO/OFF, saved startup settings and temperature monitoring.
+Recommended: **ECO+ (166-666 MHz) with RIX AUTO**.
+Historical measurements in a densely populated Amiga 4000 showed approximately
+4 degrees C reduction of the Zynq-to-interior temperature differential with RIX gating
+alone and approximately 9 degrees C with both mechanisms combined at 111 MHz. Actual
+cooling depends on the system and workload.
+
+The full set of XX19f-RIX+ firmware-package utilities and audio players is retained
+and ZZPowerManager 1.0 is included. XACP v1.8 remains compatible with existing
+applications. The validated BOOT is unchanged from the tested image.
+
+- [ZZPowerManager 1.0 user guide](docs/XX19g-PM-RIX+/ZZPowerManager.md)
+- [Thermal evaluation and chart](docs/XX19g-PM-RIX+/THERMAL_REPORT.md)
+- [RTG performance and P96Speed data](docs/XX19g-PM-RIX+/RTG_PERFORMANCE.md)
+- [Application qualification](docs/XX19g-PM-RIX+/QUALIFICATION.md)
+- [Corresponding firmware source](firmware/source/XX19g-PM-RIX+/README.md)
+
+![Thermal comparison](docs/XX19g-PM-RIX+/images/thermal_comparison.png)
 
 ## XX19f-RIX+ - Major RasterIX performance update
 
@@ -107,9 +133,10 @@ individual applications retain their own CPU and software requirements
 
 ## Complete firmware package
 
-`XACP.XX19f-RIX+.firmware.package.zip` includes:
+`XACP.XX19g-PM-RIX+.firmware.package.zip` includes:
 
-- Complete `BOOT_XX19f-RIX+.bin` firmware image.
+- Complete `BOOT_XX19g-PM-RIX+.bin` firmware image.
+- **ZZPowerManager 1.0** - automatic and fixed profiles, RIX control, native commodity.
 - Required XACP-compatible Picasso96 `zz9000.card`.
 - ZZScanlines, ZZScanlinesGUI with Workbench icon, and ZZFwUpdate.
 - **ZZPlayGUI 1.1** - MP3/MP2 playback, with Workbench icon.
@@ -232,19 +259,19 @@ firmware growth cannot silently reach the framebuffer at `0x00200000`.
 ## Current firmware
 
 ```text
-firmware/BOOT_XX19f-RIX+.bin
+firmware/BOOT_XX19g-PM-RIX+.bin
 ```
 
 ARM firmware, FSBL, BSP and FPGA source snapshot:
 
 ```text
-firmware/source/XX19f-RIX+/
+firmware/source/XX19g-PM-RIX+/
 ```
 
 The original BOOT and ARM/FSBL payloads have been verified. The cleaned
 source snapshot has not been independently rebuilt. Historical builds and
 source remain available for regression testing.
-The preceding public BOOT is `firmware/archive/BOOT_XX19d-RIX.bin`.
+The preceding public BOOT is `firmware/archive/BOOT_XX19f-RIX+.bin`. Historical releases remain available.
 
 ## Applications
 
@@ -310,7 +337,7 @@ Selection of supported games:
 
 The arcade collection does not require RasterIX or a ZZ9000AX audio expansion.
 Use a 68030 or better, Picasso96, the matching XACP card driver and AHI for sound.
-XX19f-RIX+ is recommended; each release documents its minimum requirements,
+XX19g-PM-RIX+ is recommended; each release documents its minimum requirements,
 supported ROM sets and installation instructions. Game ROMs and BIOS ROMs
 are not supplied.
 
@@ -392,3 +419,4 @@ XACP / Xanxi, 2026.
 RasterIX GPU by ToNi3141. Original ZZ9000 hardware and firmware by MNT
 Research. XACP integration and optimizations by Xanxi. Thanks to the
 ZZ9000/Amiga community for testing and technical discussion.
+

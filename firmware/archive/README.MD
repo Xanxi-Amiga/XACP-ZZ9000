@@ -3,9 +3,12 @@
 This directory contains superseded public XACP firmware binaries, retained
 for historical reference and rollback.
 
-The current firmware is `../BOOT_XX19f-RIX+.bin` (XACP v1.8), the
-optimized successor to XX19d-RIX.
-The previous public firmware is `BOOT_XX19d-RIX.bin`; its source is
+The current firmware is `../BOOT_XX19g-PM-RIX+.bin` (XACP v1.8), introducing
+automatic ARM frequency management and RasterIX clock gating.
+
+The previous public firmware is `BOOT_XX19f-RIX+.bin`; its source is
+`../source/XX19f-RIX+/`.
+The earlier XX19d-RIX binary is `BOOT_XX19d-RIX.bin`; its source is
 `../source/XX19d-RIX/`.
 The earlier XX19c binary is `BOOT_XX19c.bin`; its source is
 `../source/XX19c/`.
