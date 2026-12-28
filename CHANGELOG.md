@@ -1,5 +1,22 @@
 # Changelog
 
+## ZZDiablo 1.0 - Diablo for ZZ9000 / XACP - 28 December 2026
+
+First public release of ZZDiablo, based on a modified DevilutionX 1.5.5 engine.
+
+- Native ARM Core1 execution on the ZZ9000; AmigaOS handles display, AHI audio, files and input.
+- Full-screen 640x480 and 800x600 software rendering in 256 colours; no RasterIX required.
+- Approximately 60 FPS at 800x600 on a real Amiga 4000/68060 at 50 MHz, with approximately 25% 68k CPU load.
+- Workbench settings GUI, Shell options, ToolTypes and file-access caching.
+- Keyboard and mouse, native CD32 gamepad, DB9 joystick option and USB gamepads presented as CD32 controllers by Poseidon.
+- Full Diablo and shareware support. Single-player only; original Blizzard game data is not included.
+- Intended minimum: XACP XX19c and 68030; tested on A4000/68060 with XX19g-family firmware.
+- Closed-source original Xanxi code; third-party licences, LGPL library sources and relinking materials included.
+
+[Release](https://github.com/Xanxi-Amiga/XACP-ZZ9000/releases/tag/ZZDiablo_V1.0) | [Documentation](applications/games/ZZDiablo/README.md) | [Gameplay video](https://youtu.be/dDJFrTwR60M)
+
+---
+
 ## XX19g-PM-RIX+ - Automatic Power Management - 22 December 2026
 
 - Automatic ARM scaling: Balanced 333/666, ECO 222/666 and ECO+ 166/666 MHz.

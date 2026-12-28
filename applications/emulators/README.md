@@ -16,7 +16,7 @@ For the released arcade emulators and ZZPicoDrive, emulation runs on the ZZ9000 
 | [ZZCPS3 1.0](ZZCPS3/README.md) | Capcom CPS-3 | 6 | 53 | XX19d-RIX | [Release](https://github.com/Xanxi-Amiga/XACP-ZZ9000/releases/tag/ZZCPS3_V1.0) |
 | [ZZNeoGeo 1.0](ZZNeoGeo/README.md) | SNK Neo Geo MVS/AES | 144 | 238 | XX19d-RIX | [Release](https://github.com/Xanxi-Amiga/XACP-ZZ9000/releases/tag/ZZNeoGeo_V1.0) |
 
-Recommended firmware: [XX19f-RIX+](https://github.com/Xanxi-Amiga/XACP-ZZ9000/releases/tag/XX19f-RIX%2B).
+Recommended firmware: [XX19g-PM-RIX+](https://github.com/Xanxi-Amiga/XACP-ZZ9000/releases/tag/XX19g-PM-RIX%2B).
 All five target Amigas with a 68030 or better, Picasso96 and a matching
 XACP-compatible `zz9000.card`. AHI is used for sound. RasterIX and the
 ZZ9000AX audio expansion are not required.
@@ -39,7 +39,7 @@ emulator running on the ZZ9000 ARM Cortex-A9 Core1.
 - Two players, six-button controller support and ZZCPS1PadTest.
 - ROM recognition by size and CRC32.
 
-Requires XX19d-RIX or later XACP-compatible firmware. Recommended: current firmware XX19f-RIX+.
+Requires XX19d-RIX or later XACP-compatible firmware. Recommended: current firmware XX19g-PM-RIX+.
 Picasso96 and AHI are required. RasterIX and ZZ9000AX are not required.
 
 ZZCPS1 is freeware for non-commercial use. ARM Core1 sources, the shared
@@ -59,7 +59,7 @@ emulator running on the ZZ9000 ARM Cortex-A9 Core1.
 - Two players, six-button controller support and ZZCPS2PadTest.
 - CRC32-based ROM recognition and program decryption at load time.
 
-Requires XACP firmware XX19c or later. Recommended: current firmware XX19f-RIX+.
+Requires XACP firmware XX19c or later. Recommended: current firmware XX19g-PM-RIX+.
 Picasso96 and AHI are required. RasterIX and ZZ9000AX are not required.
 
 ZZCPS2 is freeware for non-commercial use. ARM Core1 sources, the shared

@@ -7,21 +7,21 @@ XACP applications use the ARM Cortex-A9 processors and DDR memory of the ZZ9000 
 The current platform baseline is:
 
 ```text
-Firmware: XX19f-RIX+
+Firmware: XX19g-PM-RIX+
 Protocol: XACP v1.8
 ```
 
 ## Current compatibility
 
-XX19f-RIX+ / XACP v1.8 is the current public firmware baseline. It retains
+XX19g-PM-RIX+ / XACP v1.8 is the current public firmware baseline. It retains
 the v1.7 high Core1 arena and existing service allocations. Consult each
 application's own README for minimum firmware requirements and validated
 features; new GPU/image capabilities must be queried before use.
 
 The XACP-compatible `zz9000.card` is required. Users moving from non-XACP
-firmware must install the driver included in the XX19f-RIX+ firmware package.
+firmware must install the driver included in the XX19g-PM-RIX+ firmware package.
 The driver is unchanged from earlier XACP releases, including XX19c.
-[Download the current firmware package](https://github.com/Xanxi-Amiga/XACP-ZZ9000/releases/tag/XX19f-RIX%2B).
+[Download the current firmware package](https://github.com/Xanxi-Amiga/XACP-ZZ9000/releases/tag/XX19g-PM-RIX%2B).
 
 Historical firmware builds are retained for reference, regression testing and documentation of the platform's evolution, but they are not required for normal use of current applications.
 
@@ -523,11 +523,11 @@ Recommended firmware: **XX19f-RIX+** or later XACP-compatible firmware.
 
 Directory: [`games/ZZDiablo/`](games/ZZDiablo/README.md)
 
-[ZZDiablo 1.0](games/ZZDiablo/README.md) runs Diablo (1996) on the ZZ9000 ARM Core1, based on a modified DevilutionX 1.5.5 engine. Software rendering in 256 colours at 640x480 or 800x600; no RasterIX required. The Amiga handles RTG display, AHI audio, files and input with XACP. Keyboard, mouse and CD32 controller support. Requires the user's original Diablo or shareware data.
+[ZZDiablo 1.0](games/ZZDiablo/README.md) runs Diablo (1996) on the ZZ9000 ARM Core1, based on a modified DevilutionX 1.5.5 engine. Software rendering in 256 colours at 640x480 or 800x600; no RasterIX required. The Amiga handles RTG display, AHI audio, files and input with XACP. Keyboard and mouse, CD32 controller, DB9 joystick and compatible USB controller support. Requires the user's original Diablo or shareware data.
 
-Tested on an A4000/68060 with XX19g-family firmware; the intended minimum is XX19d-RIX and 68030, pending independent validation of that configuration.
+Tested on an A4000/68060 with XX19g-family firmware; the intended minimum is XX19c and 68030, pending independent validation of that configuration.
 
-[Download and documentation](games/ZZDiablo/README.md) | [Gameplay video](https://youtu.be/dDJFrTwR60M)
+[Release](https://github.com/Xanxi-Amiga/XACP-ZZ9000/releases/tag/ZZDiablo_V1.0) | [Documentation](games/ZZDiablo/README.md) | [Gameplay video](https://youtu.be/dDJFrTwR60M)
 
 ---
 
@@ -649,7 +649,7 @@ Main features:
 - Workbench game selection and ZZCPS1PadTest controller test and button-learning utility.
 - ROM recognition by size and CRC32.
 
-Requires XX19d-RIX or later XACP-compatible firmware. Recommended: current firmware XX19f-RIX+.
+Requires XX19d-RIX or later XACP-compatible firmware. Recommended: current firmware XX19g-PM-RIX+.
 Picasso96 and AHI are required. RasterIX and ZZ9000AX are not required.
 
 Original arcade ROMs are required and are not included. ZZCPS1 is
@@ -677,7 +677,7 @@ input and AHI audio.
 - Workbench GUI and ZZCPS2PadTest controller utility.
 - CRC32-based ROM recognition and program decryption at load time.
 
-Requires XACP firmware XX19c or later. Recommended: current firmware XX19f-RIX+.
+Requires XACP firmware XX19c or later. Recommended: current firmware XX19g-PM-RIX+.
 Picasso96 and AHI are required. RasterIX and ZZ9000AX are not required.
 
 Original arcade ROMs and matching key files are required and are not included.

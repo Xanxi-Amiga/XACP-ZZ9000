@@ -2,7 +2,7 @@
 
 Games running on the ZZ9000 ARM Core1 through XACP.
 
-Recommended firmware for current RasterIX games: [XX19f-RIX+](https://github.com/Xanxi-Amiga/XACP-ZZ9000/releases/tag/XX19f-RIX%2B).
+Recommended firmware for current XACP games: [XX19g-PM-RIX+](https://github.com/Xanxi-Amiga/XACP-ZZ9000/releases/tag/XX19g-PM-RIX%2B).
 See each game for its minimum firmware and CPU requirements.
 
 ## Arcade emulation
@@ -16,11 +16,11 @@ ZZNeoGeo), see the [emulator catalogue](../emulators/README.md), covering
 
 ### ZZDiablo 1.0
 
-[ZZDiablo](ZZDiablo/README.md) brings Diablo (1996) to the ZZ9000 ARM Core1 through XACP, using a modified DevilutionX 1.5.5 engine. Software rendering at 640x480 or 800x600 in 256 colours; no RasterIX required. Keyboard, mouse and CD32 gamepad support.
+[ZZDiablo](ZZDiablo/README.md) brings Diablo (1996) to the ZZ9000 ARM Core1 through XACP, using a modified DevilutionX 1.5.5 engine. Software rendering at 640x480 or 800x600 in 256 colours; no RasterIX required. Keyboard and mouse, CD32 gamepad, DB9 joystick and compatible USB controller support.
 
-Tested on an A4000/68060 with XX19g-family firmware. Original Diablo or shareware data is required and not included.
+Tested on an A4000/68060 with XX19g-family firmware. Intended minimum: XX19c and 68030; independent validation pending. Original Diablo or shareware data is required and not included.
 
-[Download and documentation](ZZDiablo/README.md) | [Gameplay video](https://youtu.be/dDJFrTwR60M)
+[Release](https://github.com/Xanxi-Amiga/XACP-ZZ9000/releases/tag/ZZDiablo_V1.0) | [Documentation](ZZDiablo/README.md) | [Gameplay video](https://youtu.be/dDJFrTwR60M)
 
 
 ### ZZDoom
