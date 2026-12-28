@@ -45,7 +45,7 @@ synthesis and shared multimedia operations.
 
 Complete engines can be dynamically loaded onto the second Cortex-A9. Current
 projects include ZZDoom, ZZQuake, ZZQuake HighRes, ZZQuake2, ZZQuakeGL, ZZQuake3,
-ZZVirtuaRacingRIX, ZZHalfLife, ZZOpenLara, ZZDarkForcesNEXT, ZZPicoDrive,
+ZZVirtuaRacingRIX, ZZHalfLife, ZZOpenLara, ZZDiablo, ZZDarkForcesNEXT, ZZPicoDrive,
 ZZRastan, ZZStrider, ZZCPS1, ZZCPS2, ZZSystem16, ZZCPS3, ZZNeoGeo,
 ZZSpeech, ZZScreensavers (Earth, Julia, Solar Winds and Digital Rain),
 ZZVGMPlay and experimental engines such as ZZPPC.
@@ -295,6 +295,7 @@ The preceding public BOOT is `firmware/archive/BOOT_XX19f-RIX+.bin`. Historical 
 | **[ZZQuake3 1.0](applications/games/ZZQuake3/README.md)** | Quake III Arena on ARM Core1 with RasterIX hardware acceleration, full-screen gameplay and bots |
 | **[ZZHalfLife 1.0](applications/games/ZZHalfLife/README.md)** | Half-Life on ARM Core1 with FPGA RasterIX acceleration; original Steam game data required |
 | **[ZZOpenLara 1.0](applications/games/ZZOpenLara/README.md)** | Tomb Raider I on Core1 with ARM software and FPGA RasterIX rendering |
+| **[ZZDiablo 1.0](applications/games/ZZDiablo/README.md)** | Diablo (1996) on ARM Core1 via DevilutionX 1.5.5; 640x480 and 800x600, software rendering, no RasterIX required |
 | **[ZZVirtuaRacingRIX 1.0](applications/games/ZZVirtuaRacingRIX/README.md)** | Enhanced Sega 32X Virtua Racing Deluxe with RasterIX 3D at 640x480, up to 60 interpolated images/s |
 | **[ZZQuake HighRes](applications/games/ZZQuakeHighRes/README.md)** | 640x480, 800x600 and 1024x768 Quake builds on Core1 |
 | **[ZZDarkForcesNEXT](applications/games/ZZDarkForcesNEXT/README.md)** | The Force Engine / Dark Forces on Core1 with enhanced TFE features |

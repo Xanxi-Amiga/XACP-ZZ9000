@@ -14,6 +14,15 @@ ZZNeoGeo), see the [emulator catalogue](../emulators/README.md), covering
 
 ## Available games
 
+### ZZDiablo 1.0
+
+[ZZDiablo](ZZDiablo/README.md) brings Diablo (1996) to the ZZ9000 ARM Core1 through XACP, using a modified DevilutionX 1.5.5 engine. Software rendering at 640x480 or 800x600 in 256 colours; no RasterIX required. Keyboard, mouse and CD32 gamepad support.
+
+Tested on an A4000/68060 with XX19g-family firmware. Original Diablo or shareware data is required and not included.
+
+[Download and documentation](ZZDiablo/README.md) | [Gameplay video](https://youtu.be/dDJFrTwR60M)
+
+
 ### ZZDoom
 Doom engine running on the ZZ9000 ARM Core1, with AmigaOS handling RTG display,
 input, audio, MIDI and file access.

@@ -67,6 +67,7 @@ and Garou: Mark of the Wolves.
 | `games/ZZQuake3/` | **[ZZQuake3 1.0](games/ZZQuake3/README.md)** | Quake III Arena on ARM Core1 with RasterIX rendering | Current |
 | `games/ZZVirtuaRacingRIX/` | **[ZZVirtuaRacingRIX 1.0](games/ZZVirtuaRacingRIX/README.md)** | Enhanced Virtua Racing Deluxe (32X), RasterIX 3D at 640x480, up to 60 displayed images/s | Current |
 | `games/ZZOpenLara/` | **[ZZOpenLara 1.0](games/ZZOpenLara/README.md)** | Tomb Raider I with software and RasterIX rendering | Current |
+| `games/ZZDiablo/` | **[ZZDiablo 1.0](games/ZZDiablo/README.md)** | Diablo (1996) on ARM Core1 with DevilutionX 1.5.5; software rendering, 640x480 and 800x600 | Current |
 | `games/ZZQuakeHighRes/`                 | **ZZQuake HighRes 1.0**   | Quake 640x480 / 800x600 / 1024x768 on Core1   | Current              |
 | `games/ZZDarkForcesNEXT/`               | **ZZDarkForcesNEXT**      | The Force Engine / Dark Forces on ARM Core1    | Current              |
 | `games/ZZRastan/`                       | **ZZRastan 1.0**          | Rastan arcade hardware recreation on ARM Core1 | Current              |
@@ -515,6 +516,18 @@ and original Quake III Arena 1.32 game data (not included).
 Recommended firmware: **XX19f-RIX+** or later XACP-compatible firmware.
 
 [Gameplay video](https://youtu.be/ynAn-ObFlGg) | [Documentation](games/ZZQuake3/README.md).
+
+---
+
+# ZZDiablo 1.0
+
+Directory: [`games/ZZDiablo/`](games/ZZDiablo/README.md)
+
+[ZZDiablo 1.0](games/ZZDiablo/README.md) runs Diablo (1996) on the ZZ9000 ARM Core1, based on a modified DevilutionX 1.5.5 engine. Software rendering in 256 colours at 640x480 or 800x600; no RasterIX required. The Amiga handles RTG display, AHI audio, files and input with XACP. Keyboard, mouse and CD32 controller support. Requires the user's original Diablo or shareware data.
+
+Tested on an A4000/68060 with XX19g-family firmware; the intended minimum is XX19d-RIX and 68030, pending independent validation of that configuration.
+
+[Download and documentation](games/ZZDiablo/README.md) | [Gameplay video](https://youtu.be/dDJFrTwR60M)
 
 ---
 
